@@ -2582,6 +2582,7 @@ GameObject:
   - component: {fileID: 776838248}
   - component: {fileID: 776838247}
   - component: {fileID: 776838246}
+  - component: {fileID: 776838249}
   m_Layer: 0
   m_Name: Bullseye
   m_TagString: Target
@@ -2682,6 +2683,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 776838244}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &776838249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776838244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d95937d0994ea4c8a8c01ec5ebc9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MicrogameCourse::Target
 --- !u!1 &801191055
 GameObject:
   m_ObjectHideFlags: 0
@@ -3507,6 +3520,7 @@ GameObject:
   - component: {fileID: 1060202888}
   - component: {fileID: 1060202887}
   - component: {fileID: 1060202886}
+  - component: {fileID: 1060202889}
   m_Layer: 0
   m_Name: Bullseye
   m_TagString: Target
@@ -3607,6 +3621,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1060202884}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1060202889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060202884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d95937d0994ea4c8a8c01ec5ebc9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MicrogameCourse::Target
 --- !u!1 &1065287379
 GameObject:
   m_ObjectHideFlags: 0
@@ -3654,6 +3680,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MicrogameCourse::MicrogameCourse.Framework.PlayerController
   gameConfigData: {fileID: 11400000, guid: f1b5b3a3fe805c14c8f2122653cfe0db, type: 2}
   game: {fileID: 456275899}
+  swipeThreshold: 100
 --- !u!1 &1070205499
 GameObject:
   m_ObjectHideFlags: 0
@@ -4130,6 +4157,7 @@ GameObject:
   - component: {fileID: 1188042841}
   - component: {fileID: 1188042840}
   - component: {fileID: 1188042839}
+  - component: {fileID: 1188042842}
   m_Layer: 0
   m_Name: Bullseye
   m_TagString: Target
@@ -4230,6 +4258,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1188042837}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1188042842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188042837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d95937d0994ea4c8a8c01ec5ebc9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MicrogameCourse::Target
 --- !u!1001 &1190249438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5631,6 +5671,7 @@ GameObject:
   - component: {fileID: 1548137723}
   - component: {fileID: 1548137722}
   - component: {fileID: 1548137721}
+  - component: {fileID: 1548137724}
   m_Layer: 0
   m_Name: Bullseye
   m_TagString: Target
@@ -5731,6 +5772,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1548137719}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1548137724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548137719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d95937d0994ea4c8a8c01ec5ebc9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MicrogameCourse::Target
 --- !u!1 &1549625782
 GameObject:
   m_ObjectHideFlags: 0
@@ -7703,6 +7756,7 @@ GameObject:
   - component: {fileID: 2128815328}
   - component: {fileID: 2128815327}
   - component: {fileID: 2128815326}
+  - component: {fileID: 2128815329}
   m_Layer: 0
   m_Name: Bullseye
   m_TagString: Target
@@ -7803,6 +7857,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2128815324}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2128815329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128815324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d95937d0994ea4c8a8c01ec5ebc9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MicrogameCourse::Target
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

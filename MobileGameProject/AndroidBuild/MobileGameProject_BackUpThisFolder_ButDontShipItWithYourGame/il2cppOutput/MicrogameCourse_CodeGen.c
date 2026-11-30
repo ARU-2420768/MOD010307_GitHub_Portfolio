@@ -139,6 +139,9 @@ extern void U3CShakeActionU3Ed__9_MoveNext_mEA5DA9254E483F5A47E9806824E523E39A4C
 extern void U3CShakeActionU3Ed__9_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m7739FF2BFC9C899601F040A316825EB0E1AC57FF (void);
 extern void U3CShakeActionU3Ed__9_System_Collections_IEnumerator_Reset_mC9E8F9946309B9ECAE285B6546B72FE434A03891 (void);
 extern void U3CShakeActionU3Ed__9_System_Collections_IEnumerator_get_Current_m006BD88975A8B3460A396655CD12A6E508C2960D (void);
+extern void Target_get__TargetState_m9AC5922FD13CDBBFB099DC5A6FB2F3666BA98524 (void);
+extern void Target_ChangeTargetState_m5B82756E6F85D11CA3A312000D7808357C1000C6 (void);
+extern void Target__ctor_m941670D2813785610EEA1F5771E5EB8E9288E35D (void);
 extern void WindManager_get_IsScopeCalibrated_mB55768D8133797CEF3F23CA3F1091309B4F8D3BA (void);
 extern void WindManager_get_WindIndicatorAdjusted_mEC8B8599E760DE7591C7DCF2A9712651BDF2D764 (void);
 extern void WindManager_get_WindIndicatorActual_mAC7A72371A1EC4B96E6182BFB953FADDB93E5B41 (void);
@@ -183,6 +186,7 @@ extern void CurlingGame_PredictEndPosition_mBE82196EE1E693C17B0DEDD1DBB4902C0C96
 extern void CurlingGame_Update_m307C2AF4110A01DF8C7F978B6FDB7A3B46F26C4B (void);
 extern void CurlingGame_OnPointerPressed_m661FAF4AEFD8ADBF8E0BFF89A9678684C522F7DB (void);
 extern void CurlingGame_OnDrag_m448882364E268B0E56F1BF4E905630EFFEBA605E (void);
+extern void CurlingGame_OnDrag12_m800F683111A722A3B369033F8F9C6B39B276AA1B (void);
 extern void CurlingGame_OnDragRelease_m91A78E930ED5312A4A97115F0F8409D2502F9121 (void);
 extern void CurlingGame_OnTwoFingerDrag_m98BA351EF948BA928A687DCE437CCF3BA5EDDBA4 (void);
 extern void CurlingGame_OnTwoFingerDragRelease_mF71053E127DA333DE904561B80C4A4688747A64E (void);
@@ -379,7 +383,7 @@ extern void GameInformationDisplay_SuccessFeedback_mB1DFC4AF4B8BED621FC8D2C2E1C2
 extern void GameInformationDisplay_FailureFeedback_m69B66109166D0A00ACD648A0D55BB5AA6799B464 (void);
 extern void GameInformationDisplay__ctor_m742FABBDCCBD88A88C996DA187CF5E5D90810064 (void);
 extern void MedalDisplay__ctor_m1575C605877D78F56D6B8DE09485EC9AD48331EE (void);
-static Il2CppMethodPointer s_methodPointers[372] = 
+static Il2CppMethodPointer s_methodPointers[376] = 
 {
 	PlayerAnalytics_Awake_m74DF8F21479C139290578DF094001647DD495AF8,
 	PlayerAnalytics_SendPlayerStartEvent_m09FAED4FC77686990D3DD7308F27D74CCD40997E,
@@ -513,6 +517,9 @@ static Il2CppMethodPointer s_methodPointers[372] =
 	U3CShakeActionU3Ed__9_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m7739FF2BFC9C899601F040A316825EB0E1AC57FF,
 	U3CShakeActionU3Ed__9_System_Collections_IEnumerator_Reset_mC9E8F9946309B9ECAE285B6546B72FE434A03891,
 	U3CShakeActionU3Ed__9_System_Collections_IEnumerator_get_Current_m006BD88975A8B3460A396655CD12A6E508C2960D,
+	Target_get__TargetState_m9AC5922FD13CDBBFB099DC5A6FB2F3666BA98524,
+	Target_ChangeTargetState_m5B82756E6F85D11CA3A312000D7808357C1000C6,
+	Target__ctor_m941670D2813785610EEA1F5771E5EB8E9288E35D,
 	WindManager_get_IsScopeCalibrated_mB55768D8133797CEF3F23CA3F1091309B4F8D3BA,
 	WindManager_get_WindIndicatorAdjusted_mEC8B8599E760DE7591C7DCF2A9712651BDF2D764,
 	WindManager_get_WindIndicatorActual_mAC7A72371A1EC4B96E6182BFB953FADDB93E5B41,
@@ -557,6 +564,7 @@ static Il2CppMethodPointer s_methodPointers[372] =
 	CurlingGame_Update_m307C2AF4110A01DF8C7F978B6FDB7A3B46F26C4B,
 	CurlingGame_OnPointerPressed_m661FAF4AEFD8ADBF8E0BFF89A9678684C522F7DB,
 	CurlingGame_OnDrag_m448882364E268B0E56F1BF4E905630EFFEBA605E,
+	CurlingGame_OnDrag12_m800F683111A722A3B369033F8F9C6B39B276AA1B,
 	CurlingGame_OnDragRelease_m91A78E930ED5312A4A97115F0F8409D2502F9121,
 	CurlingGame_OnTwoFingerDrag_m98BA351EF948BA928A687DCE437CCF3BA5EDDBA4,
 	CurlingGame_OnTwoFingerDragRelease_mF71053E127DA333DE904561B80C4A4688747A64E,
@@ -754,7 +762,7 @@ static Il2CppMethodPointer s_methodPointers[372] =
 	GameInformationDisplay__ctor_m742FABBDCCBD88A88C996DA187CF5E5D90810064,
 	MedalDisplay__ctor_m1575C605877D78F56D6B8DE09485EC9AD48331EE,
 };
-static const int32_t s_InvokerIndices[372] = 
+static const int32_t s_InvokerIndices[376] = 
 {
 	18349,
 	13584,
@@ -888,6 +896,9 @@ static const int32_t s_InvokerIndices[372] =
 	18093,
 	18349,
 	18093,
+	18022,
+	13584,
+	18349,
 	17879,
 	18093,
 	18093,
@@ -931,6 +942,7 @@ static const int32_t s_InvokerIndices[372] =
 	11821,
 	18349,
 	18349,
+	13885,
 	13885,
 	13885,
 	13885,
@@ -1133,7 +1145,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_MicrogameCourse_CodeGenModule;
 const Il2CppCodeGenModule g_MicrogameCourse_CodeGenModule = 
 {
 	"MicrogameCourse.dll",
-	372,
+	376,
 	s_methodPointers,
 	0,
 	NULL,

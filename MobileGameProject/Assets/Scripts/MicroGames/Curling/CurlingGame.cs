@@ -105,6 +105,7 @@ namespace MicrogameCourse.Microgames
             stone.teamId = playerTurn;
             stones.Add(stone);
             directionArrow.gameObject.SetActive(true);
+            stone.IsAbleToPlay = true;
             progressText.text = $"Player {playerTurn}: Shot {MathF.Ceiling((float)stones.Count/2)} / {MathF.Ceiling((float)totalShots/2)}";
         }
 
@@ -257,32 +258,80 @@ namespace MicrogameCourse.Microgames
 
         public override void OnPointerPressed()
         {
-            Debug.Log("Curling OnPointerPressed");
-            if(!hasGameStarted)
-                return;
-            if(stone == null)
-                return;
-
-            //Debug.Log("OnPointerPressed");
-            if(stone.IsMoving)
-                return;
-            //Debug.Log("stone.IsMoving");
-            if(stone.IsAbleToPlay)
-                return;
-            //Debug.Log("stone.IsAbleToPlay");
-
-
+            if (!hasGameStarted) { Debug.Log("Blocked: !hasGameStarted"); return; }
+            if (stone == null) { Debug.Log("Blocked: stone == null"); return; }
+            if (stone.IsMoving) { Debug.Log("Blocked: stone.IsMoving"); return; }
+            if (!stone.IsAbleToPlay) { Debug.Log("Blocked: !stone.IsAbleToPlay"); return; }
 
             dragStartPosition = Pointer.current.position.ReadValue();
             dragCurrentPosition = dragStartPosition;
 
             isDragging = true;
+            Debug.Log("Dragging started for stone: " + stone.name);
         }
+
 
         public override void OnDrag(Vector2 position)
         {
+            if (!hasGameStarted || stone == null)
+                    return;
 
-            Debug.Log("Curling Game OnDrag");
+            if (!isDragging)
+            {
+                if (stone.IsMoving || !stone.IsAbleToPlay)
+                    return;
+
+                // Fallback if OnPointerPressed() was skipped in favor of a swipe
+                if (dragStartPosition == Vector2.zero && Pointer.current != null)
+                    dragStartPosition = Pointer.current.position.ReadValue();
+
+                isDragging = true;
+            }
+
+            dragCurrentPosition = position;
+
+            Vector2 dragVector = dragStartPosition - dragCurrentPosition;
+            dragVector.y = Mathf.Max(0f, dragVector.y);
+
+            Color c = (dragVector.magnitude <= 160f) ? Color.green : Color.red;
+            aimLine.startColor = c;
+            aimLine.endColor = c;
+
+            Vector2 launchForce2D = dragVector * 0.05f;
+            Vector3 aimOffset = new Vector3(launchForce2D.x, launchForce2D.y, -1f);
+
+            Vector3 startWorld = stone.transform.position;
+            Vector3 endWorld = startWorld + aimOffset;
+
+            aimLine.gameObject.SetActive(true);
+            aimLine.useWorldSpace = true;
+            aimLine.positionCount = 2;
+            aimLine.SetPosition(0, startWorld);
+            aimLine.SetPosition(1, endWorld);
+
+            if (arrowHead != null)
+                {
+                    arrowHead.gameObject.SetActive(true);
+                    arrowHead.position = endWorld + new Vector3(0f, 0f, -1f);
+
+                    Vector3 direction = (endWorld - startWorld);
+                    if (direction.sqrMagnitude > 0.0001f)
+                    {
+                        arrowHead.up = direction.normalized;
+                    }
+                }
+
+        }
+
+        private void OnDrag12(Vector2 position)
+        {
+
+            Debug.Log("=== DRAG UPDATE ===");
+
+        Debug.Log($"dragStartPosition: {dragStartPosition}");
+
+Debug.Log($"dragCurrentPosition: {dragCurrentPosition}");
+
             if(!hasGameStarted)
                 return;
             if (!isDragging)
@@ -297,6 +346,10 @@ namespace MicrogameCourse.Microgames
             Vector2 dragVector = dragStartPosition - dragCurrentPosition;
 
 
+Debug.Log($"Raw Drag Vector: {dragVector}");
+
+Debug.Log($"Raw Magnitude: {dragVector.magnitude}");
+
             Color c = (dragVector.magnitude <= 160f)? Color.green: Color.red;
 
             aimLine.startColor = c;
@@ -304,17 +357,41 @@ namespace MicrogameCourse.Microgames
 
             // Stop the stone being aimed down the screen - 
             dragVector.y = Mathf.Max(0f, dragVector.y);
-
+Debug.Log($"Clamped Drag Vector: {dragVector}");
             // Match your real launch:
             Vector2 launchForce2D = dragVector * 0.05f;
 
+Debug.Log($"Launch Force 2D: {launchForce2D}");
+
+Debug.Log($"Launch Force Magnitude: {launchForce2D.magnitude}");
             // Convert to X-Y plane impulse (Z = 0)
             Vector3 impulse = new Vector3(launchForce2D.x, launchForce2D.y, 0f);
 
+Debug.Log($"Impulse: {impulse}");
             Vector3 start = stone.transform.position;
+Debug.Log(
+    $"Stone Position: {stone.transform.position}");
+    
+Debug.Log(
+    $"AimLine Position: {aimLine.transform.position}");
 
-            aimLine.SetPosition(1, impulse);
+Vector3 startPosition = stone.transform.position;
+
+Vector3 end = startPosition + impulse;
+
+aimLine.positionCount = 2;
+
+aimLine.SetPosition(0, startPosition);
+aimLine.SetPosition(1, end);
+
+            //aimLine.SetPosition(1, impulse);
             arrowHead.transform.localPosition = aimLine.transform.localPosition + aimLine.GetPosition(1) + new Vector3(0,0,-1);
+
+Debug.Log(
+    $"AimLine P0: {aimLine.GetPosition(0)}");
+
+Debug.Log(
+    $"AimLine P1 Before: {aimLine.GetPosition(1)}");
 
             // make the arrowHead point in the same direction as the aimline
             Vector3 direction = (aimLine.GetPosition(1) - aimLine.GetPosition(0)).normalized;

@@ -165,7 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MicrogameCourse::MicrogameCourse.Framework.PlayerController
   gameConfigData: {fileID: 11400000, guid: 717e940dc5a1c8d46b2f24470ad0f87c, type: 2}
   game: {fileID: 263916030}
-  swipeThreshold: 100
+  swipeThreshold: 10
 --- !u!1 &46696579
 GameObject:
   m_ObjectHideFlags: 0
@@ -2050,7 +2050,7 @@ MeshCollider:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_LayerOverridePriority: 0
+  m_LayerOverridePriority: 10
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
@@ -2154,7 +2154,7 @@ LineRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
@@ -5088,7 +5088,7 @@ MeshCollider:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_LayerOverridePriority: 0
+  m_LayerOverridePriority: 11
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1

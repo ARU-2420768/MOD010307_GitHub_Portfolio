@@ -199,7 +199,6 @@ private bool tapCandidateExceededThreshold;
                 dragStartPosition = Pointer.current.position.ReadValue();
                 isDraggingPointer = true;
                 hasMovedPastThreshold = false;
-                Debug.Log($"[MobileInput][PC] DragStart pos={dragStartPosition}");
             }
 
             if (isDraggingPointer && Pointer.current.press.isPressed)
@@ -214,15 +213,13 @@ private bool tapCandidateExceededThreshold;
                         game?.OnDrag(currentPos);
                     }
                     float dist = Vector2.Distance(dragStartPosition, currentPos);
-                    Debug.Log($"[MobileInput][PC] DragHold cur={currentPos} | dist={dist:F1}/{swipeThreshold}");
-                    //game?.OnDrag(curPos);
+
                 }
 
             if (Pointer.current.press.wasReleasedThisFrame)
             {
                 isDraggingPointer = false;
                 hasMovedPastThreshold = false;
-                Debug.Log($"[MobileInput][PC] PressUp pos={Pointer.current.position.ReadValue()}");
             }
         }
 
@@ -251,7 +248,7 @@ private bool tapCandidateExceededThreshold;
 
                 float distance = Vector2.Distance(dragStartPosition, releasePosition);
 
-                Debug.Log($"[MobileInput][PC] DragRelease start={dragStartPosition} end={releasePosition} dist={distance:F1}/{swipeThreshold} fired={distance >= swipeThreshold}");
+
 
                 if (distance >= swipeThreshold)
                 {
