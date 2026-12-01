@@ -45,12 +45,6 @@ namespace MicrogameCourse.Microgames
             thresholds = gameConfig.medalThresholds;
         }
 
-        //public override void Begin(MicrogameSession session)
-        //{
-        //    base.Begin(session);
-        //    IsRunning = true;
-        //}
-
         public override void End()
         {
             base.End();
