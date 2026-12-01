@@ -68,9 +68,9 @@ Destroy & Replace Gate
 
 ## Programming Concepts
 
-| Concept | Evidence |
-|----------|-----------|
-| Arrays | Gate position array | [Gate Position Array] (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29)
+| Concept | Use | Link to code | 
+|----------|-----------|-----------|
+| Arrays | Gate position array | [Gate Position Array] (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29) |
 | Methods | `CreateNewGate()` |
 | Conditions | Trigger detection |
 | Vectors | `Vector3.down` |
