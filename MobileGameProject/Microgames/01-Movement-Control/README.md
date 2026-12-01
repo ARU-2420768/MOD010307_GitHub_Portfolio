@@ -85,24 +85,13 @@ SlalomGame (Spawn Initial & Replacement Gates + Score/Feedback UI)
 
 ## Programming Concepts
 
-| Concept | Use | Link to code |
+| Concept | Use | Link to code | 
 |----------|-----------|-----------|
-| Vectors | Gate position | [SlalomGame.cs#L54](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/fd68946a8a8749c33415ebd9cfe45d9499ad6c71/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L54) |
-| Arrays | Gate position array | [SlalomGame.cs#L29](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29) |
-| Methods | `CreateNewGate()` | [SlalomGame.cs#L63-L68](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L63-L68) |
-| Conditions | Trigger detection | [GateScript.cs#L28-L49](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs#L28-L49) |
-| Vectors | `Vector3.down` | [MoveGates.cs#L22-L26](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L22-L26) |
-| Delta Time | Consistent movement speed | [MoveGates.cs#L22-L26](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L22-L26) |
-| Events | `OnTriggerEnter2D()` | [MoveGates.cs#L29-L60](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L29-L60) |
-| Object Lifecycle | `Instantiate()` | [SlalomGame.cs#L63-L68](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L63-L68) |
-| Object Lifecycle | `Destroy()` | [RemoveGate.cs#L26-L33](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/RemoveGate.cs#L26-L33) |
-| Pointer / Touch Input | `Pointer.current` & `ScreenToWorldPoint` steering | [PlayerController.cs#L41-L50](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/PlayerController.cs#L41-L50) |
-| Steering | `Mathf.InverseLerp`, `Mathf.MoveTowards` | [PlayerController.cs#L30-L33](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/PlayerController.cs#L30-L33) |
-| Clamping | `Mathf.Clamp` | [PlayerController.cs#L52-L57](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/PlayerController.cs#L52-L57) |
-| Parallel Arrays | `Kitzbuhel_Gates` arrays | [SlalomGame.cs#L74-L79](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L74-L79) |
-| Speed Bounds | `gateMinMoveSpeed`/`gateMaxMoveSpeed` | [MoveGates.cs#L51-L57](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L51-L57) |
+| Vectors | Gate position | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/fd68946a8a8749c33415ebd9cfe45d9499ad6c71/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L54) |
+| Arrays | Gate position array | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29) |
 
 
+---
 
 
 
