@@ -1,7 +1,5 @@
 # Movement and Control
 
-[Gate Position Array] (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29)
-
 ## Game Title
 
 Slalom
@@ -70,13 +68,14 @@ Destroy & Replace Gate
 
 | Concept | Use | Link to code | 
 |----------|-----------|-----------|
-| Arrays | Gate position array | [Gate Position Array] (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29) |
-| Methods | `CreateNewGate()` |
-| Conditions | Trigger detection |
-| Vectors | `Vector3.down` |
-| Delta Time | Consistent movement speed |
-| Events | `OnTriggerEnter2D()` |
-| Object Lifecycle | `Instantiate()` / `Destroy()` |
+| Arrays | Gate position array | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29) |
+| Methods | `CreateNewGate()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L63-L68 |
+| Conditions | Trigger detection | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs#L28-L49 |
+| Vectors | `Vector3.down` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L22-L26 |
+| Delta Time | Consistent movement speed | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L22-L26 |
+| Events | `OnTriggerEnter2D()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L29-L60 |
+| Object Lifecycle | `Instantiate()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L63-L68
+| Object Lifecycle | `Destroy()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/RemoveGate.cs#L26-L33|
 
 ---
 
@@ -84,11 +83,11 @@ Destroy & Replace Gate
 
 ### Array-Based Positions
 
-An array was used to store gate positions because the available positions are fixed and easy to maintain.
+An array was used to store gate positions, the original idea was to have multiple 'locations' for the slalom, and the slalom gates would be the same for each location. The array would be a fixed amount. When finishing looping through the array I would then restart using a modulus selection (items[index % items.Length];)
 
 ### Runtime Gate Generation
 
-Gates are created and destroyed during gameplay rather than placing all gates in the scene, making the game easier to expand and maintain.
+Gates are created and destroyed during gameplay rather than placing all gates in the scene, making the game easier to expand and maintain as well as aiding garbage collection.
 
 ### Delta Time Movement
 
