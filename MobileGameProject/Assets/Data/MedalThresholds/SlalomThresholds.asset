@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f6dbc5ff9449c947b26a2ab4ccd1c06, type: 3}
   m_Name: SlalomThresholds
   m_EditorClassIdentifier: Assembly-CSharp::MicrogameCourse.ProgressionFramework.MedalThresholdsData
-  bronze: 2
-  silver: 6
-  gold: 16
+  bronze: 4
+  silver: 12
+  gold: 32
