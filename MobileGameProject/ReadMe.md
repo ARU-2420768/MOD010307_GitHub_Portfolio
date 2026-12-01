@@ -66,21 +66,101 @@ After cloning this repository:
 
 ## 1. Movement and Control
 
-**Game title:**  
+**Game title:** Slalom
+
 **Location:** [Microgame documentation](Microgames/01-Movement-Control/README.md)
 
-**Main technical focus:**  
-Player movement, navigation or aiming using input, vectors, delta time and game state.
+**Main technical focus:**
+Player navigation using touch input, vectors, delta time and game state management.
+
+### Development History
+
+The Slalom microgame was developed across two pull requests.
+
+#### Slalom Game
+
+The initial implementation introduced:
+
+- Countdown timer
+- Gate generation
+- Gate movement
+- Gate destruction and replacement
+- Trigger-based gate interaction
+- Scene navigation integration
+
+#### Movement Controls
+
+The second iteration expanded the game by introducing:
+
+- Touch-based player movement
+- Score tracking
+- Progress indicators
+- Fast gate variants
+- Difficulty progression
+- Gameplay balancing
+
+This iterative process demonstrates the progression from a playable prototype into a complete movement and control microgame.
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+| Script | Purpose |
+|----------|-----------|
+| SlalomGame.cs | Controls gate generation, game flow, scoring and progress tracking |
+| PlayerController.cs | Handles player steering using touch input |
+| MoveGates.cs | Controls gate movement and difficulty progression |
+| RemoveGate.cs | Removes gates and generates replacements |
+| GateScript.cs | Handles gate feedback and interaction states |
 
-### Key pull requests
+### Primary LO3 Evidence
 
-_Add links to pull requests showing the development and refinement of this microgame._
+The following gameplay systems are presented as student-authored programming evidence:
 
----
+- Array-driven gate generation
+- Continuous gate replacement system
+- Touch-controlled player movement
+- Gate speed progression
+- Score tracking system
+- Trigger-based gate interaction
+- Dynamic difficulty scaling
+
+### Programming Concepts Demonstrated
+
+| Concept | Evidence |
+|----------|----------|
+| Variables & Data Types | Gate speeds, score tracking and gate positions |
+| Methods & Parameters | CreateNewGate(), UpdateProgress(), ShowFeedback() |
+| Conditions | Gate interaction and movement control |
+| Classes & Encapsulation | SlalomGame, PlayerController, MoveGates |
+| Arrays | Kitzbuhel gate positions and gate prefab selection |
+| Loops | Initial gate generation |
+| Vectors | Vector3.down movement and player positioning |
+| Delta Time | Frame-rate independent movement |
+| Events | OnTriggerEnter2D() |
+| Collections | Gate arrays and prefab arrays |
+| Object Lifecycle | Instantiate() and Destroy() |
+| Input System | Pointer-based touch steering |
+
+### Key Pull Requests
+
+| Pull Request | Purpose |
+|--------------|---------|
+| Slalom Game | Initial Slalom implementation, countdown system and gate framework |
+| Movement Controls | Added touch controls, scoring, gate progression, fast gates and gameplay balancing |
+
+
+### Key Commits
+
+| Commit | Change |
+|---------|---------|
+| 1289641 | Added Slalom game and countdown |
+| 39e8005 | Generated initial gates |
+| 44c99d3 | Added gate destruction |
+| 2966103 | Added gate replacement |
+| b300ce4 | Added colour feedback |
+| 5ce845e | Added array-based gate positions |
+
+
+
 
 ## 2. Physics and Interaction
 
@@ -136,6 +216,24 @@ _Add links to pull requests showing the development and refinement of this micro
 
 ---
 
+
+## Programming Concept Mapping
+
+| Concept | Evidence |
+|----------|----------|
+| Variables and Data Types | SlalomGame.cs |
+| Methods and Parameters | CreateNewGate() |
+| Conditions | Gate interaction logic |
+| Classes and Encapsulation | SlalomGame, PlayerController |
+| Arrays | Kitzbuhel gate positions |
+| Loops | Initial gate generation |
+| Vectors | Vector3.down |
+| Delta Time | Gate movement |
+| Events | OnTriggerEnter2D() |
+| Collections | Gate arrays |
+| Object Lifecycle | Instantiate() and Destroy() |
+| Touch Input | PlayerController |
+
 # Shared Framework
 
 See [Framework documentation](Documentation/Framework.md).
@@ -186,13 +284,11 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 ## Emulator
 
-_Explain how the submitted project can be run using the emulator used during development._
-
-For example:
-
-1. Open the Unity project.
-2. 
-3. 
+1. Open MobileGameProject in Unity 6.
+2. Open the Main Menu scene.
+3. Enter Play Mode.
+4. Select Slalom from the microgame menu.
+5. Verify the countdown begins and gameplay starts.
 
 ## Physical Device
 
@@ -207,6 +303,19 @@ For example:
 If physical-device testing was not possible, briefly state this here.
 
 ---
+
+# AI Usage Declaration
+
+Generative AI was used where permitted by the assessment brief for:
+
+- Research and documentation assistance
+- Unity API explanations
+- Debugging suggestions
+- Architecture discussion
+
+AI was not used to generate the student-authored gameplay systems presented as primary evidence for Learning Outcome 3.
+
+Details of AI assistance are documented within the relevant pull requests.
 
 # Submission State
 
