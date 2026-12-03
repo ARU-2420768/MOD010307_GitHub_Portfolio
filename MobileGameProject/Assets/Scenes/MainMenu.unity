@@ -1102,10 +1102,10 @@ MonoBehaviour:
   - eventName: Shooting
     medalImage: {fileID: 577058108}
     medalText: {fileID: 94158198}
-  - eventName: SkiJump
+  - eventName: Curling
     medalImage: {fileID: 2093037892}
     medalText: {fileID: 12603501}
-  - eventName: Curling
+  - eventName: Skating
     medalImage: {fileID: 1529843245}
     medalText: {fileID: 1008252819}
 --- !u!4 &877401056

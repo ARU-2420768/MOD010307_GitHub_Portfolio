@@ -27,6 +27,8 @@ public class RoutineManager : MonoBehaviour
     [SerializeField] private Transform skillsSelectionArea;
     [SerializeField] private Transform skillMovesArea;
     [SerializeField] private TextMeshProUGUI skillNameText;
+    [SerializeField] private float maxSkillDifficulty = 4f;
+
 
     [Header("Game Set Up - Skills Action")]
     [SerializeField] private RectTransform skillMovesPlayArea;
@@ -50,13 +52,13 @@ public class RoutineManager : MonoBehaviour
     [SerializeField] private Transform actionTimerFillObject;
     [SerializeField] private Image actionTimerFill;
 
+
+
     [Header("Game Set Up - Skill Data")]
     private List<SkatingSkill> selectedSkills = new();
     public int SelectedSkillCount => selectedSkills.Count;
 
-
     [Header("Game Play - Store Timing")]
-    private Coroutine currentTimer;
     private float CurrentDuration = 0;
     public float currentDuration => CurrentDuration;
 
@@ -66,7 +68,7 @@ public class RoutineManager : MonoBehaviour
     private int currentActionIndex;
     private SkatingSkill currentSkill;
     private SkillAction currentAction;
-    private Coroutine currentTimerCoroutine;
+    private Coroutine currentActionTimeoutCoroutine;
     private float currentActionTime;
 
     [Header("Game Play - Store Result for each routine")]
@@ -161,15 +163,6 @@ public class RoutineManager : MonoBehaviour
 
     #endregion
 
-
-
-
-
-    #region Start Button
-
-    #endregion
-
-
     #region Routine Management
 
     // Called from start button in game
@@ -252,8 +245,10 @@ public class RoutineManager : MonoBehaviour
         progressText.text = $"{currentActionIndex + 1} / {currentSkill.requiredActions.Length}";
 
         // GHet the current action
-        currentAction = currentSkill.requiredActions[currentActionIndex];
+        // Removed as out of scope for game deliverables
+//        currentAction = currentSkill.requiredActions[currentActionIndex];
 
+        currentAction = SkillAction.Tap;
         ClearExistingTargets();
 
         switch (currentAction)
@@ -264,7 +259,7 @@ public class RoutineManager : MonoBehaviour
             case SkillAction.TwoFingerDrag:
                 SpawnTapTarget();
                 break;
-
+            // Removed as out of scope for game deliverables
             /*
             case SkillAction.Swipe:
                 SpawnSwipeTarget();
@@ -283,11 +278,11 @@ public class RoutineManager : MonoBehaviour
         currentState = SkatingState.WaitingForAction;
 
         // Start countdown timer for actionTimer 
-        if (currentTimerCoroutine != null)
+        if (currentActionTimeoutCoroutine != null)
         {
-            StopCoroutine(currentTimerCoroutine);
+            StopCoroutine(currentActionTimeoutCoroutine);
         }
-        currentTimerCoroutine = StartCoroutine(ActionTimeout());
+        currentActionTimeoutCoroutine = StartCoroutine(ActionTimeout());
     }
 
     private IEnumerator ActionTimeout()
@@ -328,8 +323,6 @@ public class RoutineManager : MonoBehaviour
         if (currentState != SkatingState.WaitingForAction)
             yield break;
 
-        //Debug.Log("Timed Out");
-
         failedActions++;
 
         feedbackText.color = Color.red;
@@ -358,130 +351,60 @@ public class RoutineManager : MonoBehaviour
 
     #endregion
 
+    #region Register Player Action
 
-
-
-
-
-
-
-
-    #region Spawn Targets
-
-
-
-    #endregion
-
-
-
-
-
-
-
-
-    public void ValidateTapAction()
-    {
-        Debug.Log("ValidateTapAction");
-        if (currentAction != SkillAction.Tap)
-            return;
-
-        Vector2 pointerPosition = Pointer.current.position.ReadValue();
-
-        bool insideTarget =
-            RectTransformUtility.RectangleContainsScreenPoint(
-                currentTapTarget,
-                pointerPosition);
-
-        if (insideTarget)
-        {
-            RegisterAction(SkillAction.Tap);
-        }
-
-    }
-
-    public void RegisterAction(SkillAction action)
+    public void RegisterPlayerAction(SkillAction action)
     {
 
         if (currentState != SkatingState.WaitingForAction)
             return;
 
-        if (currentTimerCoroutine != null)
+        if (currentActionTimeoutCoroutine != null)
         {
-            StopCoroutine(currentTimerCoroutine);
+            StopCoroutine(currentActionTimeoutCoroutine);
         }
 
+        // reset timer whether correct or not
         actionTimerFill.fillAmount = 0f;
-
-        Debug.Log($"Expected: {currentAction}");
-        Debug.Log($"Received: {action}");
-
-        if (currentTimer != null)
-        {
-            StopCoroutine(currentTimer);
-        }
 
         currentState = SkatingState.EvaluatingAction;
 
-        // check this is in the correct location
-        bool success = action == currentAction;
-
-        if (success)
+        // check this is in the correct action
+        if (action == currentAction)
         {
             feedbackText.text = "Action Correct";
             successfulActions++;
-
             Debug.Log("Correct Action");
         }
         else
         {
             feedbackText.text = "Action Wrong";
-
             failedActions++;
-
             Debug.Log("Incorrect Action");
         }
-
         currentActionIndex++;
-
         StartNextAction();
     }
 
+    #endregion
+
+
+    #region Results
+
     private void ShowResults()
     {
+        // The skills and thier actions have been completed - generate results
         currentState = SkatingState.Results;
 
         float accuracy = (float)successfulActions / (successfulActions + failedActions);
 
         feedbackText.text = "Routine Complete";
 
-
-        Debug.Log("Routine Complete");
-
-        Debug.Log($"Successes: {successfulActions}");
-        Debug.Log($"Failures: {failedActions}");
-
         Dictionary<JudgeData, float> scores = CalculateJudgesScores(selectedSkills, accuracy);
 
         DisplayResults(scores);
     }
-
-
-    public void DisplayResults(Dictionary<JudgeData, float> scores)
-    {
-        ClearExistingTargets();
-        JudgesScore.text = "Judges Scores:";
-        float finalScore = 0f;
-        foreach (KeyValuePair<JudgeData, float> score in scores)
-        {
-            finalScore += score.Value;
-            JudgesScore.text += $"\n {score.Key.judgeName} :{score.Value:F1}";
-        }
-        JudgesScore.text += $"\nFinal Score: {finalScore:F1}";
-        StartCoroutine(EndGame());
-
-    }
-
-    public Dictionary<JudgeData, float> CalculateJudgesScores(IReadOnlyList<SkatingSkill> routine, float accuracy)
+     public Dictionary<JudgeData, float> CalculateJudgesScores(IReadOnlyList<SkatingSkill> routine, float accuracy)
     {
         Dictionary<JudgeData, float> scores = new();
 
@@ -493,112 +416,105 @@ public class RoutineManager : MonoBehaviour
         return scores;
     }
 
-
-    public float CalculateJudgeScore(
-        JudgeData judge,
-        IReadOnlyList<SkatingSkill> routine,
-        float accuracy)
+    public float CalculateJudgeScore(JudgeData judge, IReadOnlyList<SkatingSkill> routine, float accuracy)
     {
-        float executionScore =
-            accuracy * 10f;
 
-        float difficultyScore =
-            CalculateDifficultyScore(
-                judge,
-                routine);
+        float totalDuration = GetRoutineDuration(routine);
+        float coverageRatio = Mathf.Clamp01(totalDuration / maxDuration);
 
-        float baseScore =
-            (
-                executionScore * 0.625f
-            )
-            +
-            (
-                difficultyScore * 0.375f
-            );
+        // accuracy is a percentage - refactor to calculate a score with a maximum of 10
+        float executionScore = accuracy * coverageRatio * 10f;
 
-        float routineLengthModifier =
-            CurrentDuration / maxDuration;
+        float difficultyScore = CalculateDifficultyScore(routine);
 
-        float finalScore =
-            baseScore *
-            routineLengthModifier;
+        float judgeBias = CalculateJudgeBias(judge, routine);
 
-        finalScore *=
-            Mathf.Lerp(
-                1.2f,
-                0.8f,
-                judge.strictness);
+        float finalScore = 0;
 
-        return Mathf.Clamp(
-            finalScore,
-            0f,
-            10f);
+        finalScore += executionScore * JudgeManager.Instance.GetWeighting(JudgeScoreCategory.Execution) * judgeBias;
+        finalScore += difficultyScore * JudgeManager.Instance.GetWeighting(JudgeScoreCategory.Difficulty) * 10f;
+
+        finalScore *= Mathf.Lerp(1.2f, 0.8f, judge.strictness);
+
+        return Mathf.Clamp(finalScore, 0f, 10f);
     }
 
 
-    private float CalculateDifficultyScore(JudgeData judge, IReadOnlyList<SkatingSkill> routine)
+
+    private float CalculateDifficultyScore(IReadOnlyList<SkatingSkill> routine)
     {
 
-        float difficultyPoints = 0f;
-        float maximumDifficultyPoints = 0f;
+        float score = 0f;
+        float maximumScore = maxSkillDifficulty * maxDuration;
+
+        if (maximumScore <= 0f)
+            return 0f;
 
         foreach (var skill in routine)
         {
-            float contribution = skill.difficultyScore * skill.duration;
+            // each skill has a difficulty level and a duration
+            score += skill.difficultyScore * skill.duration;
+        }
+        return score / maximumScore;
+    }
+
+
+    private float CalculateJudgeBias(JudgeData judge, IReadOnlyList<SkatingSkill> routine)
+    {
+        // Calculate duration of all the skills
+        float totalDuration = 0f;
+        float favouriteSkill = 0f;
+
+        foreach (var skill in routine)
+        {
+            totalDuration += skill.duration;
 
             foreach (var value in skill.skillValues)
             {
                 if (value.category == judge.favouriteCategory)
                 {
-                    contribution *= judge.favouriteCategoryMultiplier;
-                    break;
+                    // if the skill is the judges favourite, calculate how much of the total routine did the skill include and show bias
+                    favouriteSkill += value.value * skill.duration;
                 }
             }
-
-            difficultyPoints += contribution;
-
-            maximumDifficultyPoints += 4f * skill.duration;
         }
-
-        if (maximumDifficultyPoints <= 0f)
-            return 0f;
-
-        return Mathf.Clamp((difficultyPoints / maximumDifficultyPoints) * 10f, 0f, 10f);
-    }
-
-    private float GetActionWindow()
-    {
-        return 3f;
-        switch (currentSkill.skillDifficulty)
+        if (totalDuration <= 0f)
         {
-            case Difficulty.Easy:
-                return 3f;
-            //                return 1.5f;
-
-            case Difficulty.Intermediate:
-                return 2.5f;
-            //                return 1.25f;
-
-            case Difficulty.Advanced:
-                return 2f;
-            //                return 1f;
-
-            case Difficulty.Expert:
-                return 1.5f;
-            //                return 0.75f;
-
-            default:
-                return 1f;
+            return 1f;
         }
+        float averageAffinity = favouriteSkill / totalDuration;
+        return Mathf.Lerp(1f, judge.favouriteCategoryMultiplier, averageAffinity);
     }
 
-    private void ClearExistingTargets()
+    public void DisplayResults(Dictionary<JudgeData, float> scores)
     {
-        foreach (Transform child in skillMovesPlayArea)
+        ClearExistingTargets();
+        JudgesScore.text = "Judges Scores:";
+        float finalScore = 0f;
+
+        List<KeyValuePair<JudgeData, float>> sortedScores = new List<KeyValuePair<JudgeData, float>>(scores);
+
+        sortedScores.Sort((a, b) => b.Value.CompareTo(a.Value));
+
+        foreach (KeyValuePair<JudgeData, float> score in sortedScores)
         {
-            Destroy(child.gameObject);
+            finalScore += score.Value;
+            JudgesScore.text += $"\n {score.Key.judgeName} :{score.Value:F1}";
         }
+
+        IceSkatingGame.Instance.score = (int)finalScore;
+        JudgesScore.text += $"\nFinal Score: {finalScore:F1}";
+        float averageScore = sortedScores.Count > 0 ? finalScore / sortedScores.Count : 0f;
+        JudgesScore.text += $"\nAverage Score: {averageScore:F1}";
+        StartCoroutine(EndGame());
     }
+
+
+    #endregion
+
+
+
+    #region End Game
 
     private IEnumerator EndGame()
     {
@@ -615,115 +531,51 @@ public class RoutineManager : MonoBehaviour
         IceSkatingGame.Instance.CheckForCompletion();
     }
 
+    #endregion
 
 
-    #region Obsolete
+
+    #region Helper Methods
 
 
-    private int GetSkillCount(SkatingSkill skill)
-    {
-        int count = 0;
-        foreach (var selectedSkill in selectedSkills)
+    private float GetRoutineDuration(IReadOnlyList<SkatingSkill> routine)
         {
-            if (selectedSkill == skill)
-                count++;
+            float total = 0f;
+            foreach (var skill in routine)
+            {
+                total += skill.duration;
+            }
+            return total;
         }
-        return count;
+
+
+    private float GetActionWindow()
+    {
+        //return 3f;
+        switch (currentSkill.skillDifficulty)
+        {
+            case Difficulty.Easy:
+                return 2f;
+            case Difficulty.Intermediate:
+                return 1.5f;
+            case Difficulty.Advanced:
+                return 1f;
+            case Difficulty.Expert:
+                return 0.5f;
+            default:
+                return 1f;
+        }
     }
 
-    public IReadOnlyList<SkatingSkill> GetRoutine()
+    private void ClearExistingTargets()
     {
-        return selectedSkills;
-    }
-
-
-    private void SpawnSwipeTarget()
-    {
-        Debug.Log("SpawnSwipeTraget");
-        GameObject swipeObject = Instantiate(swipePrefab, skillMovesPlayArea);
-
-        currentSwipeAction = swipeObject.GetComponent<SwipeAction>();
-
-        PositionSwipeMarkers();
-
-    }
-
-
-    private void SpawnTwoFingerTapTarget()
-    {
-        Debug.Log("SpawnTwoFingerTapTarget");
-        GameObject twoFingerTapObject = Instantiate(twoFingerTapPrefab, skillMovesPlayArea);
-        currentTwoFingerTapAction = twoFingerTapObject.GetComponent<TwoFingerTapAction>();
-
-        PositionTwoFingerTapMarkers();
-    }
-
-    private void SpawnTwoFingerDragTarget()
-    {
-        Debug.Log("SpawnTwoFingerDragTarget");
-        //GameObject twoFingerDragObject = Instantiate(twoFingerDragPrefab, skillMovesPlayArea);
-        //currentTwoFingerDragAction = twoFingerDragObject.GetComponent<TwoFingerTapAction>();
-
-        PositionTwoFingerDragMarkers();
-    }
-
-    private void PositionTwoFingerDragMarkers()
-    { }
-
-    private void PositionTwoFingerTapMarkers()
-    {
-        RectTransform leftRect = currentTwoFingerTapAction.BoxClick1;
-
-        RectTransform rightRect = currentTwoFingerTapAction.BoxClick2;
-
-        Rect areaRect = skillMovesPlayArea.rect;
-
-        float halfWidth = leftRect.rect.width * 0.5f;
-
-        float halfHeight = leftRect.rect.height * 0.5f;
-
-        Vector2 centrePosition = new Vector2(Random.Range(areaRect.xMin + 150f, areaRect.xMax - 150f), Random.Range(areaRect.yMin + halfHeight, areaRect.yMax - halfHeight));
-
-        leftRect.anchoredPosition = centrePosition + Vector2.left * 80f;
-
-        rightRect.anchoredPosition = centrePosition + Vector2.right * 80f;
-    }
-
-    private void PositionSwipeMarkers()
-    {
-        RectTransform startRect = currentSwipeAction.StartMarker;
-
-        RectTransform endRect = currentSwipeAction.EndMarker;
-
-        Rect areaRect = skillMovesPlayArea.rect;
-
-        float startHalfWidth = startRect.rect.width * 0.5f;
-
-        float startHalfHeight = startRect.rect.height * 0.5f;
-
-        Vector2 startPosition = new Vector2(UnityEngine.Random.Range(areaRect.xMin + startHalfWidth, areaRect.xMax - startHalfWidth),
-                                    UnityEngine.Random.Range(areaRect.yMin + startHalfHeight, areaRect.yMax - startHalfHeight));
-
-        Vector2 direction = UnityEngine.Random.insideUnitCircle.normalized;
-
-        float swipeDistance = 250;
-
-        Vector2 endPosition = startPosition + direction * swipeDistance;
-
-        float endHalfWidth = endRect.rect.width * 0.5f;
-
-        float endHalfHeight = endRect.rect.height * 0.5f;
-
-        endPosition.x = Mathf.Clamp(endPosition.x, areaRect.xMin + endHalfWidth, areaRect.xMax - endHalfWidth);
-        endPosition.y = Mathf.Clamp(endPosition.y, areaRect.yMin + endHalfHeight, areaRect.yMax - endHalfHeight);
-
-        startRect.anchoredPosition = startPosition;
-
-        endRect.anchoredPosition = endPosition;
+        foreach (Transform child in skillMovesPlayArea)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     #endregion
-
 
 
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a18c12f60f0fb148b67f9f89b29bea7, type: 3}
   m_Name: IceSkatingConfig
   m_EditorClassIdentifier: Assembly-CSharp::GameConfigurationData
-  gameName: Ice Skating
+  gameName: Skating
   description: Choose skills for your routine.\nClick Start and follow the instructions\nHigh
     skill movements score better.\nJudges are biased towards different moves.
   inputProfile: {fileID: 11400000, guid: 641857b39307afc488263ebe7695810c, type: 2}
