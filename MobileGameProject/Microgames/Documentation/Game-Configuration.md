@@ -1,72 +1,86 @@
-# Game Configuration Framework
+# Game Configuration and Input Profiles
 
 ## Overview
 
-This document describes the data-driven configuration, input profiles, movement profiles, UI information display, and player controller updates introduced in `featureGameConfiguration` within `MobileGameProject`.
+This document describes the data-driven configuration assets, bitwise input mode flags, and UI/controller components used across `MobileGameProject` (Unity 6.3, C#)[cite: 1, 2].
 
 ---
 
-## Configuration Data Assets (`ScriptableObject`)
+## Configuration Assets (`ScriptableObject`)
 
 ### `GameConfigurationData`
 
-- **Path:** `Assets/Scripts/Framework/Game Configuration/GameConfigurationData.cs`
-- **Menu:** `Framework/Game Configuration`
-- **Fields:**
-  - `gameName` (`string`): Display title for the microgame.
-  - `description` (`string`): Summary or ready-screen instructions for the microgame.
-  - `inputProfile` (`InputProfileData`): Reference to an input profile asset.
-  - `movementProfile` (`MovementProfileData`): Reference to a movement profile asset.
-  - `medalThresholds` (`MedalThresholdsData`): Reference to a medal threshold asset (`MicrogameCourse.ProgressionFramework`).
+Created via `[CreateAssetMenu(menuName = "Framework/Game Configuration")]` in `GameConfigurationData.cs` to group per-game metadata and profile/feedback references[cite: 1, 2].
 
-### `MovementProfileData`
+| Field | Type | Purpose |
+|---|---|---|
+| `gameName` | `string` | Configured display name for the game[cite: 1, 2] |
+| `description` | `string` | Configured instructions/description text for the game[cite: 1, 2] |
+| `inputProfile` | `InputProfileData` | Reference to supported input modes[cite: 1, 2] |
+| `movementProfile` | `MovementProfileData` | Reference to movement speed, smoothing, and bounds settings[cite: 1, 2] |
+| `medalThresholds` | `MedalThresholdsData` | Reference to Bronze, Silver, and Gold score thresholds[cite: 1, 2] |
+| `gameFeedbackData` | `GameFeedbackData` | Reference to configured success and failure feedback text and colours (added in `featureIceSkatingGame`)[cite: 2] |
 
-- **Path:** `Assets/Scripts/Framework/Movement/MovementProfileData.cs`
-- **Menu:** `Framework/Movement Profile`
-- **Fields:**
-  - `maxSpeed` (`float`, default `5f`)
-  - `acceleration` (`float`, default `7f`)
-  - `deceleration` (`float`, default `7f`)
-  - `useSmoothing` (`bool`, default `true`)
-  - `minX`, `maxX`, `minY`, `maxY` (`float`): Clamped movement bounds relative to `originalPosition`.
+### `GameFeedbackData`
+
+Created via `[CreateAssetMenu(menuName = "Framework/Game Feedback")]` in `GameFeedbackData.cs` (`featureIceSkatingGame`) to store configurable outcome feedback messages and colours[cite: 2].
+
+| Field | Type | Purpose |
+|---|---|---|
+| `success` | `string` | Success feedback message[cite: 2] |
+| `successColour` | `Color` | Colour associated with success feedback[cite: 2] |
+| `failure` | `string` | Failure feedback message[cite: 2] |
+| `failureColour` | `Color` | Colour associated with failure feedback[cite: 2] |
 
 ### `InputProfileData` & `InputMode`
 
-- **Paths:**
-  - `Assets/Scripts/Framework/Input/InputProfileData.cs` (`[CreateAssetMenu(menuName = "Framework/Input Profile")]`)
-  - `Assets/Scripts/Framework/Input/InputMode.cs` (`[System.Flags]`)
-- **Fields & Flags:**
-  - `InputProfileData.supportedInputs` (`InputMode`): Bitmask supporting `None = 0`, `Click = 1`, `DoubleClick = 2`, `Drag = 4`, `DragRelease = 8`, `TwoFingerDrag = 16`, and `TwoFingerTap = 32`.
+`InputProfileData` (`[CreateAssetMenu(menuName = "Framework/Input Profile")]`) wraps `public InputMode supportedInputs`[cite: 1, 2].
+
+`InputMode` is a `[System.Flags]` enum defining selectable input capabilities:
+
+* `None = 0`
+* `Click = 1`
+* `DoubleClick = 2`
+* `Drag = 4`
+* `DragRelease = 8`
+* `TwoFingerDrag = 16`
+* `TwoFingerTap = 32`[cite: 1, 2]
+
+### `MovementProfileData`
+
+Created via `[CreateAssetMenu(menuName = "Framework/Movement Profile")]` in `MovementProfileData.cs` to define movement parameters and bounds[cite: 1, 2].
+
+| Field | Type | Default / Purpose |
+|---|---|---|
+| `maxSpeed` | `float` | `5f` maximum speed setting[cite: 1, 2] |
+| `acceleration` | `float` | `7f` acceleration / lerp rate[cite: 1, 2] |
+| `deceleration` | `float` | `7f` deceleration setting[cite: 1, 2] |
+| `useSmoothing` | `bool` | `true` smoothing flag[cite: 1, 2] |
+| `minX` | `float` | Minimum X offset relative to `originalPosition.x`[cite: 1, 2] |
+| `maxX` | `float` | Maximum X offset relative to `originalPosition.x`[cite: 1, 2] |
+| `minY` | `float` | Minimum Y offset relative to `originalPosition.y`[cite: 1, 2] |
+| `maxY` | `float` | Maximum Y offset relative to `originalPosition.y`[cite: 1, 2] |
 
 ---
 
-## UI & Player Controller Integration
+## UI and Controller Integration
 
-### `GameInformationDisplay`
+### `GameInformationDisplay` (`MicrogameCourse.Framework.UI`)
 
-- **Path:** `Assets/Scripts/Framework/UI/GameInformationDisplay.cs` (`MicrogameCourse.Framework.UI`)
-- **Behaviour:** In `Start()`, reads `gameConfig` (`GameConfigurationData`) and assigns `gameConfig.gameName` to `gameHeadingText.text` and `gameConfig.description` to `gameReadyText.text`.
+* On `Start()`, sets `gameHeadingText.text` from `gameConfig.gameName` and `gameReadyText.text` from `gameConfig.description`[cite: 1, 2].
+* In `featureIceSkatingGame`, adds `[SerializeField] private TextMeshProUGUI feedbackText` along with `SuccessFeedback()` (setting `feedbackText.text = gameConfig.gameFeedbackData.success`) and `FailureFeedback()` (setting `feedbackText.text = gameConfig.gameFeedbackData.failure`)[cite: 2].
 
-### `PlayerController1`
+### `PlayerController` (`MicrogameCourse.Framework`)
 
-- **Path:** `Assets/Scripts/Framework/Player Controller/PlayerController1.cs` (`MicrogameCourse.Framework`)
-- **Behaviour:**
-  - Caches `MicrogameSession`, `Camera.main`, and `originalPosition` in `Awake()`.
-  - In `Update()`, returns early if `session == null || !session.isTimerStarted` or `Pointer.current == null`, then runs `HandleMovement()` and input mode handlers gated by `Supports(InputMode)` (`HasFlag`).
-  - `HandleMovement()` converts pointer screen coordinates to world space via `mainCamera.ScreenToWorldPoint(...)`, interpolates X and Y using `Mathf.Lerp(..., movement.acceleration * Time.deltaTime)`, and clamps X/Y within `[originalPosition + min/max]`.
-  - `HandleClick()` checks `Supports(InputMode.Click)` and, when `Pointer.current.press.wasPressedThisFrame` is true, invokes `game?.OnPointerPressed()`.
+* Reads `gameConfigData` (`GameConfigurationData`), caches `MicrogameSession`, `Camera.main`, and `originalPosition` in `Awake()`, and runs during `Update()` when `session != null && session.isTimerStarted` and `Pointer.current != null`[cite: 1, 2].
+* `HandleMovement()` converts `Pointer.current.position.ReadValue()` via `mainCamera.ScreenToWorldPoint(...)`, interpolates X and Y using `Mathf.Lerp` with `movement.acceleration * Time.deltaTime`, and clamps X and Y around `originalPosition` (`originalPosition.x + movement.minX..maxX`, `originalPosition.y + movement.minY..maxY`)[cite: 1, 2].
+* `Supports(InputMode inputMode)` checks `gameConfigData != null && gameConfigData.inputProfile != null && gameConfigData.inputProfile.supportedInputs.HasFlag(inputMode)`[cite: 1, 2].
+* `HandleClick()` forwards `Pointer.current.press.wasPressedThisFrame` via `game?.OnPointerPressed()` when `InputMode.Click` is supported; additional mode handlers (`HandleDoubleClick`, `HandleDrag`, `HandleDragAndRelease`, `HandleTwoFingerTap`, `HandleTwoFingerDrag`) currently check `Supports(...)` and return[cite: 1, 2].
 
 ---
 
-## Stubbed / Early Prototype Scripts in Branch
+## Known Limitations & Follow-Up Items
 
-- `PlayerAnalytics.cs` (`Assets/Scripts/Analytics/PlayerAnalytics.cs`): Initial async `UnityServices.InitializeAsync()` setup and `SendPlayerStartEvent(int level)` recording a `"pong_start"` custom event.
-- `ConsentManager.cs` (`Assets/Scripts/ConsentManager/ConsentManager.cs`), `GameManager.cs` (`Assets/Scripts/GameManager.cs`), and `Utility.cs` (`Assets/Scripts/Utility/Utility.cs`): Empty `MonoBehaviour` skeletons (`Start()` and `Update()`).
-
----
-
-## Known Limitations & Follow-Up
-
-- `PlayerController1.HandleMovement()` accesses `gameConfigData.movementProfile` and `mainCamera` without null checks, and `HandleClick()` logs `"Click"` every frame while `InputMode.Click` is enabled rather than only on press.
-- `deceleration` and `useSmoothing` on `MovementProfileData`, as well as `HandleDoubleClick()`, `HandleDrag()`, `HandleDragAndRelease()`, `HandleTwoFingerTap()`, and `HandleTwoFingerDrag()`, are not yet implemented.
-- `GameInformationDisplay.Start()` does not null-check `gameConfig`, `gameHeadingText`, or `gameReadyText`.
+* `GameInformationDisplay.Start()` does not null-check `gameConfig`, `gameHeadingText`, or `gameReadyText`, and `SuccessFeedback()` / `FailureFeedback()` do not null-check `feedbackText`, `gameConfig`, or `gameConfig.gameFeedbackData`, nor apply `successColour` / `failureColour`[cite: 1, 2].
+* `PlayerController.HandleMovement()` accesses `gameConfigData.movementProfile` and `mainCamera` without null checks, and `MovementProfileData.deceleration` and `useSmoothing` are not yet applied in `HandleMovement()`[cite: 1, 2].
+* Non-click input mode methods in `PlayerController` (`HandleDoubleClick`, `HandleDrag`, `HandleDragAndRelease`, `HandleTwoFingerTap`, `HandleTwoFingerDrag`) are currently stubbed[cite: 1, 2].
