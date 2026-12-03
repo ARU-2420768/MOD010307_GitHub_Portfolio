@@ -1,4 +1,3 @@
-
 # MOD010307 Mobile Game Programming
 
 ## Microgame Programming Portfolio
@@ -116,14 +115,19 @@ The game configuration iteration introduced data-driven configuration assets and
 - `GameInformationDisplay` for displaying configured game name and description UI text
 - Updated `PlayerController1` (`PlayerController1.cs`) reading `GameConfigurationData` / `MovementProfileData` (`Mathf.Lerp` smoothing toward pointer world X/Y clamped to `minX`/`maxX`/`minY`/`maxY` around `originalPosition`) and gating input modes via `InputMode` flags (`HasFlag`) and `OnPointerPressed()`
 
-This iterative process demonstrates the progression from a playable prototype into a movement and control microgame integrated with progression tracking and configurable profiles.
+#### Unit Testing & Controller Refinement (`featureUnitTesting`)
+
+The unit testing iteration added NUnit EditMode unit tests (`Assets/Tests/Editmode/Unit/`) covering `InputProfileTests`, `MedalTests`, and `MovementProfileTests`, and refactored `PlayerController` (`PlayerController.cs`) to use `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode` flags, `Mathf.Lerp` smoothing/clamping around `originalPosition`, and null-safe `game?.OnPointerPressed()` forwarding.
+
+This iterative process demonstrates the progression from a playable prototype into a movement and control microgame integrated with progression tracking, configurable profiles, and automated unit tests.
 
 ### Primary student-authored scripts
 
 | Script | Purpose |
 |----------|-----------|
 | SlalomGame.cs | Controls gate generation, game flow, scoring, progress tracking, medal evaluation, and win completion |
-| PlayerController1.cs | Handles pointer-based movement (`Mathf.Lerp` + clamped X/Y bounds from `MovementProfileData`), `InputMode` flag checks, and `OnPointerPressed()` forwarding |
+| PlayerController.cs | Handles profile-driven pointer movement (`Mathf.Lerp` + clamped X/Y bounds from `MovementProfileData`), `InputMode` flag checks, and null-safe `game?.OnPointerPressed()` forwarding |
+| PlayerController1.cs | Earlier controller variant from `featureGameConfiguration` with pointer movement, `InputMode` flag checks, and `OnPointerPressed()` forwarding |
 | MoveGates.cs | Controls gate movement, speed bounds/scaling, and trigger-based gate feedback |
 | RemoveGate.cs | Removes gates and triggers replacement generation |
 | GateScript.cs | Handles gate feedback, interaction states, and speed reset on side triggers |
@@ -147,7 +151,7 @@ The following gameplay systems are presented as student-authored programming evi
 | Variables & Data Types | Gate speeds, score, `gatesCleared`, `originalPosition`, and gate positions |
 | Methods & Parameters | `CreateNewGate()`, `UpdateProgress()`, `ShowFeedback()`, `GatePassed()`, `CalculateMedal()`, `CheckForCompletion()`, `Supports(InputMode)` |
 | Conditions | Gate interaction, movement control, `InputMode` flag checks, medal thresholds, and completion checks |
-| Classes & Encapsulation | `SlalomGame`, `PlayerController1`, `MoveGates`, `GateScript`, `RemoveGate`, `GameInformationDisplay` |
+| Classes & Encapsulation | `SlalomGame`, `PlayerController`, `PlayerController1`, `MoveGates`, `GateScript`, `RemoveGate`, `GameInformationDisplay` |
 | Arrays | `Kitzbuhel` gate positions and `Kitzbuhel_Gates` prefab selection |
 | Loops | Initial gate generation |
 | Vectors | `Vector3.down` movement, `ScreenToWorldPoint`, `Mathf.Lerp` X/Y positioning, and `originalPosition` bounds |
@@ -157,6 +161,7 @@ The following gameplay systems are presented as student-authored programming evi
 | Object Lifecycle | `Instantiate()`, `Destroy()`, and `DontDestroyOnLoad` |
 | Input System | Pointer-based movement, bounds clamping, and press detection |
 | Data-Driven Config | `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, and `MedalThresholdsData` (`ScriptableObject` assets) |
+| Unit Testing (NUnit) | `InputProfileTests`, `MedalTests`, and `MovementProfileTests` under `Assets/Tests/Editmode/Unit/` |
 
 ### Key Pull Requests
 
@@ -166,6 +171,7 @@ The following gameplay systems are presented as student-authored programming evi
 | Movement Controls | Added touch controls, scoring, gate progression, fast gates and gameplay balancing |
 | Progression (`featureProgression`) | Added medal/progression framework, main menu medal display, `OnPointerPressed()` hook, scene routes (`Shooting`, `SkiJump`, `Curling`), `SlalomGame` completion/medals, and initial `ShootingGame` script |
 | Game Configuration (`featureGameConfiguration`) | Added `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode` flags, `GameInformationDisplay`, and `PlayerController1` profile-driven movement/input |
+| Unit Testing (`featureUnitTesting`) | Added NUnit EditMode unit tests (`InputProfileTests`, `MedalTests`, `MovementProfileTests`) and updated `PlayerController` with profile-driven movement, `InputMode` flags, and `game?.OnPointerPressed()` |
 
 
 ### Key Commits
@@ -248,15 +254,16 @@ _Add links to pull requests showing the development and refinement of this micro
 | Variables and Data Types | `SlalomGame.cs`, `ShootingGame.cs`, `MedalThresholdsData.cs`, `MovementProfileData.cs` |
 | Methods and Parameters | `CreateNewGate()`, `GatePassed()`, `CalculateMedal()`, `AwardMedal()`, `Supports(InputMode)` |
 | Conditions | Gate interaction logic, `Supports(InputMode)`, `CalculateMedal()`, `CheckForCompletion()` |
-| Classes and Encapsulation | `SlalomGame`, `PlayerController1`, `GameConfigurationData`, `GameInformationDisplay`, `MedalManager`, `MainMenuController` |
+| Classes and Encapsulation | `SlalomGame`, `PlayerController`, `PlayerController1`, `GameConfigurationData`, `GameInformationDisplay`, `MedalManager`, `MainMenuController` |
 | Arrays, Collections & Flags | `Kitzbuhel` / `Kitzbuhel_Gates` arrays, `MedalDisplay[]`, `Dictionary<string, MedalType>`, `[Flags]` `InputMode` |
 | Loops | Initial gate generation and `MainMenuController.RefreshMedals()` |
 | Vectors | `Vector3.down`, `ScreenToWorldPoint`, and `Mathf.Lerp` X/Y positioning |
-| Delta Time | Gate movement and `PlayerController1` smoothing |
+| Delta Time | Gate movement and `PlayerController` / `PlayerController1` smoothing |
 | Events & Input | `OnTriggerEnter2D()`, `Pointer.current`, `OnPointerPressed()` |
 | Object Lifecycle | `Instantiate()`, `Destroy()`, `DontDestroyOnLoad` |
 | Data Assets & UI | `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `MedalThresholdsData`, `GameInformationDisplay`, `MainMenuController`, `MedalDisplay` |
 | Scene Management | `SceneNavigator` (`Slalom`, `Shooting`, `SkiJump`, `Curling`, `MainMenu`, `PracticeTap`) |
+| Unit Tests | `InputProfileTests.cs`, `MedalTests.cs`, `MovementProfileTests.cs` |
 
 # Shared Framework
 
@@ -268,7 +275,7 @@ The framework documentation explains how the microgames are connected (`Microgam
 
 # Testing and Debugging
 
-See [Testing documentation](Documentation/Testing.md).
+See [Testing documentation](Documentation/Testing.md) and EditMode unit tests in `Assets/Tests/Editmode/Unit/` (`InputProfileTests.cs`, `MedalTests.cs`, `MovementProfileTests.cs`).
 
 Supporting screenshots, logs, recordings or other evidence may be stored in:
 
@@ -296,10 +303,10 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 | Learning Outcome | Main Evidence |
 |---|---|
-| LO1 – Programming knowledge and syntax | Microgame source code, configuration/progression/framework code, Microgame READMEs and relevant pull requests |
+| LO1 – Programming knowledge and syntax | Microgame source code, configuration/progression/framework code, unit tests, Microgame READMEs and relevant pull requests |
 | LO2 – Game-engine features and mobile framework | Shared framework, configuration & medal systems, mobile/pointer input/UI and framework pull requests |
 | LO3 – Student-authored mobile game components | Identified source files within the microgames |
-| LO4 – Testing simple game components | Testing documentation, commits, pull requests and supporting evidence |
+| LO4 – Testing simple game components | NUnit EditMode unit tests, testing documentation, commits, pull requests and supporting evidence |
 | LO5 – Performance evaluation and optimisation | Performance investigation and profiler evidence |
 
 ---
@@ -336,7 +343,7 @@ Generative AI was used where permitted by the assessment brief for:
 - Unity API explanations
 - Debugging suggestions
 - Architecture discussion
-- Configuration, progression framework, and integration support
+- Configuration, progression framework, unit testing, and integration support
 
 AI was not used to generate the student-authored gameplay systems presented as primary evidence for Learning Outcome 3.
 
