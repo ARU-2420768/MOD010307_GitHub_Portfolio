@@ -1,4 +1,3 @@
-
 # MOD010307 Mobile Game Programming
 
 ## Microgame Programming Portfolio
@@ -51,9 +50,9 @@ After cloning this repository:
 
 6. Confirm that the Unity project contains:
 
-   - `MobileGameProject/Assets/`
-   - `MobileGameProject/Packages/`
-   - `MobileGameProject/ProjectSettings/`
+- `MobileGameProject/Assets/`
+- `MobileGameProject/Packages/`
+- `MobileGameProject/ProjectSettings/`
 
 7. Open the project in Unity and confirm that it runs correctly.
 8. Commit the newly created Unity project files to the repository.
@@ -76,7 +75,7 @@ Player navigation using touch input, vectors, delta time and game state manageme
 
 ### Development History
 
-The Slalom microgame was developed across two pull requests.
+The Slalom microgame was developed iteratively across pull requests:
 
 #### Slalom Game
 
@@ -100,17 +99,25 @@ The second iteration expanded the game by introducing:
 - Difficulty progression
 - Gameplay balancing
 
-This iterative process demonstrates the progression from a playable prototype into a complete movement and control microgame.
+#### Progression Integration (`featureProgression`)
+
+The progression iteration connected Slalom with the shared medal and progression framework by introducing:
+
+- `MedalThresholdsData` (`ScriptableObject`) threshold configuration for Bronze, Silver, and Gold
+- `GatePassed()`, `CalculateMedal()`, and `CheckForCompletion()` / `Win()` completion flow
+- `OnPointerPressed()` forwarding from `PlayerController` via `MicrogameBehaviour`
+
+This iterative process demonstrates the progression from a playable prototype into a movement and control microgame integrated with progression tracking.
 
 ### Primary student-authored scripts
 
 | Script | Purpose |
 |----------|-----------|
-| SlalomGame.cs | Controls gate generation, game flow, scoring and progress tracking |
-| PlayerController.cs | Handles player steering using touch input |
-| MoveGates.cs | Controls gate movement and difficulty progression |
-| RemoveGate.cs | Removes gates and generates replacements |
-| GateScript.cs | Handles gate feedback and interaction states |
+| SlalomGame.cs | Controls gate generation, game flow, scoring, progress tracking, medal evaluation, and win completion |
+| PlayerController.cs | Handles player steering using touch/pointer input and forwards pointer press events via `OnPointerPressed()` |
+| MoveGates.cs | Controls gate movement, speed bounds/scaling, and trigger-based gate feedback |
+| RemoveGate.cs | Removes gates and triggers replacement generation |
+| GateScript.cs | Handles gate feedback, interaction states, and speed reset on side triggers |
 
 ### Primary LO3 Evidence
 
@@ -118,28 +125,29 @@ The following gameplay systems are presented as student-authored programming evi
 
 - Array-driven gate generation
 - Continuous gate replacement system
-- Touch-controlled player movement
-- Gate speed progression
-- Score tracking system
+- Touch-controlled player movement and pointer press forwarding
+- Gate speed progression and speed reset
+- Score and completion tracking system
 - Trigger-based gate interaction
-- Dynamic difficulty scaling
+- Dynamic difficulty scaling and medal evaluation
 
 ### Programming Concepts Demonstrated
 
 | Concept | Evidence |
 |----------|----------|
-| Variables & Data Types | Gate speeds, score tracking and gate positions |
-| Methods & Parameters | CreateNewGate(), UpdateProgress(), ShowFeedback() |
-| Conditions | Gate interaction and movement control |
-| Classes & Encapsulation | SlalomGame, PlayerController, MoveGates |
-| Arrays | Kitzbuhel gate positions and gate prefab selection |
+| Variables & Data Types | Gate speeds, score, `gatesCleared`, and gate positions |
+| Methods & Parameters | `CreateNewGate()`, `UpdateProgress()`, `ShowFeedback()`, `GatePassed()`, `CalculateMedal()`, `CheckForCompletion()` |
+| Conditions | Gate interaction, movement control, medal thresholds, and completion checks |
+| Classes & Encapsulation | `SlalomGame`, `PlayerController`, `MoveGates`, `GateScript`, `RemoveGate` |
+| Arrays | `Kitzbuhel` gate positions and `Kitzbuhel_Gates` prefab selection |
 | Loops | Initial gate generation |
-| Vectors | Vector3.down movement and player positioning |
-| Delta Time | Frame-rate independent movement |
-| Events | OnTriggerEnter2D() |
-| Collections | Gate arrays and prefab arrays |
-| Object Lifecycle | Instantiate() and Destroy() |
-| Input System | Pointer-based touch steering |
+| Vectors | `Vector3.down` movement, `ScreenToWorldPoint`, and player positioning |
+| Delta Time | Frame-rate independent movement and steering |
+| Events | `OnTriggerEnter2D()` and `OnPointerPressed()` |
+| Collections | Gate arrays, prefab arrays, and `MedalManager` dictionary |
+| Object Lifecycle | `Instantiate()`, `Destroy()`, and `DontDestroyOnLoad` |
+| Input System | Pointer-based steering and press detection |
+| Data-Driven Config | `MedalThresholdsData` (`ScriptableObject`) |
 
 ### Key Pull Requests
 
@@ -147,6 +155,7 @@ The following gameplay systems are presented as student-authored programming evi
 |--------------|---------|
 | Slalom Game | Initial Slalom implementation, countdown system and gate framework |
 | Movement Controls | Added touch controls, scoring, gate progression, fast gates and gameplay balancing |
+| Progression (`featureProgression`) | Added medal/progression framework, main menu medal display, `OnPointerPressed()` hook, scene routes (`Shooting`, `SkiJump`, `Curling`), `SlalomGame` completion/medals, and initial `ShootingGame` script |
 
 
 ### Key Commits
@@ -165,7 +174,7 @@ The following gameplay systems are presented as student-authored programming evi
 
 ## 2. Physics and Interaction
 
-**Game title:**  
+**Game title:** _Pending selection (e.g., Ski Jump or Curling)_  
 **Location:** [Microgame documentation](Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
@@ -173,17 +182,17 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+_Add links to the scripts presented as evidence for this microgame once implemented._
 
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+_Add links to pull requests showing the development and refinement of this microgame (`SkiJump` scene route added in `featureProgression`)._
 
 ---
 
 ## 3. Timing, State and Logic
 
-**Game title:**  
+**Game title:** _Shooting (initial prototype in `featureProgression`)_  
 **Location:** [Microgame documentation](Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
@@ -191,17 +200,21 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+| Script | Purpose |
+|----------|-----------|
+| ShootingGame.cs | Initial microgame script integrating `MedalThresholdsData`, `MedalManager`, `OnPointerPressed()` / `ShotFired()`, and `Win()` |
 
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+| Pull Request | Purpose |
+|--------------|---------|
+| Progression (`featureProgression`) | Introduced initial `ShootingGame` script, `OnPointerPressed()` hook, and `SceneNavigator` route for `Shooting` |
 
 ---
 
 ## 4. Data, Collections and Algorithms
 
-**Game title:**  
+**Game title:** _Pending selection (e.g., Curling)_  
 **Location:** [Microgame documentation](Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
@@ -209,11 +222,11 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+_Add links to the scripts presented as evidence for this microgame once implemented._
 
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+_Add links to pull requests showing the development and refinement of this microgame (`Curling` scene route added in `featureProgression`)._
 
 ---
 
@@ -222,24 +235,24 @@ _Add links to pull requests showing the development and refinement of this micro
 
 | Concept | Evidence |
 |----------|----------|
-| Variables and Data Types | SlalomGame.cs |
-| Methods and Parameters | CreateNewGate() |
-| Conditions | Gate interaction logic |
-| Classes and Encapsulation | SlalomGame, PlayerController |
-| Arrays | Kitzbuhel gate positions |
-| Loops | Initial gate generation |
-| Vectors | Vector3.down |
-| Delta Time | Gate movement |
-| Events | OnTriggerEnter2D() |
-| Collections | Gate arrays |
-| Object Lifecycle | Instantiate() and Destroy() |
-| Touch Input | PlayerController |
+| Variables and Data Types | `SlalomGame.cs`, `ShootingGame.cs`, `MedalThresholdsData.cs` |
+| Methods and Parameters | `CreateNewGate()`, `GatePassed()`, `CalculateMedal()`, `AwardMedal()` |
+| Conditions | Gate interaction logic, `CalculateMedal()`, `CheckForCompletion()` |
+| Classes and Encapsulation | `SlalomGame`, `PlayerController`, `MedalManager`, `MainMenuController` |
+| Arrays & Collections | `Kitzbuhel` / `Kitzbuhel_Gates` arrays, `MedalDisplay[]`, `Dictionary<string, MedalType>` |
+| Loops | Initial gate generation and `MainMenuController.RefreshMedals()` |
+| Vectors | `Vector3.down` and `ScreenToWorldPoint` |
+| Delta Time | Gate movement and steering |
+| Events & Input | `OnTriggerEnter2D()`, `Pointer.current`, `OnPointerPressed()` |
+| Object Lifecycle | `Instantiate()`, `Destroy()`, `DontDestroyOnLoad` |
+| Data Assets & UI | `MedalThresholdsData` (`ScriptableObject`), `MainMenuController`, `MedalDisplay` |
+| Scene Management | `SceneNavigator` (`Slalom`, `Shooting`, `SkiJump`, `Curling`, `MainMenu`, `PracticeTap`) |
 
 # Shared Framework
 
-See [Framework documentation](Documentation/Framework.md).
+See [Framework documentation](Documentation/Framework.md) and [Progression and Framework documentation](Documentation/Progression-and-Framework.md).
 
-The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
+The framework documentation explains how the microgames are connected (`MicrogameBehaviour`, `MicrogameSession`, `SceneNavigator`), how progression and medal tracking work (`MedalType`, `EventResult`, `MedalDisplay`, `MedalManager`, `MedalThresholdsData`, `MainMenuController`), and identifies permitted AI-supported development used to create, review, or integrate the framework.
 
 ---
 
@@ -273,9 +286,9 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 | Learning Outcome | Main Evidence |
 |---|---|
-| LO1 – Programming knowledge and syntax | Microgame source code, Microgame READMEs and relevant pull requests |
-| LO2 – Game-engine features and mobile framework | Shared framework, mobile input/UI and framework pull requests |
-| LO3 – Student-authored mobile game components | Identified source files within the four microgames |
+| LO1 – Programming knowledge and syntax | Microgame source code, progression/framework code, Microgame READMEs and relevant pull requests |
+| LO2 – Game-engine features and mobile framework | Shared framework, progression/medal system, mobile/pointer input/UI and framework pull requests |
+| LO3 – Student-authored mobile game components | Identified source files within the microgames |
 | LO4 – Testing simple game components | Testing documentation, commits, pull requests and supporting evidence |
 | LO5 – Performance evaluation and optimisation | Performance investigation and profiler evidence |
 
@@ -285,11 +298,11 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 ## Emulator
 
-1. Open MobileGameProject in Unity 6.
-2. Open the Main Menu scene.
+1. Open MobileGameProject in Unity 6.3.
+2. Open the Main Menu scene (ensuring scenes such as `MainMenu`, `Slalom`, `Shooting`, `SkiJump`, `Curling`, and `PracticeTap` are in the build scene list).
 3. Enter Play Mode.
-4. Select Slalom from the microgame menu.
-5. Verify the countdown begins and gameplay starts.
+4. Select a microgame from the microgame menu (such as Slalom or Shooting).
+5. Verify the countdown begins, gameplay starts, and medals update on return to the main menu where applicable.
 
 ## Physical Device
 
@@ -313,6 +326,7 @@ Generative AI was used where permitted by the assessment brief for:
 - Unity API explanations
 - Debugging suggestions
 - Architecture discussion
+- Progression framework and integration support
 
 AI was not used to generate the student-authored gameplay systems presented as primary evidence for Learning Outcome 3.
 
