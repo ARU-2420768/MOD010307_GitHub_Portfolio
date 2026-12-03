@@ -119,7 +119,11 @@ The game configuration iteration introduced data-driven configuration assets and
 
 The unit testing iteration added NUnit EditMode unit tests (`Assets/Tests/Editmode/Unit/`) covering `InputProfileTests`, `MedalTests`, and `MovementProfileTests`, and refactored `PlayerController` (`PlayerController.cs`) to use `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode` flags, `Mathf.Lerp` smoothing/clamping around `originalPosition`, and null-safe `game?.OnPointerPressed()` forwarding.
 
-This iterative process demonstrates the progression from a playable prototype into a movement and control microgame integrated with progression tracking, configurable profiles, and automated unit tests.
+#### Ice Skating & Gate Generation Updates (`featureIceSkatingGame`)
+
+The ice skating iteration expanded `SlalomGame.cs` by re-enabling `CreateNewGate()` instantiation/index incrementing, expanding `Kitzbuhel_Gates` to 9 entries in `Awake()`, and expanding `InitialiseFirstNewGates()` to loop `i < 6`.
+
+This iterative process demonstrates the progression from a playable prototype into a movement and control microgame integrated with progression tracking, configurable profiles, automated unit tests, and continuous gate spawning.
 
 ### Primary student-authored scripts
 
@@ -172,6 +176,7 @@ The following gameplay systems are presented as student-authored programming evi
 | Progression (`featureProgression`) | Added medal/progression framework, main menu medal display, `OnPointerPressed()` hook, scene routes (`Shooting`, `SkiJump`, `Curling`), `SlalomGame` completion/medals, and initial `ShootingGame` script |
 | Game Configuration (`featureGameConfiguration`) | Added `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode` flags, `GameInformationDisplay`, and `PlayerController1` profile-driven movement/input |
 | Unit Testing (`featureUnitTesting`) | Added NUnit EditMode unit tests (`InputProfileTests`, `MedalTests`, `MovementProfileTests`) and updated `PlayerController` with profile-driven movement, `InputMode` flags, and `game?.OnPointerPressed()` |
+| Ice Skating (`featureIceSkatingGame`) | Re-enabled `SlalomGame.CreateNewGate()` spawning, expanded `Kitzbuhel_Gates` (9 entries) and `InitialiseFirstNewGates()` (`i < 6`), and added Ice Skating (`IceSkatingGame`, `SkatingSkill`, `Difficulty`, `DifficultyColours`, `SkillManager`, `GradingFrameController`), `GameFeedbackData`, and `SceneNavigator.OpenIceSkatingGame()` |
 
 
 ### Key Commits
@@ -208,7 +213,7 @@ _Add links to pull requests showing the development and refinement of this micro
 
 ## 3. Timing, State and Logic
 
-**Game title:** _Shooting (initial prototype in `featureProgression`)_  
+**Game title:** _Shooting (initial prototype in `featureProgression`) and Ice Skating (`IceSkatingGame` & `SkillManager` prototype in `featureIceSkatingGame`)_  
 **Location:** [Microgame documentation](Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
@@ -219,12 +224,16 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 | Script | Purpose |
 |----------|-----------|
 | ShootingGame.cs | Initial microgame script integrating `MedalThresholdsData`, `MedalManager`, `OnPointerPressed()` / `ShotFired()`, and `Win()` |
+| IceSkatingGame.cs | Initial Ice Skating microgame script wired to `OnPointerPressed()` / `ShotFired()`, `MedalThresholdsData`, `MedalManager`, and `Win()` |
+| SkillManager.cs | Populates a `3x3` skill grid from `SkatingSkill[]` (`ScriptableObject` assets), maps `Difficulty` enum values via `DifficultyColours.Colours` (`Dictionary<Difficulty, Color32>`), and sizes jump/spin/twist/artistic bars |
+| SkatingSkill.cs, Difficulty.cs, DifficultyColours.cs | Data definitions (`ScriptableObject`, `Difficulty` enum, and `Dictionary<Difficulty, Color32>` colour lookup) for skating skills |
 
 ### Key pull requests
 
 | Pull Request | Purpose |
 |--------------|---------|
 | Progression (`featureProgression`) | Introduced initial `ShootingGame` script, `OnPointerPressed()` hook, and `SceneNavigator` route for `Shooting` |
+| Ice Skating (`featureIceSkatingGame`) | Added `IceSkatingGame`, `SkatingSkill`, `Difficulty`, `DifficultyColours`, `SkillManager`, `GradingFrameController`, `GameFeedbackData`, and `SceneNavigator.OpenIceSkatingGame()` (`"IceSkating"`) |
 
 ---
 
@@ -251,25 +260,25 @@ _Add links to pull requests showing the development and refinement of this micro
 
 | Concept | Evidence |
 |----------|----------|
-| Variables and Data Types | `SlalomGame.cs`, `ShootingGame.cs`, `MedalThresholdsData.cs`, `MovementProfileData.cs` |
-| Methods and Parameters | `CreateNewGate()`, `GatePassed()`, `CalculateMedal()`, `AwardMedal()`, `Supports(InputMode)` |
+| Variables and Data Types | `SlalomGame.cs`, `ShootingGame.cs`, `IceSkatingGame.cs`, `SkatingSkill.cs`, `MedalThresholdsData.cs`, `MovementProfileData.cs`, `GameFeedbackData.cs` |
+| Methods and Parameters | `CreateNewGate()`, `GatePassed()`, `CalculateMedal()`, `AwardMedal()`, `Supports(InputMode)`, `SuccessFeedback()`, `FailureFeedback()` |
 | Conditions | Gate interaction logic, `Supports(InputMode)`, `CalculateMedal()`, `CheckForCompletion()` |
-| Classes and Encapsulation | `SlalomGame`, `PlayerController`, `PlayerController1`, `GameConfigurationData`, `GameInformationDisplay`, `MedalManager`, `MainMenuController` |
-| Arrays, Collections & Flags | `Kitzbuhel` / `Kitzbuhel_Gates` arrays, `MedalDisplay[]`, `Dictionary<string, MedalType>`, `[Flags]` `InputMode` |
-| Loops | Initial gate generation and `MainMenuController.RefreshMedals()` |
-| Vectors | `Vector3.down`, `ScreenToWorldPoint`, and `Mathf.Lerp` X/Y positioning |
+| Classes and Encapsulation | `SlalomGame`, `PlayerController`, `PlayerController1`, `IceSkatingGame`, `SkillManager`, `SkatingSkill`, `DifficultyColours`, `GameConfigurationData`, `GameFeedbackData`, `GameInformationDisplay`, `MedalManager`, `MainMenuController` |
+| Arrays, Collections & Flags | `Kitzbuhel` / `Kitzbuhel_Gates` arrays, `SkatingSkill[]`, `MedalDisplay[]`, `Dictionary<string, MedalType>`, `Dictionary<Difficulty, Color32>`, `[Flags]` `InputMode` |
+| Loops | Initial gate generation, `SkillManager.Start()` grid generation, and `MainMenuController.RefreshMedals()` |
+| Vectors | `Vector3.down`, `ScreenToWorldPoint`, `Mathf.Lerp` X/Y positioning, and `RectTransform` grid positioning |
 | Delta Time | Gate movement and `PlayerController` / `PlayerController1` smoothing |
 | Events & Input | `OnTriggerEnter2D()`, `Pointer.current`, `OnPointerPressed()` |
 | Object Lifecycle | `Instantiate()`, `Destroy()`, `DontDestroyOnLoad` |
-| Data Assets & UI | `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `MedalThresholdsData`, `GameInformationDisplay`, `MainMenuController`, `MedalDisplay` |
-| Scene Management | `SceneNavigator` (`Slalom`, `Shooting`, `SkiJump`, `Curling`, `MainMenu`, `PracticeTap`) |
+| Data Assets & UI | `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `MedalThresholdsData`, `GameFeedbackData`, `SkatingSkill`, `GameInformationDisplay`, `MainMenuController`, `MedalDisplay` |
+| Scene Management | `SceneNavigator` (`Slalom`, `Shooting`, `SkiJump`, `Curling`, `IceSkating`, `MainMenu`, `PracticeTap`) |
 | Unit Tests | `InputProfileTests.cs`, `MedalTests.cs`, `MovementProfileTests.cs` |
 
 # Shared Framework
 
 See [Framework documentation](Documentation/Framework.md) and [Progression and Framework documentation](Documentation/Progression-and-Framework.md).
 
-The framework documentation explains how the microgames are connected (`MicrogameBehaviour`, `MicrogameSession`, `SceneNavigator`), how configuration and progression/medal tracking work (`GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode`, `GameInformationDisplay`, `MedalType`, `EventResult`, `MedalDisplay`, `MedalManager`, `MedalThresholdsData`, `MainMenuController`), and identifies permitted AI-supported development used to create, review, or integrate the framework.
+The framework documentation explains how the microgames are connected (`MicrogameBehaviour`, `MicrogameSession`, `SceneNavigator`), how configuration, feedback, and progression/medal tracking work (`GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode`, `GameFeedbackData`, `GameInformationDisplay`, `MedalType`, `EventResult`, `MedalDisplay`, `MedalManager`, `MedalThresholdsData`, `MainMenuController`), and identifies permitted AI-supported development used to create, review, or integrate the framework.
 
 ---
 
@@ -303,8 +312,8 @@ See [References and Credits](Documentation/References-and-Credits.md).
 
 | Learning Outcome | Main Evidence |
 |---|---|
-| LO1 – Programming knowledge and syntax | Microgame source code, configuration/progression/framework code, unit tests, Microgame READMEs and relevant pull requests |
-| LO2 – Game-engine features and mobile framework | Shared framework, configuration & medal systems, mobile/pointer input/UI and framework pull requests |
+| LO1 – Programming knowledge and syntax | Microgame source code, configuration/feedback/progression/framework code, unit tests, Microgame READMEs and relevant pull requests |
+| LO2 – Game-engine features and mobile framework | Shared framework, configuration, feedback & medal systems, mobile/pointer input/UI and framework pull requests |
 | LO3 – Student-authored mobile game components | Identified source files within the microgames |
 | LO4 – Testing simple game components | NUnit EditMode unit tests, testing documentation, commits, pull requests and supporting evidence |
 | LO5 – Performance evaluation and optimisation | Performance investigation and profiler evidence |
@@ -316,10 +325,10 @@ See [References and Credits](Documentation/References-and-Credits.md).
 ## Emulator
 
 1. Open MobileGameProject in Unity 6.3.
-2. Open the Main Menu scene (ensuring scenes such as `MainMenu`, `Slalom`, `Shooting`, `SkiJump`, `Curling`, and `PracticeTap` are in the build scene list).
+2. Open the Main Menu scene (ensuring scenes such as `MainMenu`, `Slalom`, `Shooting`, `SkiJump`, `Curling`, `IceSkating`, and `PracticeTap` are in the build scene list).
 3. Enter Play Mode.
-4. Select a microgame from the microgame menu (such as Slalom or Shooting).
-5. Verify the countdown begins, gameplay starts, and medals / configured game info update as expected.
+4. Select a microgame from the microgame menu (such as Slalom, Shooting, or Ice Skating).
+5. Verify the countdown begins, gameplay starts, and medals / configured game info & feedback update as expected.
 
 ## Physical Device
 
@@ -343,7 +352,7 @@ Generative AI was used where permitted by the assessment brief for:
 - Unity API explanations
 - Debugging suggestions
 - Architecture discussion
-- Configuration, progression framework, unit testing, and integration support
+- Configuration, feedback, progression framework, unit testing, and integration support
 
 AI was not used to generate the student-authored gameplay systems presented as primary evidence for Learning Outcome 3.
 
