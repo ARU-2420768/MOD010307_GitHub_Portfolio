@@ -22,7 +22,7 @@ Slalom is a skiing microgame where the player must navigate through a continuous
 - Parallel Arrays & Modulus Indexing
 - Speed Progression & Feedback UI
 - Medal Thresholds & Completion (`MedalThresholdsData`, `MedalManager`, `CalculateMedal()`, `CheckForCompletion()`)
-- Profile-Driven Movement & Input Flags (`GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode`, `GameInformationDisplay`)
+- Profile-Driven Movement & Input Flags (`GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode`, `GameInformationDisplay`, `GameFeedbackData`)
 - Unit Testing (`InputProfileTests`, `MedalTests`, `MovementProfileTests`)
 
 ---
@@ -42,6 +42,8 @@ In `featureProgression`, `PlayerController` also checks `Pointer.current.press.w
 In `featureGameConfiguration`, `PlayerController1` (`MicrogameCourse.Framework.PlayerController1`) introduces profile-driven configuration via `GameConfigurationData` (`inputProfile`, `movementProfile`, `medalThresholds`, `gameName`, `description`), `MovementProfileData` (`maxSpeed`, `acceleration`, `deceleration`, `useSmoothing`, `minX`, `maxX`, `minY`, `maxY`), `InputProfileData` (`supportedInputs`), and `[Flags]` `InputMode` (`None`, `Click`, `DoubleClick`, `Drag`, `DragRelease`, `TwoFingerDrag`, `TwoFingerTap`), interpolating X and Y smoothly with `Mathf.Lerp` toward pointer world coordinates clamped around `originalPosition` (`minX`/`maxX`/`minY`/`maxY`) while checking `Supports(InputMode)` (`HasFlag`) and `Pointer.current.press.wasPressedThisFrame` before calling `game?.OnPointerPressed()`; `GameInformationDisplay` also displays `gameConfig.gameName` and `gameConfig.description` on `Start()`.
 
 In `featureUnitTesting`, `PlayerController` (`MicrogameCourse.Framework.PlayerController`) adopts the profile-driven configuration pattern (`gameConfigData` with `GameConfigurationData` / `MovementProfileData` / `InputProfileData`, `Mathf.Lerp` X/Y movement clamped around `originalPosition`, `Supports(InputMode)` flag checks, and `game?.OnPointerPressed()`), alongside NUnit EditMode tests in `Assets/Tests/Editmode/Unit/` (`InputProfileTests.cs`, `MedalTests.cs`, and `MovementProfileTests.cs`).
+
+In `featureIceSkatingGame`, `SlalomGame` re-enables `CreateNewGate()` instantiation and index incrementing (`Instantiate(Kitzbuhel_Gates[gateNumber % Kitzbuhel_Gates.Length], new Vector3(Kitzbuhel[gateNumber % Kitzbuhel.Length], 3.5f, 0), Quaternion.identity, playArea); gateNumber++;`), expands `Kitzbuhel_Gates` in `Awake()` to 9 entries (`gatesPrefab`, `fastGatesPrefab`), and expands `InitialiseFirstNewGates()` to loop `for (int i = 1; i < 6; i++)`[cite: 2].
 
 ---
 
@@ -85,7 +87,7 @@ SlalomGame + GameInformationDisplay (Spawn Initial & Replacement Gates + Score/M
 
 | Script | Purpose |
 |----------|-----------|
-| SlalomGame.cs | Gate generation and game flow (plus medal evaluation and win completion in featureProgression) |
+| SlalomGame.cs | Gate generation and game flow (plus medal evaluation and win completion in featureProgression, and active `CreateNewGate()` spawning / 9-entry `Kitzbuhel_Gates` / `i < 6` initial loop in featureIceSkatingGame) |
 | MoveGates.cs | Gate movement (plus speed scaling/clamping and trigger feedback) |
 | RemoveGate.cs | Gate destruction and replacement |
 | GateScript.cs | Gate behaviour and visual feedback (plus speed reset on left/right trigger in featureMovementControls) |
@@ -121,7 +123,7 @@ SlalomGame + GameInformationDisplay (Spawn Initial & Replacement Gates + Score/M
 | Parallel Arrays | Kitzbuhel_Gates arrays | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L74-L79) |
 | Speed Bounds | gateMinMoveSpeed/gateMaxMoveSpeed | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/69a3e1b58675be425dacfb95060db15614fdec9a/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L51-L57)|
 | Medal Thresholds | MedalThresholdsData | ()|
-| Configuration Profiles | `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode` | ()|
+| Configuration Profiles | `GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `InputMode`, `GameFeedbackData` | ()|
 | Unit Tests | `InputProfileTests.cs`, `MedalTests.cs`, `MovementProfileTests.cs` | ()|
 
 ---
@@ -136,7 +138,9 @@ An array was used to store gate positions, the original idea was to have multipl
 
 In featureMovementControls, Kitzbuhel was expanded to 20 entries and paired with Kitzbuhel_Gates (gatesPrefab and fastGatesPrefab), still cycling via modulus (gateNumber % Kitzbuhel_Gates.Length).
 
-In featureProgression, SlalomGame also added MedalThresholdsData (ScriptableObject), CalculateMedal(), GatePassed(), and CheckForCompletion() to award medals through MedalManager and call Win() when gatesCleared >= Kitzbuhel_Gates.Length
+In featureProgression, SlalomGame also added MedalThresholdsData (ScriptableObject), CalculateMedal(), GatePassed(), and CheckForCompletion() to award medals through MedalManager and call Win() when gatesCleared >= Kitzbuhel_Gates.Length.
+
+In featureIceSkatingGame, `Kitzbuhel_Gates` was expanded to 9 elements (`gatesPrefab` and `fastGatesPrefab`), `InitialiseFirstNewGates()` was updated to loop `i < 6`, and `CreateNewGate()` instantiation/index incrementing was re-enabled[cite: 2].
 
 ### Runtime Gate Generation
 
@@ -152,10 +156,10 @@ In featureMovementControls, gates are parented under playArea on spawn, and Move
 In featureMovementControls, PlayerController also uses Time.deltaTime with Mathf.MoveTowards and horizontal clamping (minX to maxX) from pointer input.
 ---
 
-### Pointer-Driven Steering, Configuration Profiles & Known Limitations (featureMovementControls, featureProgression, featureGameConfiguration & featureUnitTesting)
-Mapping pointer X via ScreenToWorldPoint and Mathf.InverseLerp into SetSteering gives smooth, bounded mobile/pointer steering, PlayerController / PlayerController1 forwards pointer press events to game?.OnPointerPressed(), and profile-driven movement (`Mathf.Lerp` toward pointer world X/Y clamped to `minX`/`maxX`/`minY`/`maxY` around `originalPosition`) and `InputMode` flag checks (`Supports(InputMode)`) are now in `PlayerController` (`featureUnitTesting`) as well as `PlayerController1` (`featureGameConfiguration`), supported by EditMode unit tests (`InputProfileTests`, `MedalTests`, `MovementProfileTests`).
+### Pointer-Driven Steering, Configuration Profiles & Known Limitations (featureMovementControls, featureProgression, featureGameConfiguration, featureUnitTesting & featureIceSkatingGame)
+Mapping pointer X via ScreenToWorldPoint and Mathf.InverseLerp into SetSteering gives smooth, bounded mobile/pointer steering, PlayerController / PlayerController1 forwards pointer press events to game?.OnPointerPressed(), and profile-driven movement (`Mathf.Lerp` toward pointer world X/Y clamped to `minX`/`maxX`/`minY`/`maxY` around `originalPosition`) and `InputMode` flag checks (`Supports(InputMode)`) are in `PlayerController` (`featureUnitTesting`) as well as `PlayerController1` (`featureGameConfiguration`), supported by EditMode unit tests (`InputProfileTests`, `MedalTests`, `MovementProfileTests`) and active gate replacement in `SlalomGame.CreateNewGate()` (`featureIceSkatingGame`)[cite: 2].
 
-Limitations to address: OnTriggerEnter2D in MoveGates and GateScript does not yet filter by the player collider; MoveGates switches on gameObject.name (including (Clone)) and increments game.score directly on SGate_Fast(Clone) without calling GatePassed() or CheckForCompletion(); SlalomGame.CreateNewGate() currently has its spawning lines commented out, Kitzbuhel_Gates is hardcoded to 3 elements in Awake(), and InitialiseFirstNewGates() loops i < 2; `HandleMovement()` uses `gameConfigData.movementProfile` and `mainCamera` without null checks, `deceleration` and `useSmoothing` on `MovementProfileData` and `HandleDoubleClick`/`HandleDrag`/`HandleDragAndRelease`/`HandleTwoFingerTap`/`HandleTwoFingerDrag` are not yet implemented, and `HandleClick()` in `PlayerController1` logs `"Click"` every frame while `InputMode.Click` is true; CalculateMedal() does not null-check thresholds; score/gatesCleared do not reset cleanly on replay; and RemoveGate.Start() still has an unused BoxCollider2D local variable.
+Limitations to address: OnTriggerEnter2D in MoveGates and GateScript does not yet filter by the player collider; MoveGates switches on gameObject.name (including (Clone)) and increments game.score directly on SGate_Fast(Clone) without calling GatePassed() or CheckForCompletion(); `Kitzbuhel_Gates` has 9 elements while `InitialiseFirstNewGates()` loops `i < 6` (`gateNumber` reaches `6` before `CreateNewGate()` wraps with `% Kitzbuhel_Gates.Length`); `HandleMovement()` uses `gameConfigData.movementProfile` and `mainCamera` without null checks, `deceleration` and `useSmoothing` on `MovementProfileData` and `HandleDoubleClick`/`HandleDrag`/`HandleDragAndRelease`/`HandleTwoFingerTap`/`HandleTwoFingerDrag` are not yet implemented, and `HandleClick()` in `PlayerController1` logs `"Click"` every frame while `InputMode.Click` is true; CalculateMedal() does not null-check thresholds; score/gatesCleared do not reset cleanly on replay; and RemoveGate.Start() still has an unused BoxCollider2D local variable[cite: 2].
 
 ## Key Commits
 
@@ -174,10 +178,10 @@ Limitations to address: OnTriggerEnter2D in MoveGates and GateScript does not ye
 
 | Test | Result |
 |--------|--------|
-| Initial gates generated | PASS |
+| Initial gates generated | PASS (`InitialiseFirstNewGates()` spawns start gate + 5 gates for `i < 6`)[cite: 2] |
 | Gates move correctly | PASS |
 | Gates destroy correctly | PASS |
-| Replacement gates spawn | IN PROGRESS (spawning lines in CreateNewGate() commented out) |
+| Replacement gates spawn | PASS (`CreateNewGate()` spawning and `gateNumber++` re-enabled in `featureIceSkatingGame`)[cite: 2] |
 | Countdown starts correctly | PASS |
 | Game ends when timer expires | PASS |
 | Pointer steering & clamping | IN PROGRESS (`PlayerController` and `PlayerController1` use `Mathf.Lerp` X/Y & `MovementProfileData` bounds + `InputMode` flag checks) |
@@ -198,6 +202,6 @@ AI was used for:
 - Debugging suggestions
 - Unity API explanations
 - Unit test structure and edge-case review
-- Analysing differences and edge cases across `featureSlalomGame`, `featureMovementControls`, `featureProgression`, `featureGameConfiguration`, and `featureUnitTesting`
+- Analysing differences and edge cases across `featureSlalomGame`, `featureMovementControls`, `featureProgression`, `featureGameConfiguration`, `featureUnitTesting`, and `featureIceSkatingGame`[cite: 2]
 
 The gameplay systems presented as LO3 evidence were implemented and validated by the student.
