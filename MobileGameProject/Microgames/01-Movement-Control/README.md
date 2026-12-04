@@ -49,7 +49,7 @@ In `featureIceSkatingGame`, `SlalomGame` re-enables `CreateNewGate()` instantiat
 
 ## Architecture
 
-```text
+```
 SlalomGame
     │
     ├── Create Gates
@@ -66,7 +66,7 @@ RemoveGate
     ▼
 Destroy & Replace Gate
 
-```text
+
 
 Pointer / Touch Input + GameConfigurationData / InputProfileData / MovementProfileData
     │
@@ -80,7 +80,7 @@ SlalomGame + GameInformationDisplay (Spawn Initial & Replacement Gates + Score/M
     ├──▶ MoveGates (Downward Movement, Speed Scaling & Gate Pass Logic)
     ├──▶ GateScript (Left/Right/Centre Trigger Feedback & Speed Reset)
     └──▶ RemoveGate (Destroy Gate & Call SlalomGame.CreateNewGate)
-
+```
 ---
 
 ## Student-Authored Evidence (LO3)
