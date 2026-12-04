@@ -20,12 +20,17 @@ namespace MicrogameCourse.Framework
         private float currentSpeed;
 
         private Vector3 originalPosition;
+        private Vector3 currentDirection;
+        private Vector3 currentWindDirection;
+        
 
         private void Awake()
         {   
             session = FindFirstObjectByType<MicrogameSession>();
             mainCamera = Camera.main;
             originalPosition = transform.position;
+            currentDirection = Vector3.zero;
+            currentWindDirection = Vector3.zero;
 
         }
 
@@ -33,20 +38,24 @@ namespace MicrogameCourse.Framework
         {
             if(session == null || !session.isTimerStarted) return;
 
+            // this method deals with button clicks so doesn't need the pointer values
+            HandleMovement();
+
+
             if(Pointer.current == null) return;
 
-            HandleMovement();
             HandleClick();
             HandleDoubleClick();
             HandleDrag();
             HandleDragAndRelease();
             HandleTwoFingerTap();
             HandleTwoFingerDrag();
+            HandlePointerMovement();
         }
 
-        private void HandleMovement()
+        private void HandlePointerMovement()
         {
-
+            if(!Supports(InputMode.PointerMovement)) return;
             
             MovementProfileData movement = gameConfigData.movementProfile;
 
@@ -65,9 +74,10 @@ namespace MicrogameCourse.Framework
             position.y = Mathf.Clamp(position.y, originalPosition.y + movement.minY, originalPosition.y + movement.maxY);
 
             transform.position = position;
-
-
         }
+
+
+
 
         private void HandleClick()
         {
@@ -104,6 +114,74 @@ namespace MicrogameCourse.Framework
         {
             if(!Supports(InputMode.TwoFingerDrag)) return;
         }
+
+        public void StopMovement()
+        {
+            currentDirection = Vector2.zero;
+            game?.OnStopMovement();
+        }
+
+        private void HandleMovement()
+        {
+            if (currentDirection == Vector3.zero)
+            {
+                currentSpeed = 0;
+                return;
+            }
+
+            MovementProfileData movement = gameConfigData.movementProfile;
+
+
+            // Accelerate up to max speed
+            currentSpeed += movement.acceleration * Time.deltaTime;
+            currentSpeed = Mathf.Clamp(currentSpeed, 0, movement.maxSpeed);
+
+            Vector3 position = transform.position;
+
+            position += (Vector3)currentDirection * currentSpeed * Time.deltaTime;
+
+            position.x = Mathf.Clamp(
+                position.x,
+                originalPosition.x + movement.minX,
+                originalPosition.x + movement.maxX);
+
+            position.y = Mathf.Clamp(
+                position.y,
+                originalPosition.y + movement.minY,
+                originalPosition.y + movement.maxY);
+
+            transform.position = position;
+        }
+
+        public void HandleDirectionalButtonClick(Vector2 direction, GameObject button)
+        {
+            if(!Supports(InputMode.DirectionalButtons)) return;
+            switch(button.tag)
+            {
+                case "TargetDirection":
+                    currentDirection = direction;
+                    break;
+                case "Turret":
+                    currentWindDirection = direction;
+                    game?.OnDirectionalInput(direction, button);
+                    break;
+            }
+            //currentDirection = direction;
+            //game?.OnDirectionalInput(direction, button);
+        }
+        
+        public void HandleActionButtonClick(GameObject button)
+        {
+            if(!Supports(InputMode.ButtonTap)) return;
+            game?.OnButtonTap(button);
+        }
+
+        public void HandleSelectButtonClick()
+        {
+            if(!Supports(InputMode.ButtonTap)) return;
+        }
+
+
         private bool Supports(InputMode inputMode)
         {
             return gameConfigData != null && gameConfigData.inputProfile != null && gameConfigData.inputProfile.supportedInputs.HasFlag(inputMode);

@@ -14,6 +14,22 @@ namespace MicrogameCourse.Framework
         {
         }
 
+        public virtual void OnDrag(Vector2 delta)
+        {
+        }
+
+        public virtual void OnDirectionalInput(Vector2 direction, GameObject button)
+        {
+        }
+
+        public virtual void OnButtonTap(GameObject button)
+        {
+        }
+
+        public virtual void OnStopMovement()
+        {            
+        }
+
         public virtual void Begin(MicrogameSession session)
         {
             Session = session;
