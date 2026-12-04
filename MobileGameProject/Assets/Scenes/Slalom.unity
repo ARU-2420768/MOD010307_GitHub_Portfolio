@@ -1685,7 +1685,7 @@ MonoBehaviour:
   timerText: {fileID: 1210557118}
   resultText: {fileID: 58827554}
   countdownText: {fileID: 574201077}
-  durationSeconds: 15
+  durationSeconds: 30
   durationCountdownStep: 1
   isTimerStarted: 0
 --- !u!4 &1010253502
@@ -2812,6 +2812,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MicrogameCourse::MicrogameCourse.Framework.PlayerController
   gameConfigData: {fileID: 11400000, guid: b4477009c6f274c45a6ed4d8ebd583cf, type: 2}
   game: {fileID: 1527547277}
+  swipeThreshold: 100
 --- !u!4 &1466586186 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8743276634688200847, guid: 452c0dd6e36c86f4fab5ecf8526ee327, type: 3}

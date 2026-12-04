@@ -12,8 +12,6 @@ public sealed class GateSuccess : MicrogameBehaviour
     {
         private SlalomGame game;
 
-        private SpriteRenderer spriteRenderer;
-
         public UnityEvent<GameObject, string> onGateTriggered;
 
         private void Awake()
@@ -28,11 +26,6 @@ public sealed class GateSuccess : MicrogameBehaviour
             if(collision.tag != "Player") return;
             
             onGateTriggered?.Invoke(this.gameObject, this.tag);
-        }
-
-        public void SetGateColour(Color colour)
-        {
-            //    spriteRenderer.color = colour;
         }
     }
 }

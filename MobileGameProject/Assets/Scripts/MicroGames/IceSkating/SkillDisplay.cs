@@ -27,35 +27,26 @@ public class SkillDisplay : MonoBehaviour
 
         GetComponent<Button>().onClick.AddListener(OnClick);
 
-        background.color =
-            DifficultyColours.Colours[skill.skillDifficulty];
+        background.color = DifficultyColours.Colours[skill.skillDifficulty];
 
         skillName.text = skill.skillName;
 
         float height = barsBackground.rect.height;
 
-        jumpBar.SetSizeWithCurrentAnchors(
-            RectTransform.Axis.Vertical,
-            height * skill.jumpSkill);
+        jumpBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height * skill.jumpSkill);
 
-        spinBar.SetSizeWithCurrentAnchors(
-            RectTransform.Axis.Vertical,
-            height * skill.spinSkill);
+        spinBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height * skill.spinSkill);
 
-        twistBar.SetSizeWithCurrentAnchors(
-            RectTransform.Axis.Vertical,
-            height * skill.twistSkill);
+        twistBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height * skill.twistSkill);
 
-        artisticBar.SetSizeWithCurrentAnchors(
-            RectTransform.Axis.Vertical,
-            height * skill.artisticSkill);
+        artisticBar.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height * skill.artisticSkill);
     }
 
     public void OnClick()
     {
         Debug.Log($"Clicked {skatingSkill.skillName}");
 
-        switch(mode)
+        switch (mode)
         {
             case SkillDisplayMode.Select:
                 RoutineManager.Instance.AddSkill(skatingSkill);

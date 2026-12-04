@@ -17,13 +17,14 @@ namespace MicrogameCourse.Microgames
         public static IceSkatingGame Instance => iceSkatingGame;
 
         [Header("Medal Success Levels - Thresholds")]
-        [SerializeField] private string gameName = "Ice Skating";
+        [SerializeField] private string gameName = "Skating";
         [SerializeField] private GameConfigurationData gameConfig;
 
         [Header("Scene References")]
         [SerializeField] private RectTransform playArea;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
+        [SerializeField] private TextMeshProUGUI resultText;
         [SerializeField] private GameObject playArea3D;
 
         private MedalThresholdsData thresholds;
@@ -39,7 +40,6 @@ namespace MicrogameCourse.Microgames
 
         void Start()
         {
-            Debug.Log("ICE SKATING SCENE STARTED");
         }
 
         public override void Begin(MicrogameSession session)
@@ -52,41 +52,31 @@ namespace MicrogameCourse.Microgames
             if (!IsRunning) return;
         }
 
-        private void LogSkatingInput(string source, SkillAction action, Vector2? pos = null)
-        {
-            var rm = RoutineManager.Instance;
-            string posText = pos.HasValue ? pos.Value.ToString() : "N/A";
-            Debug.Log($"[InputDebug][IceSkatingGame] {source} -> {action} | pos={posText} | IsRunning={IsRunning} | rmExists={rm != null}");
-        }
+
 
         public override void OnPointerPressed()
         {    
-            LogSkatingInput("OnPointerPressed", SkillAction.Tap, Pointer.current?.position.ReadValue());
-            RoutineManager.Instance.RegisterAction(SkillAction.Tap);
+            RoutineManager.Instance.RegisterPlayerAction(SkillAction.Tap);
         }
 
         public override void OnDrag(Vector2 screenPosition)
         {
-            LogSkatingInput("OnDrag", SkillAction.Swipe, screenPosition);
             //RoutineManager.Instance.RegisterAction(SkillAction.Swipe);
         }
 
         public override void OnDragRelease(Vector2 screenPosition)
         {
-            LogSkatingInput("OnDragRelease", SkillAction.Swipe, screenPosition);
-            RoutineManager.Instance?.RegisterAction(SkillAction.Swipe);
+            //RoutineManager.Instance?.RegisterAction(SkillAction.Swipe);
         }
 
         public override void OnTwoFingerTap()
         {
-            LogSkatingInput("OnTwoFingerTap", SkillAction.TwoFingerTap);
-            RoutineManager.Instance.RegisterAction(SkillAction.TwoFingerTap);
+            //RoutineManager.Instance.RegisterAction(SkillAction.TwoFingerTap);
         }
 
         public override void OnTwoFingerDrag(Vector2 screenPosition)
         {
-            LogSkatingInput("OnTwoFingerDrag", SkillAction.TwoFingerDrag, screenPosition);
-            RoutineManager.Instance.RegisterAction(SkillAction.TwoFingerDrag);
+            //RoutineManager.Instance.RegisterAction(SkillAction.TwoFingerDrag);
         }
 
         private MedalType CalculateMedal()
@@ -106,9 +96,10 @@ namespace MicrogameCourse.Microgames
                 Debug.Log($"Medal Manager is created from the main menu - start from there first");
 
             MedalType medal = CalculateMedal();
-
+            resultText.text = $"Medal awarded: {medal.ToString()} ";
             MedalManager.Instance.AwardMedal(gameName, medal);
             Win();
+
         }
 
 

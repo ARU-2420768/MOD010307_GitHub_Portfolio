@@ -41,7 +41,8 @@ namespace MicrogameCourse.Microgames
             CreateSpecificGateFromPrefab(gatesPrefabsSSS);
             CreateSpecificGateFromPrefab(gatesPrefabsSSS);
 
-            for(int i = 0; i < 30; i++){
+            // Generate 60 new gates
+            for(int i = 0; i < 60; i++){
                 CreateNewGateFromPrefab();
             }
 
@@ -51,6 +52,7 @@ namespace MicrogameCourse.Microgames
 
         private void CreateSpecificGateFromPrefab(GateDefinition gatePrefabDefinition)
         {
+            // The initial gates should be generated so the game doesn't start on a turn
             GameObject gate = Instantiate(gatePrefabDefinition.prefab, playArea);
 
             int direction = Random.value < 0.5f ? -1 : 1;
@@ -65,21 +67,14 @@ namespace MicrogameCourse.Microgames
             game.lastGateSpawnLocation += new Vector3(horizontalShift,-0.1f,0f);
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-
-            
-        }
-
         private void CreateNewGateFromPrefab()
         {
-            string enumName = $"Position{location}";
             List<GateDefinition> matchedConnections = new();
 
             // Convert location to binary
             GateConnection requiredConnection = (GateConnection)(1 << (location - 1));
 
+            // Loop through each gateprefab - determine if the gatePrwefab is allowed in the position location 
             foreach(var gatePrefab in gatesPrefabs)
             {
                 if (gatePrefab.allowedLocations.HasFlag(requiredConnection))
@@ -89,12 +84,12 @@ namespace MicrogameCourse.Microgames
             }
 
 
-
+            // From the allowed prefabs, choose one at ramdom and choose direction at random - unless the gate is at the egde of the screen, in which case head back towards the middle
             if (matchedConnections.Count > 0)
             {
                 GateDefinition selectedGate = matchedConnections[Random.Range(0, matchedConnections.Count)];
 
-                //int biasDirection = Random.value < 0.5f ? -1 : 1;
+                // determine that if the location is further fron the center, then there is less bias towards moving to the outer egdes
                 float biasStrength = Mathf.Lerp(0.6f, 0.95f, Mathf.Abs(location - 7f) / 6f);
 
                 if (location >= 12)
@@ -106,11 +101,23 @@ namespace MicrogameCourse.Microgames
                     biasDirection = 1;
                 }
 
-                int direction = Random.value < biasStrength ? biasDirection : -biasDirection;
-                //int direction = Random.value < 0.5f ? -1 : 1;
+                // Even when the gate is at the edge there is still a random chance the gate will go off the edge of the map
+                int direction; // = Random.value < biasStrength ? biasDirection : -biasDirection;
                 
+                if (location >= 12)
+                {
+                    direction = -1;
+                }
+                else if (location <= 2)
+                {
+                    direction = 1;
+                }
+                else
+                {
+                    direction = Random.value < biasStrength? biasDirection : -biasDirection;
+                }
 
-
+                // rotate the gate if required
                 float yRotation = direction == 1 ? 0f : 180f;
 
                 GameObject gate = Instantiate(selectedGate.prefab, playArea);
