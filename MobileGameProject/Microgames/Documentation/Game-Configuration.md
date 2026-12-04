@@ -1,86 +1,61 @@
-# Game Configuration and Input Profiles
+# Game Configuration and Data-Driven Profiles
 
 ## Overview
 
-This document describes the data-driven configuration assets, bitwise input mode flags, and UI/controller components used across `MobileGameProject` (Unity 6.3, C#)[cite: 1, 2].
+`MobileGameProject` uses `ScriptableObject` assets and enums to separate configuration data from microgame and controller code, alongside UI displays and procedural/skill data assets.
 
 ---
 
-## Configuration Assets (`ScriptableObject`)
+## Configuration ScriptableObjects & Enums
 
 ### `GameConfigurationData`
-
-Created via `[CreateAssetMenu(menuName = "Framework/Game Configuration")]` in `GameConfigurationData.cs` to group per-game metadata and profile/feedback references[cite: 1, 2].
-
-| Field | Type | Purpose |
-|---|---|---|
-| `gameName` | `string` | Configured display name for the game[cite: 1, 2] |
-| `description` | `string` | Configured instructions/description text for the game[cite: 1, 2] |
-| `inputProfile` | `InputProfileData` | Reference to supported input modes[cite: 1, 2] |
-| `movementProfile` | `MovementProfileData` | Reference to movement speed, smoothing, and bounds settings[cite: 1, 2] |
-| `medalThresholds` | `MedalThresholdsData` | Reference to Bronze, Silver, and Gold score thresholds[cite: 1, 2] |
-| `gameFeedbackData` | `GameFeedbackData` | Reference to configured success and failure feedback text and colours (added in `featureIceSkatingGame`)[cite: 2] |
-
-### `GameFeedbackData`
-
-Created via `[CreateAssetMenu(menuName = "Framework/Game Feedback")]` in `GameFeedbackData.cs` (`featureIceSkatingGame`) to store configurable outcome feedback messages and colours[cite: 2].
-
-| Field | Type | Purpose |
-|---|---|---|
-| `success` | `string` | Success feedback message[cite: 2] |
-| `successColour` | `Color` | Colour associated with success feedback[cite: 2] |
-| `failure` | `string` | Failure feedback message[cite: 2] |
-| `failureColour` | `Color` | Colour associated with failure feedback[cite: 2] |
+Menu: `Framework/Game Configuration`
+- `gameName` (`string`)
+- `description` (`string`)
+- `inputProfile` (`InputProfileData`)
+- `movementProfile` (`MovementProfileData`)
+- `medalThresholds` (`MedalThresholdsData`)
+- `gameFeedbackData` (`GameFeedbackData`)
 
 ### `InputProfileData` & `InputMode`
-
-`InputProfileData` (`[CreateAssetMenu(menuName = "Framework/Input Profile")]`) wraps `public InputMode supportedInputs`[cite: 1, 2].
-
-`InputMode` is a `[System.Flags]` enum defining selectable input capabilities:
-
-* `None = 0`
-* `Click = 1`
-* `DoubleClick = 2`
-* `Drag = 4`
-* `DragRelease = 8`
-* `TwoFingerDrag = 16`
-* `TwoFingerTap = 32`[cite: 1, 2]
+- `InputProfileData` (`Framework/Input Profile`): holds `supportedInputs` (`InputMode`)
+- `InputMode` (`[System.Flags]`): `None = 0`, `Click = 1`, `DoubleClick = 2`, `Drag = 4`, `DragRelease = 8`, `TwoFingerDrag = 16`, `TwoFingerTap = 32`
 
 ### `MovementProfileData`
+Menu: `Framework/Movement Profile`
+- **Movement:** `maxSpeed` (`5f`), `acceleration` (`7f`), `deceleration` (`7f`), `useSmoothing` (`true`)
+- **Bounds:** `minX`, `maxX`, `minY`, `maxY` (`float`)
+- **Rotation:** `rotateWithMovement` (`bool`), `maxRotationAngle` (`float`), `rotationSpeed` (`float`)
 
-Created via `[CreateAssetMenu(menuName = "Framework/Movement Profile")]` in `MovementProfileData.cs` to define movement parameters and bounds[cite: 1, 2].
+### `GameFeedbackData`
+Menu: `Framework/Game Feedback`
+- `success` (`string`), `successColour` (`Color`), `failure` (`string`), `failureColour` (`Color`)
 
-| Field | Type | Default / Purpose |
-|---|---|---|
-| `maxSpeed` | `float` | `5f` maximum speed setting[cite: 1, 2] |
-| `acceleration` | `float` | `7f` acceleration / lerp rate[cite: 1, 2] |
-| `deceleration` | `float` | `7f` deceleration setting[cite: 1, 2] |
-| `useSmoothing` | `bool` | `true` smoothing flag[cite: 1, 2] |
-| `minX` | `float` | Minimum X offset relative to `originalPosition.x`[cite: 1, 2] |
-| `maxX` | `float` | Maximum X offset relative to `originalPosition.x`[cite: 1, 2] |
-| `minY` | `float` | Minimum Y offset relative to `originalPosition.y`[cite: 1, 2] |
-| `maxY` | `float` | Maximum Y offset relative to `originalPosition.y`[cite: 1, 2] |
+### `MedalThresholdsData` & `MedalType`
+- `MedalThresholdsData` (`MicrogameCourse.ProgressionFramework`, `Framework/Medal Thresholds`): `bronze`, `silver`, `gold` (`int`)
+- `MedalType` (`MicrogameCourse.ProgressionFramework`): `Unranked = 0`, `Bronze = 1`, `Silver = 2`, `Gold = 3`
 
----
-
-## UI and Controller Integration
-
-### `GameInformationDisplay` (`MicrogameCourse.Framework.UI`)
-
-* On `Start()`, sets `gameHeadingText.text` from `gameConfig.gameName` and `gameReadyText.text` from `gameConfig.description`[cite: 1, 2].
-* In `featureIceSkatingGame`, adds `[SerializeField] private TextMeshProUGUI feedbackText` along with `SuccessFeedback()` (setting `feedbackText.text = gameConfig.gameFeedbackData.success`) and `FailureFeedback()` (setting `feedbackText.text = gameConfig.gameFeedbackData.failure`)[cite: 2].
-
-### `PlayerController` (`MicrogameCourse.Framework`)
-
-* Reads `gameConfigData` (`GameConfigurationData`), caches `MicrogameSession`, `Camera.main`, and `originalPosition` in `Awake()`, and runs during `Update()` when `session != null && session.isTimerStarted` and `Pointer.current != null`[cite: 1, 2].
-* `HandleMovement()` converts `Pointer.current.position.ReadValue()` via `mainCamera.ScreenToWorldPoint(...)`, interpolates X and Y using `Mathf.Lerp` with `movement.acceleration * Time.deltaTime`, and clamps X and Y around `originalPosition` (`originalPosition.x + movement.minX..maxX`, `originalPosition.y + movement.minY..maxY`)[cite: 1, 2].
-* `Supports(InputMode inputMode)` checks `gameConfigData != null && gameConfigData.inputProfile != null && gameConfigData.inputProfile.supportedInputs.HasFlag(inputMode)`[cite: 1, 2].
-* `HandleClick()` forwards `Pointer.current.press.wasPressedThisFrame` via `game?.OnPointerPressed()` when `InputMode.Click` is supported; additional mode handlers (`HandleDoubleClick`, `HandleDrag`, `HandleDragAndRelease`, `HandleTwoFingerTap`, `HandleTwoFingerDrag`) currently check `Supports(...)` and return[cite: 1, 2].
+### Slalom & Ice Skating Data Assets
+- `GateDefinition` (`Framework/Slalom/GateDefinition`): `prefab` (`GameObject`), `allowedLocations` (`GateConnection`), `nextOffset` (`int`, `[Range(-4, 4)]`), `offsetAmount` (`float`)
+- `GateConnection` (`[System.Flags]`): `None = 0`, `Position1 = 1` through `Position13 = 4096`
+- `SkatingSkill` (`Framework/IceDancing/SkatingSkill`): `skillName` (`string`), `skillDifficulty` (`Difficulty`), `jumpSkill`, `spinSkill`, `twistSkill`, `artisticSkill` (`float`)
+- `Difficulty` & `DifficultyColours`: `Easy = 1` (green), `Intermediate = 2` (blue), `Advanced = 3` (red), `Expert = 4` (black)
 
 ---
 
-## Known Limitations & Follow-Up Items
+## Runtime Consumers
 
-* `GameInformationDisplay.Start()` does not null-check `gameConfig`, `gameHeadingText`, or `gameReadyText`, and `SuccessFeedback()` / `FailureFeedback()` do not null-check `feedbackText`, `gameConfig`, or `gameConfig.gameFeedbackData`, nor apply `successColour` / `failureColour`[cite: 1, 2].
-* `PlayerController.HandleMovement()` accesses `gameConfigData.movementProfile` and `mainCamera` without null checks, and `MovementProfileData.deceleration` and `useSmoothing` are not yet applied in `HandleMovement()`[cite: 1, 2].
-* Non-click input mode methods in `PlayerController` (`HandleDoubleClick`, `HandleDrag`, `HandleDragAndRelease`, `HandleTwoFingerTap`, `HandleTwoFingerDrag`) are currently stubbed[cite: 1, 2].
+- **`PlayerController`:** Requires `session != null && session.isTimerStarted` and `Pointer.current != null` in `Update()`, lerps X and Y toward camera-plane world pointer coordinates using `movement.acceleration * Time.deltaTime`, clamps around `originalPosition` using `minX`/`maxX` and `minY`/`maxY`, checks `gameConfigData.inputProfile.supportedInputs.HasFlag(inputMode)` via `Supports(...)`, and calls `game?.OnPointerPressed()` on click (`Pointer.current.press.wasPressedThisFrame`).
+- **`GameInformationDisplay`:** Sets `gameHeadingText.text = gameConfig.gameName` and `gameReadyText.text = gameConfig.description` on `Start()`, and exposes `SuccessFeedback()` (`feedbackText.text = gameConfig.gameFeedbackData.success`) and `FailureFeedback()` (`feedbackText.text = gameConfig.gameFeedbackData.failure`).
+- **`GatesPrefabManager` & `SlalomGame`:** `GatesPrefabManager` spawns two initial `gatesPrefabsSSS` gates and 30 procedural gates using `GateDefinition` assets, `(GateConnection)(1 << (location - 1))` flag matching, dynamic directional bias (`Mathf.Lerp(0.6f, 0.95f, Mathf.Abs(location - 7f) / 6f)` and edge reversals at `location >= 12` or `location <= 2`), Y rotation (`0f` or `180f`), and `GateSuccess` / `SlowdownTriggerManager` event listener wiring. `SlalomGame` reads `gameConfig.medalThresholds`, handles `GateTriggered` (`GatePassed` / `GateMissed`) and `SlowdownTriggered` (`Piste` / `OffPiste` with `Handheld.Vibrate()` coroutine), checks `score > gameConfig.medalThresholds.gold` in `CheckForCompletion()`, and awards medals/outcomes in `End()`.
+- **`SkillManager`:** Instantiates a 3x3 grid of `skillPrefab` items under `skillsSelection`, positions each cell using `skillsSelection.rect`, applies `DifficultyColours.Colours[skills[i].skillDifficulty]` to the `Image`, sizes `Jump`, `Spin`, `Twist`, and `Artistic` bars under `Background`, and sets `SkillName` text.
+
+---
+
+## Current Gaps & Caveats
+
+- `PlayerController` does not null-check `gameConfigData`, `gameConfigData.movementProfile`, or `mainCamera` in `HandleMovement()`, and does not yet use `maxSpeed`, `deceleration`, `useSmoothing`, or rotation fields (`rotateWithMovement`, `maxRotationAngle`, `rotationSpeed`), while double-click, drag, drag-release, two-finger tap, and two-finger drag handlers are empty stubs.
+- `GameInformationDisplay` does not null-check `gameConfig`, `gameConfig.gameFeedbackData`, or `feedbackText`, and `SuccessFeedback()` / `FailureFeedback()` do not apply `successColour` or `failureColour`.
+- `SlalomGame.Awake()` assigns `thresholds = gameConfig.medalThresholds` without a null check on `gameConfig`, and `CheckForCompletion()` uses strict `>` (`score > gameConfig.medalThresholds.gold`) rather than `>=`.
+- `GatesPrefabManager` does not null-check `game`, `playArea`, `selectedGate`, or `selectedGate.prefab`, and `(GateConnection)(1 << (location - 1))` can shift out of range when `location` is outside `1..13`.
+- `SkillManager` assumes `skills` has at least 9 elements (`columns * rows`), `skillsSelection` is non-null, and child names (`Background`, `Background/Jump`, `SkillName`) exist on `skillPrefab`, while `Awake()` and `mainCamera` / `positions` / `xPadding` / `yPadding` are unused.
