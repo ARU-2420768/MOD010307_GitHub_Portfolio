@@ -1,10 +1,15 @@
 # Movement and Control
 
-## Game Title
+## Slalom
+
+Slalom is a simple game showing movement using 
+
 
 Slalom, Curling, Ice Skating & Shooting (with Shared Mobile Input, Wind Calibration & Camera Control Across Microgames)
 
 ## Overview
+
+The game 
 
 In `featureProfilingOptimisation` and `featureBugFixing` (building on `featureSlalomSprites`, `featureShootingGame`, and `featureIceSkating_SkillSelection`), movement and control span pointer, drag/swipe, two-finger, and touch button input routing in `PlayerController` and `InputButtonController`, stone aiming and impulse launching in `CurlingGame` and `StoneManager`, scope zoom camera tracking and shake in `ZoomCameraManager`, wind indicator movement and scope calibration in `WindManager`, and gate streaming, movement, and piste/off-piste speed control in `SlalomGame`, `GatesPrefabManager`, `PrefabManager`, `MoveGates`, and `GateScript`.
 

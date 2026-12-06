@@ -24,7 +24,7 @@
 
 - “Crosshair Pack” by Kenney, Source: https://kenney.nl/assets/crosshair-pack, Licence: Creative Commons CC0 1.0 Universal (Public Domain) https://creativecommons.org/publicdomain/zero/1.0/, Modified: None, Notes: ____________________
 
-“Mobile Controls” by Kenney, Source: https://kenney.nl/assets/mobile-controls, Licence: Creative Commons CC0 1.0 Universal (Public Domain) https://creativecommons.org/publicdomain/zero/1.0/, Modified: None, Notes: ____________________
+- “Mobile Controls” by Kenney, Source: https://kenney.nl/assets/mobile-controls, Licence: Creative Commons CC0 1.0 Universal (Public Domain) https://creativecommons.org/publicdomain/zero/1.0/, Modified: None, Notes: ____________________
 
 
 ## AI Assistance Declaration
