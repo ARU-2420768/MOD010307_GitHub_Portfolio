@@ -271,9 +271,13 @@ Tested Slalom across play sessions and feature branches covering countdown start
 **Relevant feature branch:** `featureProfilingOptimisation` (building on `featureSlalomSprites` and `featureBugFixing`)
 
 **Relevant pull request(s):**
-- `#` (`featureSlalomSprites` — Slalom gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation)
-- `#` (`featureProfilingOptimisation` — Slalom `62 -> 11` active gate slice streaming and profiler comparison)
-- `#` (`featureBugFixing` — Input, session, and gameplay refinements)
+
+Feature/slalom game- #3
+- `#3` (`Feature/slalom game` — Initial game)
+- `#39` (`Feature/slalom game added sprites` — Slalom gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation)
+- `#42` (`Feature/game feedback bug fixing` — Input, session, and gameplay refinements)
+- `#43` (`Feature/profiling optimisation` — Slalom `62 -> 11` active gate slice streaming and profiler comparison)
+
 
 **Important commits:**
 - `c8526e7dd15193f0e1d25fe10753db6c1596e0a2` — Slalom gate streaming optimisation (`11` active slices + `OnGateExitedTop` replacement)
