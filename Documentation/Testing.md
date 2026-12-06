@@ -6,62 +6,89 @@ Testing should focus on meaningful risks, behaviours and edge cases rather than 
 
 ## Testing Overview
 
+## Testing Overview
+
 | Microgame / System | Test Focus | Technique Used | Result |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+| Slalom (`MoveGates`, `StartTimer` / `CountdownCoroutine`) | Countdown sequence (`"3"`, `"2"`, `"1"`, `"GO!!!"`), `countdownText` null guard, and `isTimerStarted` gating before gate scrolling | Structured playtesting & Unity Console / state inspection | Passed — gates stay stationary until countdown completes and `isTimerStarted` becomes `true`; missing text falls back cleanly to `Phase.Playing` |
+| Slalom (`GatesPrefabManager`, `PrefabManager`, `GateConnection`) | Procedural gate compatibility (`[System.Flags]`), outer-column bias, boundary clamping, and `11`-slice streaming (`OnGateExitedTop` + `Destroy`) vs. `62` upfront clones | Unity Profiler, Hierarchy/clone inspection & playtesting | Passed after iteration — reduced active slices from `62` to `11` (`7.91 ms` to `5.44 ms` sampled CPU) and prevented off-screen/centre-clustered spawns |
+| Slalom (`SlalomGame`, `GateSuccess`, `SlowdownTriggerManager`) | `"Player"` trigger tag filtering, score/completion progression, and off-piste speed reduction + non-blocking `Handheld.Vibrate()` coroutine without duplicate coroutines | Structured playtesting & coroutine/state checks | Passed — entering off-piste slows slope speed and starts vibration once; returning to piste stops the coroutine and resets `isOffPiste` |
+| Shared Framework & Progression (`PlayerController`, `MedalManager`, `MainMenuController`) | `[System.Flags]` input routing, editor keyboard fallback, score-to-medal thresholds, and non-regressing best-medal persistence across scenes | Structured playtesting & scene-transition checks | Passed after tuning — extended session duration and medal thresholds after playtesting found runs too short; lower replays no longer overwrite higher medals |
 
-Techniques may include structured playtesting, Unity Console / engine diagnostics, IDE breakpoints, watches, logging, assertions, automated tests, unit tests, device testing and peer testing.
+## Automated Unit Testing (NUnit)
+
+Automated NUnit EditMode test suites verify pure logic and data contracts quickly without requiring a full scene playthrough:
+
+- **`SlalomGameTests` (5 tests):** Verifies valid `GateConnection` (`Position1`–`Position13`) bitmask matches, rejection of incompatible column masks, non-matching `GateConnection.None` behaviour, column boundary clamping (`1..13`), and score threshold evaluation against `MedalThresholdsData` (`Unranked`, `Bronze`, `Silver`, `Gold`).
+- **`InputProfileTests`:** Verifies single flags (`None`, `Click`, `DoubleClick`, `Drag`, `DragRelease`, `TwoFingerDrag`, `TwoFingerTap`), combined flags, exclusive flag checks, and microgame input profiles (such as `Slalom`, `Shooting`, `Curling`, and `Mobile`).
+- **`MovementProfileTests`:** Verifies `Mathf.Clamp` bounds on X/Y axes, relative min/max calculations, horizontal/vertical axis locking, positive acceleration, and `min < max` invariants.
+- **`MedalTests` & `MicroGameSessionTest`:** Verifies `MedalType` enum ordering, equality, and four-tier membership alongside `MicrogameSession.TickDown` frame subtraction and non-negative clamping.
+
+**Supporting evidence:** 
+
+[Slalom unit test results](Evidence/Testing/Slalom.jpg)
+
+
 
 ## Debugging Example 1
 
 ### Problem
-Describe the observed problem.
+Spawning all `62` gate slices up front created unnecessary off-screen clones and per-frame `PrefabManager.Update()` overhead during active gameplay.
 
 ### Reproduction
-Explain how the problem could be reproduced reliably.
+Load the Slalom scene and profile a full play session with all pre-generated gate slices present versus streaming active slices as they pass the top boundary.
 
 ### Diagnosis
-Explain how you investigated the cause.
+Inspected active clone counts in the Hierarchy and sampled CPU time in the Unity Profiler before and after introducing top-exit detection and replacement spawning.
 
 ### Cause
-What caused the problem?
+Gate slices remained alive/loaded rather than raising an exit event and being destroyed once they crossed the top boundary while spawning a single replacement slice to maintain `11` active slices (`2` start + `9` procedural).
 
 ### Fix
-What did you change?
+Added top-exit detection and `Destroy(gameObject)` in `PrefabManager`, subscribed `GatesPrefabManager` to `OnGateExitedTop` to spawn a replacement slice, and updated active slice seeding to `11`.
 
 ### Validation
-How did you confirm the fix worked?
+Re-ran Profiler captures and playtests confirming active slices stay at `11` (`62ClonesOnScreen` -> `11ClonesCreated` / `DestroyingTheObject`), replacement gates spawn continuously on exit, and sampled CPU time improved from `7.91 ms` to `5.44 ms`.
 
 ### Repository Evidence
-**Commit:**  
-**Pull request:**  
-**Supporting evidence:**  
+**Commit:** `c8526e7dd15193f0e1d25fe10753db6c1596e0a2`  
+**Pull request:** `#43` (`Feature/profiling optimisation`)  
+**Supporting evidence:** `Evidence/Performance/` (`Before.jpg`, `After.jpg`, `62ClonesOnScreen.jpg`, `11ClonesCreated.jpg`, `DestroyingTheObject.jpg`) and `Evidence/Media/Slalom-Gameplay.mp4`  
 
 ## Debugging Example 2
 
 ### Problem
+Procedural gate selection clustered gates toward the centre column or risked spawning outside valid play-area bounds, while upward/downward touch play risked finger occlusion near the player sprite.
+
 ### Reproduction
+Run repeated Slalom sessions observing gate column distribution, edge spawns near screen boundaries, and touch steering near the bottom of the viewport.
+
 ### Diagnosis
+Reviewed `GatesPrefabManager` column (`location`) updates, `[System.Flags]` candidate filtering (`List<GateDefinition>`), boundary limits, and touch-input ergonomics during playtesting.
+
 ### Cause
+Unbiased random selection favoured central columns, boundary protection was needed after bias adjustments, and bottom-to-top or finger-obscured layout reduced readability during active steering.
+
 ### Fix
+Added outer-column bias, enforced play-area boundary protection after candidate filtering, adjusted vertical scroll/orientation behaviour for clear sprite visibility, and tuned session duration and medal thresholds based on playtest pacing feedback.
+
 ### Validation
+Verified across repeated play sessions that gates vary across columns without off-screen spawns, player steering remains unobstructed, and medal thresholds match the longer session window.
 
 ### Repository Evidence
-**Commit:**  
-**Pull request:**  
-**Supporting evidence:**  
+**Commit:** `236f79894700306c74214b2ba132a77afea200b9`  
+**Pull request:** `#39` (`Feature/slalom game added sprites`) and `#42` (`Feature/game feedback bug fixing`)  
+**Supporting evidence:** `Evidence/Testing/` and `Evidence/Media/Slalom-Gameplay.mp4`  
 
 ## Regression Testing
-Describe checks used to confirm that changes did not break other parts of the project.
+After changes in `Feature/game feedback bug fixing` and `Feature/profiling optimisation`, re-ran NUnit unit tests (`SlalomGameTests`, `InputProfileTests`, `MovementProfileTests`, `MedalTests`, `MicroGameSessionTest`) and playtests covering countdown gating (`isTimerStarted`), `"Player"` trigger scoring and off-piste slowdown/haptic toggle, `PlayerController` input mode checks and keyboard fallback, and returning to the main menu to confirm `MedalManager` retains highest earned medals via `MedalDisplay`.
 
 ## Evaluation
-Briefly evaluate the testing techniques you used.
+Combining automated NUnit unit tests with structured playtesting and Unity Profiler snapshots gave strong coverage across deterministic rules and live scene behaviour: unit tests quickly validated bitwise flag masks (`GateConnection` and `InputMode`), movement clamping, timer tick clamping, and medal thresholds, while playtesting and Profiler captures caught gameplay pacing, sprite visibility, and active clone overhead (`62 -> 11`). Remaining gaps to address in future work include PlayMode physics/coroutine tests, physical mobile device verification of `Handheld.Vibrate()`, and null/range guards flagged in Current Limitations.
 
 ## AI-Assisted Testing or Debugging
-If generative AI was used to suggest tests, interpret errors or support debugging, identify the relevant pull request or activity here.
+Use this section to note any specific prompts, test ideas, or diagnostic checks explored with AI assistance, and verify all code behaviour and Profiler/playtest outcomes directly in Unity.
 
 **Relevant evidence:**
-- 
+- `Evidence/Testing/`
+- `Evidence/Performance/`
