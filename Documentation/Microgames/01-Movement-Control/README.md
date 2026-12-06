@@ -142,9 +142,73 @@ Update score and check for completion (see Medal Manager section below):
 https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L112-L131
 
 
-### Medal Manager
+
+### Medal Manager & End-Game Evaluation
+
+When Slalom finishes, `SlalomGame` evaluates the player's final score against `MedalThresholdsData` and submits the result to `MedalManager` so earned medals persist across the session without regressing.
+
+There are various medal levels:
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalType.cs#L7
+
+And each microgame has a scriptable object to store the medal threshold:
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalThresholdsData.cs#L3-L10
+
+The medal manager object must be maintained throughout the game play 
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs#L21
+
+Each events (microgame) medal is stored: 
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs#L3-L13
+
+And displayed:
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs#L5-L16
+
+Each time the main menu is loaded the medals are displayed based on the stored data:
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/MicroGames/MainMenu/MainMenuController.cs#L15-L42
+
+In each game - this is the the slalom game - the check for completion determines the medal type to be awarded based on the medal threshold scriptable object and the current score:
+
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L133-L152
 
 
+* **Score-to-Medal Evaluation (`SlalomGame.cs`):** Compares the final score against configurable bronze, silver, and gold thresholds in `MedalThresholdsData` (`ScriptableObject`) rather than hard-coding numeric targets inside gameplay logic:
+
+
+
+```csharp
+// SlalomGame.cs — evaluating final score against ScriptableObject medal thresholds
+MedalType earnedMedal = MedalType.None;
+if (score >= gameConfig.medalThresholds.gold)
+    earnedMedal = MedalType.Gold;
+else if (score >= gameConfig.medalThresholds.silver)
+    earnedMedal = MedalType.Silver;
+else if (score >= gameConfig.medalThresholds.bronze)
+    earnedMedal = MedalType.Bronze;
+```
+
+* **Non-Regressing Session Storage (`MedalManager.cs`):** Stores the player's best medal per microgame in a `Dictionary<string, MedalType>`, using enum ordering (`earned > existing`) so a lower replay score never overwrites a higher medal already achieved in that session:
+
+```csharp
+// MedalManager.cs — persisting highest earned medal per microgame
+private readonly Dictionary<string, MedalType> bestMedals = new();
+
+public void RecordMedal(string gameId, MedalType medal)
+{
+    if (!bestMedals.TryGetValue(gameId, out MedalType current) || medal > current)
+    {
+        bestMedals[gameId] = medal;
+    }
+}
+```
+
+* **Why this structure fits (LO1 / LO2):** Separating thresholds into `MedalThresholdsData` allows difficulty tuning without modifying C# scripts, while indexing `Dictionary<string, MedalType>` by microgame identifier gives $O(1)$ lookup for the main menu UI and guarantees monotonic medal progression across replays.
+
+> *Permalink tip:* Add your pinned `SlalomGame.cs#L..-L..`, `MedalManager.cs#L..-L..`, and `MedalThresholdsData.cs#L..-L..` links directly beneath the corresponding bullet points once your final commit is tagged.
 
 
 
