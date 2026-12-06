@@ -268,13 +268,18 @@ Separating thresholds into `MedalThresholdsData` allows difficulty tuning withou
 Tested Slalom across play sessions and feature branches covering countdown start, `11`-slice streaming and `OnGateExitedTop` replacement, `"Player"` trigger scoring and piste/off-piste speed/vibration behaviour, shared input routing, medal progression, and before/after profiling of the `62 -> 11` gate clone optimisation (`7.91 ms` to `5.44 ms` sampled CPU). Detailed test tables, fault logs, and supporting evidence are recorded in the testing and performance documentation (`Evidence/Testing/` and `Evidence/Performance/`).
 
 ## Development History
-**Relevant feature branch:** `featureProfilingOptimisation` (building on `featureSlalomSprites` and `featureBugFixing`)
+**Profiling :** `Feature/profiling optimisation` (building on `Feature/slalom game` and `Feature/slalom game added sprites` and `Feature/game feedback bug fixing`)
+
+**Feedback Bug Fixes :** `Feature/game feedback bug fixing` (building on `Feature/slalom game` and `Feature/slalom game added sprites` )
+
+**New sprites :** `Feature/slalom game added sprites` (building on `Feature/slalom game`)
+
 
 **Relevant pull request(s):**
 
 Feature/slalom game- #3
 - `#3` (`Feature/slalom game` — Initial game)
-- `#39` (`Feature/slalom game added sprites` — Slalom gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation)
+- `#39` (`Feature/slalom game added sprites` — Slalom gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation -game screen fromn bottom to top meant that the players fingers were obscuring the game player sprites, so was changed from bottom up to top down)
 - `#42` (`Feature/game feedback bug fixing` — Input, session, and gameplay refinements)
 - `#43` (`Feature/profiling optimisation` — Slalom `62 -> 11` active gate slice streaming and profiler comparison)
 
