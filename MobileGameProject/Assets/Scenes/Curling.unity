@@ -745,6 +745,7 @@ MonoBehaviour:
   playArea3D: {fileID: 923422357}
   progressText: {fileID: 1961679114}
   feedbackText: {fileID: 46696581}
+  resultText: {fileID: 58827554}
   stone: {fileID: 0}
   ghostStone: {fileID: 0}
   whiteCircle: {fileID: 323084525}
@@ -760,7 +761,7 @@ MonoBehaviour:
   predictionMaxTime: 20
   predictionMaxSteps: 2000
   stoneStartPosition: {x: 0, y: -3, z: 0.5}
-  totalShots: 16
+  totalShots: 2
   stones: []
   hasGameStarted: 0
 --- !u!4 &263916031
