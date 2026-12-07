@@ -48,10 +48,10 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 - [`SlalomGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs) – Core microgame logic, Begin() override, score tracking, medal evaluation, framework integration
 - [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateDefinition.cs) – ScriptableObject gate configuration (prefab, spawn behaviour, connection rules)
 - [`GatesPrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatePrefabManager.cs) – Procedural gate selection, compatibility validation and spawning
-- [`GatePassed.cs`]() / [`GateMissed.cs`]() – Obsolete Success / failure detection and scoring feedback
+- `GatePassed.cs` / `GateMissed.cs` – OBSOLETE - Success / failure detection and scoring feedback
 - [`GateSuccess.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatePassed.cs) – Success / failure detection and scoring feedback
-- [`PrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/PrefabManager.cs) – Obsolete / prefab destruction and movement
-- [`SlalomPlayer.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomPlayer.cs) – Obsolete / onvalidate detection to match child sprites of player
+- `PrefabManager.cs` – OBSOLETE - prefab destruction and movement
+- `SlalomPlayer.cs` – OBSOLETE - onvalidate detection to match child sprites of player
 - [`SlowdownTriggerManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlowdownTriggerManager.cs) – OnTriggerEvent driven event raised to slow / increase player speed
 - [`MoveGates.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs) – Gate movement, speed control and lifetime management
 - [`GateScript.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs) – Trigger-based interaction, side identification via enums, visual feedback
