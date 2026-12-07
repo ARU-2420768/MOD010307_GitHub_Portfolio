@@ -13,7 +13,7 @@ Store profiler screenshots, benchmark captures and before/after performance evid
 
 * **Before profiling capture:**  — baseline Unity Profiler capture prior to active slice streaming in Slalom.
 
-![Before.jpg](/Images/Before.jpg)
+![Before.jpg](Images/Before.jpg)
 
 * **After profiling capture:** — Unity Profiler capture following the `62 -> 11` active gate slice streaming optimisation (`7.91 ms` to `5.44 ms` sampled CPU).
   
