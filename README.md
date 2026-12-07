@@ -102,6 +102,7 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 **Game title: Ice Skating**  
 **Location:** [Microgame documentation](Documentation/MicroGames/03-Timing-State-Logic/README.md)
 
+
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions, dynamic skill selection and reaction / performance-based gameplay.
 
