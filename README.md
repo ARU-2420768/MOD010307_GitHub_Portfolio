@@ -100,7 +100,7 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 ## 3. Timing, State and Logic
 
 **Game title: Ice Skating**  
-**Location:** [Microgame documentation](Microgames/03-Timing-State-Logic/README.md)
+**Location:** [Microgame documentation](Documentation/Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions, dynamic skill selection and reaction / performance-based gameplay.
@@ -125,19 +125,21 @@ Timing, sequencing, changing game states, rules, success/failure conditions, dyn
 
 **Game title: Curling** 
   
-**Location:** [Microgame documentation](Microgames/04-Data-Collections-Algorithms/README.md)
+**Location:** [Microgame documentation](Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data. Strongly evidenced by the data-driven framework (dictionaries for medals and difficulty colours, ScriptableObject collections for gates/skills/profiles, procedural generation with compatibility filtering).
 
 ### Primary student-authored scripts
 
+- [`BoundaryManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Curling/BoundaryManager.cs) – Enforces lane/rink boundary limits and handles out-of-bounds or play-area constraints for curling stones.
+- [`CalculateScore.cs`](MobileGameProject/Assets/Scripts/MicroGames/Curling/CalculateScore.cs) – Evaluates stone placement relative to the scoring target/house and calculates run points.
+- [`CurlingGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Curling/CurlingGame.cs) – Drives the curling microgame loop, session state, input/launch flow, score submission, and medal evaluation.
+- [`StoneManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Curling/StoneManager.cs) – Spawns, launches, and tracks curling stones during play.
+
+
 - Framework data systems already in use:
   - `MedalManager` – `Dictionary<string, MedalLevel>`
-  - Gate generation – collections of `GateDefinition`, flags-enum filtering, spawn bias
-  - Ice Skating – skill asset collections, difficulty-to-colour dictionaries
-  - Configuration profiles (`GameConfiguration`, `InputProfile`, `MovementProfile`)
-- Unit tests: `MovementProfileTests.cs`, `InputProfileTests.cs`, `MedalThresholdTests.cs`
 
 ### Key pull requests
 
