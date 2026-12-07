@@ -100,20 +100,35 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 ## 3. Timing, State and Logic
 
 **Game title: Ice Skating**  
-**Location:** [Microgame documentation](Documentation/Microgames/03-Timing-State-Logic/README.md)
+**Location:** [Microgame documentation](Documentation/MicroGames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions, dynamic skill selection and reaction / performance-based gameplay.
 
 ### Primary student-authored scripts
 
-- [`IceSkatingGame.cs`](MobileGameProject/Assets/Scripts/Microgames/IceSkating/IceSkatingGame.cs) – Core microgame logic and framework integration
-- [`IceSkatingSkillData.cs`](MobileGameProject/Assets/Scripts/Microgames/IceSkating/IceSkatingSkillData.cs) – ScriptableObject skill definitions (name, difficulty, presentation)
-- [`GameFeedbackData.cs`](MobileGameProject/Assets/Scripts/...) – Configurable success / failure feedback messages
-- Difficulty system (enum + dictionary colour mapping)
-- Dynamic skill selection UI generation from asset data
-- Judge prefabs and scoring / feedback integration
-- Scene navigation and Android build support
+- [`IceSkatingGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/IceSkatingGame.cs) – – Drives the ice skating microgame loop, routine flow, score progression, and framework session/medal integration.
+- [`JudgeManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/JudgeManager.cs) – Coordinates judging evaluation and score reporting across routine performances.
+- [`RoutineManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/RoutineManager.cs) – Sequences skating routines, active skills/moves, and performance progression.
+- [`SkillCard.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/SkillCard.cs) – Represents skill card data or UI state for available skating skills.
+- [`SkillChoice.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/SkillChoice.cs) – Handles player skill selection during a routine.
+- [`SkillDisplay.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/SkillDisplay.cs) – Updates UI presentation for skating skills and active moves.
+- [`SkatingState.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkatingState.cs) – Defines state values for the ice skating gameplay loop.
+- [`SkillAction.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkillAction.cs) – Defines skill action types
+- [`SkillCategory.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkillCategory.cs) – Categorises skating skills
+- [`SkillDisplayMode.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkillDisplayMode.cs) – Controls how skills are displayed in the UI
+- [`Difficulty.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/Difficulty.cs) – Defines or models skill difficulty tiers.
+- [`DifficultyColours.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/DifficultyColours.cs) – Maps difficulty levels to visual/UI colours.
+- [`JudgeData.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/JudgeData.cs) – Stores judging data, weights, or scoring parameters for skills/routines.
+- [`SkatingSkill.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/SkatingSkill.cs) – Models an individual skating skill's properties, difficulty, and scoring/action details.
+- [`SkillCategoryValue.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/SkillCategoryValue.cs) – Pairs skill categories with numeric values or scores.
+- [`SkillManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/SkillManager.cs) – Manages available skating skills, selection, and skill state across routines.
+- [`JudgeScoreCategory.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Judge/JudgeScoreCategory.cs) – Defines judging score categories or breakdown rules.
+- [`NewJudgeScript.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/PrefabScript/NewJudgeScript.cs) – Prefab-attached judging script handling judge instances, feedback, or score evaluation.
+- [`SwipeAction.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/PrefabScript/SwipeAction.cs) – Prefab action script handling swipe gesture input for skating moves.
+- [`TwoFingerDragAction.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/PrefabScript/TwoFingerDragAction.cs) – Prefab action script handling two-finger drag input for skating moves.
+- [`TwoFingerTapAction.cs`](MobileGameProject/Assets/Scripts/MicroGames/IceSkating/PrefabScript/TwoFingerTapAction.cs) – Prefab action script handling two-finger tap input for skating moves.
+
 
 ### Key pull requests
 
