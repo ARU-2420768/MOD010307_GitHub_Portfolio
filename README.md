@@ -45,18 +45,18 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 
 ### Primary student-authored scripts
 
-- [`SlalomGame.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/SlalomGame.cs) – Core microgame logic, Begin() override, score tracking, medal evaluation, framework integration
-- [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GateDefinition.cs) – ScriptableObject gate configuration (prefab, spawn behaviour, connection rules)
-- [`GatePrefabManager.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GatePrefabManager.cs) – Procedural gate selection, compatibility validation and spawning
-- [`GatePassed.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GatePassed.cs) / [`GateMissed.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GateMissed.cs) – Success / failure detection and scoring feedback
-- [`GateSuccess.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GatePassed.cs) – Success / failure detection and scoring feedback
-- [`PrefabManager.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/PrefabManager.cs) – Obsolete / prefab destruction and movement
-- [`SlalomPlayer.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/SlalomPlayer.cs) – Obsolete / onvalidate detection to match child sprites of player
-- [`SlowdownTriggerManager.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/SlowdownTriggerManager.cs) – OnTriggerEvent driven event raised to slow / increase player speed
-- [`MoveGates.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/MoveGates.cs) – Gate movement, speed control and lifetime management
-- [`GateScript.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GateScript.cs) – Trigger-based interaction, side identification via enums, visual feedback
-- [`GateConnection.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GateConnection.cs) – System Flags shwoing which locations (columns) the game slices can be deployed into
-- [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GateDefinition.cs) – Scriptable object that defines information for game slice
+- [`SlalomGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs) – Core microgame logic, Begin() override, score tracking, medal evaluation, framework integration
+- [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateDefinition.cs) – ScriptableObject gate configuration (prefab, spawn behaviour, connection rules)
+- [`GatePrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatePrefabManager.cs) – Procedural gate selection, compatibility validation and spawning
+- [`GatePassed.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatePassed.cs) / [`GateMissed.cs`](MobileGameProject/Assets/Scripts/Microgames/Slalom/GateMissed.cs) – Success / failure detection and scoring feedback
+- [`GateSuccess.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatePassed.cs) – Success / failure detection and scoring feedback
+- [`PrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/PrefabManager.cs) – Obsolete / prefab destruction and movement
+- [`SlalomPlayer.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomPlayer.cs) – Obsolete / onvalidate detection to match child sprites of player
+- [`SlowdownTriggerManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlowdownTriggerManager.cs) – OnTriggerEvent driven event raised to slow / increase player speed
+- [`MoveGates.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs) – Gate movement, speed control and lifetime management
+- [`GateScript.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs) – Trigger-based interaction, side identification via enums, visual feedback
+- [`GateConnection.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateConnection.cs) – System Flags shwoing which locations (columns) the game slices can be deployed into
+- [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateDefinition.cs) – Scriptable object that defines information for game slice
 - Player movement / generic player controller – Input handling, vector-based movement, speed and rotation settings driven by `MovementProfile`
 - Supporting framework scripts: countdown (`MicrogameSession`), scene navigation (`SceneNavigator`), medal integration
 
