@@ -235,13 +235,10 @@ Core gameplay logic, framework integration, scoring, medal evaluation, procedura
 
 ## Emulator
 
-_Explain how the submitted project can be run using the emulator used during development._
-
-For example:
-
 1. Open the Unity project.
-2. 
-3. 
+2. On the game tab - set resolution to 1080x1920
+3. Play game.
+4. For pc emulator input controls use number keys 1-4 to represent OnPointerPressed, OnDragRelease, OnTwoFingerTap, OnTwoFingerDrag
 
 ## Physical Device
 
@@ -253,7 +250,7 @@ For example:
 2. Configure Player Settings / package name as required.
 3. Build and Run (or install the generated APK) on a connected Android device.
 
-If physical-device testing was not possible for a particular microgame, briefly state this here.
+
 
 ---
 
