@@ -80,7 +80,11 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 
 ### Primary student-authored scripts
 
-- [`ShootingGame.cs`](MobileGameProject/Assets/Scripts/Microgames/Shooting/ShootingGame.cs) – Core gameplay loop, overrides for directional / button input, scoring, medal evaluation, scope calibration state
+- [`ShootingGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/ShootingGame.cs) – Core gameplay loop, overrides for directional / button input, scoring, medal evaluation, scope calibration state
+- [`Target.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/Target.cs) – State manager for target
+- [`WindManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/WindManager.cs) – Scope calibration script, covers movement for scope calibration only
+
+
 - Wind / calibration manager – Wind adjustment, scope calibration detection and shot offset logic
 - Mobile button input handlers (`IPointerDownHandler` / `IPointerUpHandler`) – Continuous directional movement and action buttons
 - Scope zoom camera system (dedicated camera + render texture)
