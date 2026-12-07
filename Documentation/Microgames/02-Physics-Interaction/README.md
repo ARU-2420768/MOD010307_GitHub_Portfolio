@@ -64,6 +64,7 @@ https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/87efabdce8285d849
 
 - **Turret & arena separation (`WindManager` & `ZoomCameraManager`):** Turret calibration and scope zoom logic are separated from the core shooting loop in `ShootingGame.cs`, keeping each responsibility modular and reusable while letting `ShootingGame.cs` coordinate aiming, hits, scoring, and session completion.
 
+
 - **Zoom camera - camera shake**
 
 Firstly create a wobble effect:
