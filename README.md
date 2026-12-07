@@ -37,7 +37,8 @@ The repository history, branches and pull requests form part of the assessment e
 ## 1. Movement and Control
 
 **Game title: Slalom**  
-**Location:** [Microgame documentation](Microgames/01-Movement-Control/README.md)
+
+**Location:** [Microgame documentation](Documentation/Microgames/01-Movement-Control/README.md)
 
 **Main technical focus:**  
 Player movement, navigation using input, vectors, delta time and game state. Extended with data-driven procedural gate generation, configurable movement profiles and medal progression.
