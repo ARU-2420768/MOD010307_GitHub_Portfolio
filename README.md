@@ -47,7 +47,7 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 
 - [`SlalomGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs) – Core microgame logic, Begin() override, score tracking, medal evaluation, framework integration
 - [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateDefinition.cs) – ScriptableObject gate configuration (prefab, spawn behaviour, connection rules)
-- [`GatesPrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatePrefabManager.cs) – Procedural gate selection, compatibility validation and spawning
+- [`GatesPrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs) – Procedural gate selection, compatibility validation and spawning
 - `GatePassed.cs` / `GateMissed.cs` – OBSOLETE - Success / failure detection and scoring feedback
 - `GateSuccess.cs` – OBSOLETE -  Success / failure detection and scoring feedback
 - `PrefabManager.cs` – OBSOLETE - prefab destruction and movement
