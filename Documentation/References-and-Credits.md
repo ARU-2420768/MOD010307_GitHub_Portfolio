@@ -14,7 +14,7 @@ Use the referencing approach specified by ARU (ARU Harvard style).
 ## Engine Documentation
 1. Unity Technologies (2026) *ScriptableObject*, *Unity Scripting API*. [online] Available at: https://docs.unity3d.com/ScriptReference/ScriptableObject.html [Accessed 24 Oct. 2026].
 2. Unity Technologies (2026) *Coroutines*, *Unity Manual*. [online] Available at: https://docs.unity3d.com/Manual/Coroutines.html [Accessed 12 Nov. 2026].
-3. Unity Technologies (2026) *Unity Test Framework (EditMode & PlayMode)*, *Unity Manual*. [online] Available at: https://docs.unity3d.com/Packages/com.unity.test-framework@latest [Accessed 25 Nov. 2026].
+3. Unity Technologies (2026) *Unity Test Framework (EditMode & PlayMode)*, *Unity Manual*. [online] Available at: https://docs.unity3d.com/Packages/com.unity.test-framework@1.9/api/UnityEngine.TestTools.UnityTestAttribute.html?q=unit [Accessed 25 Nov. 2026].
 
 ## Third-Party Assets
 
