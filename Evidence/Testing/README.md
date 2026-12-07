@@ -26,7 +26,7 @@ Automated NUnit EditMode test suites verify pure logic and data contracts quickl
 
 **Supporting evidence:** 
 
-[Slalom unit test results](Evidence/Testing/Slalom.jpg)
+[Slalom unit test results](Slalom.jpg)
 
 
 
