@@ -155,10 +155,10 @@ The framework documentation should explain how the microgames are connected and 
 | Scene navigation | Multi-microgame menu loading | `SceneNavigator.cs` |
 | Progression / medals | Bronze/Silver/Gold awards via ScriptableObject thresholds | `MedalManager.cs`, `MedalThreshold.cs`, `MedalDisplay.cs`, `MainMenuController.cs`, `EventResult.cs` |
 | Input abstraction | Overridable pointer / directional / button handlers | `MicrogameBehaviour.cs` (`OnPointerPressed`, `OnDirectionalInput`, `OnButtonTap`, `OnStopMovement`) |
-| Game configuration | Data-driven controls, movement and game info | `GameConfiguration.cs`, `InputProfile.cs`, `MovementProfile.cs`, `GameInfoDisplay.cs` |
+| Game configuration | Data-driven controls, movement and game info | `GameConfigurationData.cs`, `InputProfileData.cs`, `MovementProfileData.cs`, `MedalThresholdsData.cs`, `GameFeedbackData`|
 | Feedback system | Configurable success/failure messages | `GameFeedbackData.cs` |
 | Assembly definition | Project organisation and faster compilation | `MicrogameCourse.asmdef` |
-| Unit tests | Validation of configuration assets | `*ProfileTests.cs`, `MedalThresholdTests.cs` |
+| Unit tests | Validation of configuration assets | `CurlingGameTests.cs`,`IceSkatingGameTests.cs`,`InputProfileTests.cs`,`MedalTests.cs`,`MicroGameSessionTest.cs`,`MovementProfileTests.cs`,`ShootingGameTests.cs`,`SlalomGameTests.cs`, |
 
 AI assistance across framework work was limited to research, explanation of concepts, design suggestions and testing guidance. Core implementation remains student-authored.
 
