@@ -180,8 +180,6 @@ See [Performance investigation](Evidence/Performance/README.md).
 
 See [References and Credits](Documentation/References-and-Credits.md).
 
-Asset credits for Slalom sprites and related artwork have been documented as part of the procedural generation PR.
-
 ---
 
 # Learning Outcome Evidence
