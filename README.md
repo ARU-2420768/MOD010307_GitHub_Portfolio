@@ -72,7 +72,7 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 
 ## 2. Physics and Interaction
 
-**Game title: Shooting** (Biathlon / Shooting microgame)  
+**Game title: Shooting** (Shooting microgame)  
 **Location:** [Microgame documentation](Documentation/Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
