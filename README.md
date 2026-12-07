@@ -166,35 +166,7 @@ AI assistance across framework work was limited to research, explanation of conc
 
 # Testing and Debugging
 
-See [Testing documentation](Documentation/Testing.md).
-
-Supporting screenshots, logs, recordings or other evidence may be stored in:
-
-`Evidence/Testing/`
-
-### Testing summary (from development PRs)
-
-**Slalom**
-- Countdown, gate spawning/movement, physics triggers, UI feedback and scene navigation function correctly
-- Procedural generation respects compatibility rules and produces varied courses
-- Pass/miss detection and medal awarding work as expected
-- Known issues: further balancing of gate speed/difficulty and medal thresholds; tilt controls planned but not implemented
-
-**Shooting**
-- Wind calibration, scope zoom, raycast hit detection, score tracking and medal awarding all pass
-- Mobile directional and action buttons trigger correct framework events
-- Known issues: camera shake partially removed; some debug logging remains; `MoveTarget()` contains placeholder behaviour
-
-**Ice Skating**
-- Skill assets load and drive dynamic UI; difficulty colour mapping works; feedback messages display correctly
-- Android build launches and operates successfully
-- Known issues: skill balancing and additional skills planned; judge feedback logic may be expanded
-
-**Framework data assets**
-- Unit tests for Movement Profiles, Input Profiles and Medal Threshold assets all pass
-- Configuration assets load and return expected values
-
-Android build testing was performed for player movement, Ice Skating and Shooting systems.
+See [Testing documentation](Evidence/Testing/README.md).
 
 ---
 
