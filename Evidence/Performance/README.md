@@ -11,11 +11,31 @@ Store profiler screenshots, benchmark captures and before/after performance evid
 
 ## Captured Evidence Files
 
-* **Before profiling capture:** `[Before.jpg](/Images/Before.jpg)` — baseline Unity Profiler capture prior to active slice streaming in Slalom.
-* **After profiling capture:** `[After.jpg](/Images/After.jpg)` — Unity Profiler capture following the `62 -> 11` active gate slice streaming optimisation (`7.91 ms` to `5.44 ms` sampled CPU).
-* **Before clone count (`62`):** `[62ClonesOnScreen.jpg](/Images/62ClonesOnScreen.jpg)` — evidence of all `62` gate clones existing simultaneously before streaming changes.
-* **After clone count (`11`):** `[11ClonesCreated.jpg](/Images/11ClonesCreated.jpg)` — evidence of seeding `11` active slices (`2` start + `9` procedural) instead of `62`.
-* **Top-exit cleanup (`OnGateExitedTop` + `Destroy`):** `[DestroyingTheObject.jpg](/Images/DestroyingTheObject.jpg)` — evidence of gate slices being destroyed once they pass the top boundary while replacement slices spawn.
+* **Before profiling capture:**  — baseline Unity Profiler capture prior to active slice streaming in Slalom.
+
+![Before.jpg](/Images/Before.jpg)
+
+* **After profiling capture:** — Unity Profiler capture following the `62 -> 11` active gate slice streaming optimisation (`7.91 ms` to `5.44 ms` sampled CPU).
+  
+[After.jpg](/Images/After.jpg)
+
+* **Before clone count (`62`):** — evidence of all `62` gate clones existing simultaneously before streaming changes.
+
+![62ClonesOnScreen.jpg](/Images/62ClonesOnScreen.jpg)
+
+* **After clone count (`11`):** — evidence of seeding `11` active slices (`2` start + `9` procedural) instead of `62`.
+
+![11ClonesCreated.jpg](/Images/11ClonesCreated.jpg)
+
+* **Top-exit cleanup (`OnGateExitedTop` + `Destroy`):** — evidence of gate slices being destroyed once they pass the top boundary while replacement slices spawn.
+
+Attach event:
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/ae53614e3125b11bc6061204a9000241d2fe1fbd/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L59
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/ae53614e3125b11bc6061204a9000241d2fe1fbd/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L73-L82
+
+Invoke event
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/ae53614e3125b11bc6061204a9000241d2fe1fbd/MobileGameProject/Assets/Scripts/MicroGames/Slalom/PrefabManager.cs#L31-L43
+
 
 ## Methodology & Notes
 
