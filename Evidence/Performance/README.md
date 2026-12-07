@@ -17,15 +17,15 @@ Store profiler screenshots, benchmark captures and before/after performance evid
 
 * **After profiling capture:** — Unity Profiler capture following the `62 -> 11` active gate slice streaming optimisation (`7.91 ms` to `5.44 ms` sampled CPU).
   
-[After.jpg](/Images/After.jpg)
+![After.jpg](Images/After.jpg)
 
 * **Before clone count (`62`):** — evidence of all `62` gate clones existing simultaneously before streaming changes.
 
-![62ClonesOnScreen.jpg](/Images/62ClonesOnScreen.jpg)
+![62ClonesOnScreen.jpg](Images/62ClonesOnScreen.jpg)
 
 * **After clone count (`11`):** — evidence of seeding `11` active slices (`2` start + `9` procedural) instead of `62`.
 
-![11ClonesCreated.jpg](/Images/11ClonesCreated.jpg)
+![11ClonesCreated.jpg](Images/11ClonesCreated.jpg)
 
 * **Top-exit cleanup (`OnGateExitedTop` + `Destroy`):** — evidence of gate slices being destroyed once they pass the top boundary while replacement slices spawn.
 
