@@ -30,7 +30,7 @@ Use the referencing approach specified by ARU (ARU Harvard style).
 |---|---|---|
 | Unity Engine & C# | Unity 6.3 | Core engine (`ScriptableObject`, `OnTriggerEnter2D`, `Physics.Raycast`, coroutines, `TextMeshPro`, `UnityEvent`, scene management) |
 | Unity Input System | Unity 6.3 package | Pointer input (`Pointer.current`) and UI pointer event interfaces (`IPointerDownHandler`, `IPointerUpHandler`) |
-| Unity Test Framework / NUnit | EditMode runner | Automated unit tests in `Assets/Tests/Editmode/Unit/` (`InputProfileTests.cs`, `MedalTests.cs`, `MovementProfileTests.cs`, `SlalomGameTests.cs`, `MicroGameSessionTest.cs`) |
+| Unity Test Framework / NUnit | EditMode runner | Automated unit tests in `Assets/Tests/Editmode/Unit/` (`InputProfileTests.cs`, `MedalTests.cs`, `MovementProfileTests.cs`, `SlalomGameTests.cs`, `MicroGameSessionTest.cs`,`CurlingGameTests.cs`,`IceSkatingGameTests.cs`,`ShootingGameTests.cs`) |
 | Git & GitHub | Version control | Feature branches, commits, and pull requests documenting iterative development |
 
 ## Other Credits
