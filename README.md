@@ -202,10 +202,6 @@ Android build testing was performed for player movement, Ice Skating and Shootin
 
 See [Performance investigation](Evidence/Performance/README.md).
 
-Supporting profiler captures, measurements and related evidence may be stored in:
-
-`Evidence/Performance/`
-
 ---
 
 # References and Credits
