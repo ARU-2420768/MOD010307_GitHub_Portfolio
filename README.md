@@ -68,7 +68,7 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 ## 2. Physics and Interaction
 
 **Game title: Shooting** (Biathlon / Shooting microgame)  
-**Location:** [Microgame documentation](Microgames/02-Physics-Interaction/README.md)
+**Location:** [Microgame documentation](Documentation/Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
 Physics-based gameplay using raycasting, forces / offsets, camera systems, collisions / hit detection and related systems. Extended with mobile button controls and wind calibration.
