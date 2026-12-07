@@ -83,9 +83,9 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 - [`ShootingGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/ShootingGame.cs) – Core gameplay loop, overrides for directional / button input, scoring, medal evaluation, scope calibration state, raycast-based shooting and target hit detection
 - [`Target.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/Target.cs) – State manager for target
 - [`WindManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/WindManager.cs) – Wind / calibration manager – Wind adjustment, scope calibration detection and shot offset logic
-- [`ZoomCameraManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/WindManager.cs) – Scope zoom camera system, anchoring to game object, tracking movement, shake action and zoom FOV controls, dedicated camera + render texture
-- [`TargetState.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/WindManager.cs) – Enum for target state
-- [`InputButtonController.cs`](MobileGameProject/Assets/Scripts/Framework/Input/WindManager.cs) – Mobile button input handlers (`IPointerDownHandler` / `IPointerUpHandler`) – Continuous directional movement and action buttons
+- [`ZoomCameraManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/ZoomCameraManager.cs) – Scope zoom camera system, anchoring to game object, tracking movement, shake action and zoom FOV controls, dedicated camera + render texture
+- [`TargetState.cs`](MobileGameProject/Assets/Scripts/MicroGames/Shooting/Enum/ZoomCameraManager.cs) – Enum for target state
+- [`InputButtonController.cs`](MobileGameProject/Assets/Scripts/Framework/Input/InputButtonController.cs) – Mobile button input handlers (`IPointerDownHandler` / `IPointerUpHandler`) – Continuous directional movement and action buttons
 - Supporting framework extensions: virtual methods `OnDirectionalInput`, `OnButtonTap`, `OnStopMovement` in `MicrogameBehaviour`
 
 ### Key pull requests
