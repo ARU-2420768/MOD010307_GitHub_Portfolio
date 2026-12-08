@@ -5,7 +5,8 @@ Ice Skating is a timing, state, and rhythm-reaction mobile microgame in which th
 
 ## Player Action
 - Select skating skills from available skill cards/choices (`SkillChoice`, `SkillCard`) during the routine flow.
-- Perform the required mobile touch gestures—such as swipes (`SwipeAction`), two-finger taps (`TwoFingerTapAction`), and two-finger drags (`TwoFingerDragAction`)—at the right timing and state window to execute each move cleanly.
+- Once selected the player begins their routine and follow the instructions on screen.
+- Perform the required mobile touch gestures—such as swipes (`SwipeAction`), two-finger taps (`TwoFingerTapAction`), and two-finger drags (`TwoFingerDragAction`)—at the right timing and state window to execute each move cleanly. Currently only a tap with a timed window is in scope.
 
 ## Success / Failure
 **Success condition:** Selecting and accurately executing routine skills within the timing/state windows accumulates judge scores across categories and meets or exceeds medal score thresholds on completion.  
