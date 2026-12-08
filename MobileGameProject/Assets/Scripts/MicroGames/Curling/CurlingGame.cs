@@ -127,8 +127,7 @@ namespace MicrogameCourse.Microgames
             int teamID = calculateScore.WinningTeam(sortedStones[0]);
             progressText.text = $"Game Over - Player {teamID} Won!";
             MedalType medal = CalculateMedal();
-            Debug.Log("Medal awarded: {medal.ToString()} ");
-            resultText.text = "Medal awarded: {medal.ToString()} ";
+            resultText.text = $"Medal awarded: {medal.ToString()} ";
             MedalManager.Instance.AwardMedal(gameName, medal);
             Debug.Log("End Game");
             Win();

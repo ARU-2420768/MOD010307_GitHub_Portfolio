@@ -22,6 +22,7 @@ namespace MicrogameCourse.Microgames
         [SerializeField] private RectTransform playArea;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
+        [SerializeField] private TextMeshProUGUI resultText;
         [SerializeField] private GameObject playArea3D;
 
         [Header("Gates Prefabs")]
@@ -135,6 +136,7 @@ namespace MicrogameCourse.Microgames
             if (score > gameConfig.medalThresholds.gold)
             {
                 MedalType medal = CalculateMedal();
+                resultText.text = $"Medal awarded: {medal.ToString()} ";
                 MedalManager.Instance.AwardMedal(gameName, medal);
                 Win();
             }
