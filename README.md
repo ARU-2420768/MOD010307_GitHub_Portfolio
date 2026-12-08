@@ -48,10 +48,10 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 - [`SlalomGame.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs) – Core microgame logic, Begin() override, score tracking, medal evaluation, framework integration
 - [`GateDefinition.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateDefinition.cs) – ScriptableObject gate configuration (prefab, spawn behaviour, connection rules)
 - [`GatesPrefabManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs) – Procedural gate selection, compatibility validation and spawning
-- `GatePassed.cs` / `GateMissed.cs` – OBSOLETE - Success / failure detection and scoring feedback
-- `GateSuccess.cs` – OBSOLETE -  Success / failure detection and scoring feedback
-- `PrefabManager.cs` – OBSOLETE - prefab destruction and movement
-- `SlalomPlayer.cs` – OBSOLETE - onvalidate detection to match child sprites of player
+- `GatePassed.cs` / `GateMissed.cs` – No longer in code base - Success / failure detection and scoring feedback
+- `GateSuccess.cs` – No longer in code base - Success / failure detection and scoring feedback
+- `PrefabManager.cs` – No longer in code base - prefab destruction and movement
+- `SlalomPlayer.cs` – No longer in code base - onvalidate detection to match child sprites of player
 - [`SlowdownTriggerManager.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlowdownTriggerManager.cs) – OnTriggerEvent driven event raised to slow / increase player speed
 - [`MoveGates.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs) – Gate movement, speed control and lifetime management
 - [`GateScript.cs`](MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs) – Trigger-based interaction, side identification via enums, visual feedback
@@ -59,14 +59,17 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 - Player movement / generic player controller – Input handling, vector-based movement, speed and rotation settings driven by `MovementProfile`
 - Supporting framework scripts: countdown (`MicrogameSession`), scene navigation (`SceneNavigator`), medal integration
 
+
 ### Key pull requests
 
-- Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
-- Player movement controller, progress/feedback text and Android build testing
-- Progression / medal framework integration (ScriptableObject thresholds, `MedalManager`, main-menu display) and input refactor (`OnPointerPressed`)
-- Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`) and generic player controller refactor
-- Procedural gate generation system (GateDefinition ScriptableObjects, flags-enum connection validation, spawn biasing, GatePassed/GateMissed)
-- Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
+- `#3` (`Feature/slalom game`) – Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
+- `#4` (`Feature/movement controls`) – Player movement controller, progress/feedback text and Android build testing
+- `#5` (`Feature/progression`) – Progression / medal framework integration (`ScriptableObject` thresholds, `MedalManager`, main-menu display)
+- `#7` (`feature/GameConfiguration`) – Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`)
+- `#8` (`Feature/UnitTesting`) – Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
+- `#39` (`Feature/slalom game added sprites`) – Gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation, and scroll direction update
+- `#42` (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
+- `#43` (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
 
 ---
 
@@ -90,10 +93,8 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 
 ### Key pull requests
 
-- Foundation scene for Biathlon / Shooting
-- Full Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
-- Framework input extensions for button-based controls and movement lifecycle events
-- Camera / framing adjustments and code cleanup
+- `#40` (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
+- `#42` (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
 
 ---
 
@@ -133,7 +134,9 @@ Timing, sequencing, changing game states, rules, success/failure conditions, dyn
 
 ### Key pull requests
 
-- First implementation of Ice Skating microgame (scene, sprites/materials, judge prefabs, skill data system, difficulty colour coding, dynamic UI generation, feedback system, Android testing)
+- `#9` (`Feature/Ice Skating Game`) – First implementation of Ice Skating microgame (scene, sprites/materials, judge prefabs, skill data system, difficulty colour coding, dynamic UI generation, feedback system, Android testing)
+- `#41` (`Feature/ice skating skill selection`) – Ice skating skill selection updates
+- `#42` (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
 ---
 
@@ -144,7 +147,8 @@ Timing, sequencing, changing game states, rules, success/failure conditions, dyn
 **Location:** [Microgame documentation](Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
-Arrays, lists or other collections together with searching, sorting or ordered data. Strongly evidenced by the data-driven framework (dictionaries for medals and difficulty colours, ScriptableObject collections for gates/skills/profiles, procedural generation with compatibility filtering).
+Tracking active curling stones using collections, evaluating stone positions relative to the house/target using distance calculations and ordered scoring checks (`CalculateScore.cs`, `StoneManager.cs`), and enforcing rink boundaries (`BoundaryManager.cs`). Supported by data-driven framework structures including dictionaries for medal persistence (`MedalManager`) and `ScriptableObject` profiles for thresholds and game configuration.
+
 
 ### Primary student-authored scripts
 
@@ -159,10 +163,10 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 
 ### Key pull requests
 
-- Progression / medal framework (dictionaries, ScriptableObject thresholds)
-- Game configuration system (ScriptableObject profiles)
-- Procedural gate generation (collections, flags enums, compatibility validation)
-- Unit tests for data assets and assembly definition
+- `#5` (`Feature/progression`) – Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
+- `#7` (`feature/GameConfiguration`) – Game configuration system (`ScriptableObject` profiles)
+- `#8` (`Feature/UnitTesting`) – Unit tests for data assets and assembly definition
+- `#42` (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
 ---
 
