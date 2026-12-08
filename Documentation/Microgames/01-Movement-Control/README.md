@@ -26,7 +26,7 @@ This microgame primarily demonstrates:
 
 | Script / File | Main Purpose |
 |---|---|
-| `SlalomGame.cs` | Manages Slalom gameplay state, gate pass/slowdown handling, piste/off-piste speed and `Handheld.Vibrate()` coroutine, score/progress, and medal/completion flow |
+| [SlalomGame.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs) | Manages Slalom gameplay state, gate pass/slowdown handling, piste/off-piste speed and `Handheld.Vibrate()` coroutine, score/progress, and medal/completion flow |
 | `GatesPrefabManager.cs` & `PrefabManager.cs` | Generates initial (`11` slices: `2` start + `9` procedural) and replacement gates via `OnGateExitedTop`, scrolls slices along `Vector3.up` during active timers, and destroys slices past the top boundary |
 | `GateDefinition.cs` & `GateConnection.cs` | Defines gate prefabs, spawn rules, and `[System.Flags]` bitwise connection compatibility |
 | `GateSuccess.cs`, `SlowdownTriggerManager.cs`, `MoveGates.cs` & `GateScript.cs` | Filters `"Player"` 2D triggers via `UnityEvent`s, advances gate objects while `session.isTimerStarted` is active, and handles gate interactions |
