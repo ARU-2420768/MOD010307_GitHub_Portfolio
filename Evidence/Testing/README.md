@@ -4,7 +4,12 @@ This document records representative evidence of testing and debugging across th
 
 Testing should focus on meaningful risks, behaviours and edge cases rather than producing a large generic checklist.
 
-## Testing Overview
+## Play Testing Feedback
+
+24 Issues raised in git hub based on user play testing feedback
+
+[Download play testing feedback data](./Game_Feedback.xlsx)
+
 
 ## Testing Overview
 
@@ -48,11 +53,16 @@ Automated NUnit EditMode test suites verify pure logic and data contracts quickl
 ### Problem
 Spawning all `62` gate slices up front created unnecessary off-screen clones and per-frame `PrefabManager.Update()` overhead during active gameplay.
 
+![60 Clones](Before.jpg)
+
+
 ### Reproduction
 Load the Slalom scene and profile a full play session with all pre-generated gate slices present versus streaming active slices as they pass the top boundary.
 
 ### Diagnosis
 Inspected active clone counts in the Hierarchy and sampled CPU time in the Unity Profiler before and after introducing top-exit detection and replacement spawning.
+
+![60 Clones](62ClonesOnScreen.jpg)
 
 ### Cause
 Gate slices remained alive/loaded rather than raising an exit event and being destroyed once they crossed the top boundary while spawning a single replacement slice to maintain `11` active slices (`2` start + `9` procedural).
@@ -60,13 +70,20 @@ Gate slices remained alive/loaded rather than raising an exit event and being de
 ### Fix
 Added top-exit detection and `Destroy(gameObject)` in `PrefabManager`, subscribed `GatesPrefabManager` to `OnGateExitedTop` to spawn a replacement slice, and updated active slice seeding to `11`.
 
+
+![11 Clones Created](11ClonesCreated.jpg)
+
 ### Validation
 Re-ran Profiler captures and playtests confirming active slices stay at `11` (`62ClonesOnScreen` -> `11ClonesCreated` / `DestroyingTheObject`), replacement gates spawn continuously on exit, and sampled CPU time improved from `7.91 ms` to `5.44 ms`.
 
+![After](After.jpg)
+
 ### Repository Evidence
 **Commit:** `c8526e7dd15193f0e1d25fe10753db6c1596e0a2`  
-**Pull request:** `#43` (`Feature/profiling optimisation`)  
-**Supporting evidence:** `Evidence/Performance/` (`Before.jpg`, `After.jpg`, `62ClonesOnScreen.jpg`, `11ClonesCreated.jpg`, `DestroyingTheObject.jpg`) and `Evidence/Media/Slalom-Gameplay.mp4`  
+**Pull request:** #43
+
+**Supporting evidence:** 
+`Evidence/Performance/` (`Before.jpg`, `After.jpg`, `62ClonesOnScreen.jpg`, `11ClonesCreated.jpg`, `DestroyingTheObject.jpg`)   
 
 ## Debugging Example 2
 
@@ -91,7 +108,7 @@ Verified across repeated play sessions that gates vary across columns without of
 ### Repository Evidence
 **Commit:** `236f79894700306c74214b2ba132a77afea200b9`  
 **Pull request:** `#39` (`Feature/slalom game added sprites`) and `#42` (`Feature/game feedback bug fixing`)  
-**Supporting evidence:** `Evidence/Testing/` and `Evidence/Media/Slalom-Gameplay.mp4`  
+**Supporting evidence:** `Evidence/Testing/`  
 
 ## Regression Testing
 After changes in `Feature/game feedback bug fixing` and `Feature/profiling optimisation`, re-ran NUnit unit tests (`SlalomGameTests`, `InputProfileTests`, `MovementProfileTests`, `MedalTests`, `MicroGameSessionTest`) and playtests covering countdown gating (`isTimerStarted`), `"Player"` trigger scoring and off-piste slowdown/haptic toggle, `PlayerController` input mode checks and keyboard fallback, and returning to the main menu to confirm `MedalManager` retains highest earned medals via `MedalDisplay`.
@@ -103,5 +120,5 @@ Combining automated NUnit unit tests with structured playtesting and Unity Profi
 Use this section to note any specific prompts, test ideas, or diagnostic checks explored with AI assistance, and verify all code behaviour and Profiler/playtest outcomes directly in Unity.
 
 **Relevant evidence:**
-- `Evidence/Testing/`
+
 - `Evidence/Performance/`
