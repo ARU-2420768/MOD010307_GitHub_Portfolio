@@ -30,14 +30,16 @@ This microgame primarily demonstrates:
 
 | Script / File | Main Purpose |
 |---|---|
-| `ShootingGame.cs` | Manages shooting gameplay loop, calibration state, raycast aiming/shooting, scoring, and medal evaluation |
-| `Target.cs` | Tracks target state to prevent duplicate scoring on the same target |
-| `WindManager.cs` | Handles wind adjustment, scope turret calibration, and shot offset logic |
-| `ZoomCameraManager.cs` | Manages scope zoom camera anchoring, framing, wobble/shake coroutine, and secondary camera setup |
-| `TargetState.cs` | Defines target state enum values |
-| `PlayerController.cs` & `InputButtonController.cs` | Routes pointer, click, drag, and button inputs using `[System.Flags]` `InputMode` checks and `MovementProfileData` clamping |
-| `MedalManager.cs`, `MedalThresholdsData.cs`, `MedalType.cs`, `EventResult.cs` & `MedalDisplay.cs` | Evaluates run scores against per-microgame thresholds, stores event results, and persists best medals across scenes |
-| `MainMenuController.cs` | Refreshes `MedalDisplay` badges when returning to the main menu |
+| [ShootingGame.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Shooting/ShootingGame.cs) | Manages shooting gameplay loop, calibration state, raycast aiming/shooting, scoring, and medal evaluation |
+| [Target.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Shooting/Target.cs) | Tracks target state to prevent duplicate scoring on the same target |
+| [WindManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Shooting/WindManager.cs) | Handles wind adjustment, scope turret calibration, and shot offset logic |
+| [ZoomCameraManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Shooting/Camera/ZoomCameraManager.cs) | Manages scope zoom camera anchoring, framing, wobble/shake coroutine, and secondary camera setup |
+| [TargetState.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Shooting/Enum/TargetState.cs) | Defines target state enum values |
+| [PlayerController.cs](../../../MobileGameProject/Assets/Scripts/Framework/Player%20Controller/PlayerController.cs) & [InputButtonController.cs](../../../MobileGameProject/Assets/Scripts/Framework/Input/InputButtonController.cs) | Routes pointer, drag-release, two-finger, and touch button inputs with `MovementProfileData` bounds clamping and interpolation |
+|[MedalManager.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs) [MedalThresholdsData.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalThresholdsData.cs)[MedalType.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalType.cs) [EventResult.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs) & [MedalDisplay.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs) | Persists best medals per microgame across gameplay, stores configurable medal thresholds (`ScriptableObject`), defines medal tiers, records event results, and updates medal UI displays |
+| [MainMenuController.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/MainMenu/MainMenuController.cs) | Queries `MedalManager` when the main menu loads and refreshes `MedalDisplay` badges across microgames |
+| [MicrogameSession.cs](../../../MobileGameProject/Assets/Scripts/Framework/Core/MicrogameSession.cs) | Adds countdown/timer state (`isTimerStarted`) to the microgame session flow |
+
 
 
 ## How the Programming Works
@@ -81,8 +83,8 @@ Tested Shooting across play sessions and NUnit EditMode unit tests (`ShootingGam
 
 **Relevant pull requests:**
 
-- `#40` (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
-- `#42` (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
+- #40 (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
+- #42 (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
 
 **Important commits:**
 - `[9bd2697b1fee3f8868f91d08c58a0bfb8f1dc5ea]` — Shooting implementation
