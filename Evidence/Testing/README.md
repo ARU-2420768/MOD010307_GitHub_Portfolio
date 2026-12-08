@@ -116,6 +116,75 @@ After changes in `Feature/game feedback bug fixing` and `Feature/profiling optim
 ## Evaluation
 Combining automated NUnit unit tests with structured playtesting and Unity Profiler snapshots gave strong coverage across deterministic rules and live scene behaviour: unit tests quickly validated bitwise flag masks (`GateConnection` and `InputMode`), movement clamping, timer tick clamping, and medal thresholds, while playtesting and Profiler captures caught gameplay pacing, sprite visibility, and active clone overhead (`62 -> 11`). Remaining gaps to address in future work include PlayMode physics/coroutine tests, physical mobile device verification of `Handheld.Vibrate()`, and null/range guards flagged in Current Limitations.
 
+## Debugging Example 3
+
+### Problem
+Win / Lose completion text not showing in result panel when game is completed.
+
+### Reproduction
+Run repeated curling game sessions, no text showing.
+
+### Diagnosis
+No variable serialize field for resultText
+Added:
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/b2cf9be74989d2a3fa0d2e6e4d863b6e1b632eb8/MobileGameProject/Assets/Scripts/MicroGames/Curling/CurlingGame.cs#L25
+
+When the game is initially loaded the game runs fine until the end of the game session, then this error:
+
+![Error](Error_MissingComponent.jpg)
+
+### Cause
+When the serialize field was created it wasn't populated with an object
+
+### Further Diagnosis
+
+Now the game doesn't error when completed but the medal awarded display isn't correct:
+
+![ResultNotDisplayed](ResultNotDisplayed.jpg)
+
+Use IED debugging tools to diagnose.
+
+As I know that medal is the value that needs populating, I added medal to the watchlist and added a breakpoint to the code before running the debugger
+
+![Breakpoint](Breakpoint.jpg)
+
+
+And added a debug message:
+
+![Added Debug Message](AddDebug.jpg)
+
+When the code segment is run the output log is:
+
+![Debug Log Value Outputted](DebugLogvalueoutputted.jpg)
+
+The breakpoint is hit and the medal is being awarded correctly:
+
+![Medal Awarded Correctly: Bronze](MedalAwrdedCorrectly-Bronze.jpg)MedalAwrdedCorrectly-Bronze.jpg
+
+For proof testing purposes I know the medal type within the game is bronze I only want to check if the medal has changed:
+
+![Conditional Breakpoint](ConditionalBreakpoint.jpg)
+
+### Cause
+Unbiased random selection favoured central columns, boundary protection was needed after bias adjustments, and bottom-to-top or finger-obscured layout reduced readability during active steering.
+
+### Fix
+So the logic is correct - the output is incorrect, I need to check the object population code, as we can see there is no $ sign before the string, so the variable isn't being interpreted:
+
+![Values Correct Review Code](ValuesCorrectReviewCode.jpg)
+
+### Validation
+For proof testing purposes I know the medal type within the game is bronze I only want to check if the medal has changed:
+
+![Conditional Breakpoint](ConditionalBreakpoint.jpg)
+
+## Regression Testing
+After changes in `Feature/game feedback bug fixing` and `Feature/profiling optimisation`, re-ran NUnit unit tests (`SlalomGameTests`, `InputProfileTests`, `MovementProfileTests`, `MedalTests`, `MicroGameSessionTest`) and playtests covering countdown gating (`isTimerStarted`), `"Player"` trigger scoring and off-piste slowdown/haptic toggle, `PlayerController` input mode checks and keyboard fallback, and returning to the main menu to confirm `MedalManager` retains highest earned medals via `MedalDisplay`.
+
+## Evaluation
+Combining automated NUnit unit tests with structured playtesting and Unity Profiler snapshots gave strong coverage across deterministic rules and live scene behaviour: unit tests quickly validated bitwise flag masks (`GateConnection` and `InputMode`), movement clamping, timer tick clamping, and medal thresholds, while playtesting and Profiler captures caught gameplay pacing, sprite visibility, and active clone overhead (`62 -> 11`). Remaining gaps to address in future work include PlayMode physics/coroutine tests, physical mobile device verification of `Handheld.Vibrate()`, and null/range guards flagged in Current Limitations.
+
+
 ## AI-Assisted Testing or Debugging
 Use this section to note any specific prompts, test ideas, or diagnostic checks explored with AI assistance, and verify all code behaviour and Profiler/playtest outcomes directly in Unity.
 
