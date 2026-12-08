@@ -109,7 +109,9 @@ Separating thresholds into `MedalThresholdsData` allows difficulty tuning withou
 - **Data-Driven Medal Thresholds & Playtesting Balance:** Keeping per-game thresholds in `MedalThresholdsData` enabled rapid tuning; playtesting showed runs felt too short, so completion time and medal thresholds were increased to raise challenge.
 
 ## Testing
-Tested Slalom across play sessions and feature branches covering countdown start, `11`-slice streaming and `OnGateExitedTop` replacement, `"Player"` trigger scoring and piste/off-piste speed/vibration behaviour, shared input routing, medal progression, and before/after profiling of the `62 -> 11` gate clone optimisation (`7.91 ms` to `5.44 ms` sampled CPU). Detailed test tables, fault logs, and supporting evidence are recorded in the testing and performance documentation [Testing Documentation](`../../../Evidence/Testing/README.md` and [Performance Documentation]`../../../Evidence/Performance/README.md`).
+Tested Slalom across play sessions and feature branches covering countdown start, `11`-slice streaming and `OnGateExitedTop` replacement, `"Player"` trigger scoring and piste/off-piste speed/vibration behaviour, shared input routing, medal progression, and before/after profiling of the `62 -> 11` gate clone optimisation (`7.91 ms` to `5.44 ms` sampled CPU). Detailed test tables, fault logs, and supporting evidence are recorded in the testing and performance documentation.
+[Testing Documentation](`../../../Evidence/Testing/README.md`)
+[Performance Documentation](`../../../Evidence/Performance/README.md`)
 
 ## Development History
 - **Profiling:** `Feature/profiling optimisation` (building on `Feature/slalom game`, `Feature/slalom game added sprites`, and `Feature/game feedback bug fixing`) (`[PR #TBD]`, commit `[COMMIT_HASH_TBD]`)
