@@ -137,5 +137,5 @@ Tested Slalom across play sessions and feature branches covering countdown start
 - `MoveGates.Update()` logs `Debug.Log` every frame when `session.isTimerStarted` is active, `GateScript.SetGateColour()` retains a commented-out body, and `SlalomGame.CheckForCompletion()` checks `score > gameConfig.medalThresholds.gold`.
 
 ## Demonstration
-[Watch Slalom Gameplay Video](Evidence/Media/Slalom-Gameplay.mp4)
+[Watch Slalom Gameplay Video](../../../Evidence/Media/Slalom-Gameplay.mp4)
 
