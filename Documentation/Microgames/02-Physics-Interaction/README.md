@@ -76,7 +76,10 @@ https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/87efabdce8285d849
 
 
 ## Testing
-Tested Shooting across play sessions and NUnit EditMode unit tests (`ShootingGameTests`, `InputProfileTests` for `Shooting_Profile_Supports_Click_And_Drag` and combined flag behaviour, `MovementProfileTests`, `MedalTests`, and `MicroGameSessionTest`). Detailed evidence is recorded in [Testing documentation](Evidence/Testing/README.md).
+Tested Shooting across play sessions and NUnit EditMode unit tests (`ShootingGameTests`, `InputProfileTests` for `Shooting_Profile_Supports_Click_And_Drag` and combined flag behaviour, `MovementProfileTests`, `MedalTests`, and `MicroGameSessionTest`). Detailed evidence is recorded in testing documentation:
+
+- [Testing Documentation](../../../Evidence/Testing/README.md)
+- [Performance Documentation](../../../Evidence/Performance/README.md)
 
 ## Development History
 **Relevant feature branch:** `feature/ShootingGame`
@@ -95,6 +98,6 @@ Tested Shooting across play sessions and NUnit EditMode unit tests (`ShootingGam
 - Calibration tuning, aspect-ratio behaviour, and PlayMode/device touch test coverage can be expanded further.
 
 ## Demonstration
-`Evidence/Media/Shooting-Gameplay.mp4`
+[Watch Shooting Gameplay Video](../../../Evidence/Media/Shooting-Gameplay.mp4)
 
 
