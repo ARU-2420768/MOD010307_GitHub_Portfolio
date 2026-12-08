@@ -2,56 +2,53 @@
 
 ## Game Title
 
-Slalom (and Shared Mobile Input, Wind Calibration & Camera Control Across Microgames)
+Slalom
 
 ## Overview
 
-In `featureShootingGame`, movement and control span `PlayerController` and `InputButtonController` in the shared framework (`MicrogameCourse.Framework`), `WindManager` and `ZoomCameraManager` in the Shooting microgame, and gate movement / pointer triggers in Slalom (`MoveGates`, `PrefabManager`, `SlalomGame`).
+Slalom is a skiing microgame where the player must navigate through a continuous sequence of gates before the timer expires.
 
 **Primary Technical Area:** Movement and Control
 
 **Key Concepts:**
 
-- Pointer & Touch Button Input Routing (`Pointer.current`, `IPointerDownHandler`, `IPointerUpHandler`, `InputMode` `[System.Flags]`)
-- Smooth Interpolation & Bounds Clamping (`Mathf.Lerp`, `Mathf.Clamp`, `Renderer.bounds`, `originalPosition` offsets)
-- Directional Acceleration & Stop Events (`HandleDirectionalButtonClick`, `StopMovement`, `OnDirectionalInput`, `OnStopMovement`)
-- Wind Calibration & Scope Camera Control (`WindManager`, `IsScopeCalibrated`, `ZoomCameraManager`, `LateUpdate`, `Shake`)
-- Gate Scrolling & Trigger Movement (`MoveGates`, `PrefabManager`, `SlalomGame.Update`)
+- Vectors
+- Delta Time
+- Arrays
+- Methods
+- Trigger Events
+- Runtime Object Management
 
 ---
 
 ## How It Works
 
-`PlayerController` (`MicrogameCourse.Framework`) caches `MicrogameSession`, `Camera.main`, and `originalPosition` in `Awake()`. In `Update()`, once `session != null && session.isTimerStarted`, it runs `HandleMovement()`, then checks `Pointer.current != null` before running `HandleClick()`, `HandleDoubleClick()`, `HandleDrag()`, `HandleDragAndRelease()`, `HandleTwoFingerTap()`, `HandleTwoFingerDrag()`, and `HandlePointerMovement()`:
-- `HandlePointerMovement()` checks `Supports(InputMode.PointerMovement)`, converts `Pointer.current.position.ReadValue()` via `mainCamera.ScreenToWorldPoint(...)`, interpolates X and Y with `Mathf.Lerp` using `movement.acceleration * Time.deltaTime`, and clamps within `originalPosition.x/y` + `minX..maxY`.
-- `HandleMovement()` accelerates `currentSpeed` up to `movement.maxSpeed` using `movement.acceleration * Time.deltaTime` when `currentDirection != Vector3.zero` (resetting `currentSpeed = 0` when zero), advances position along `currentDirection`, and clamps to `MovementProfileData` X/Y bounds.
-- `HandleDirectionalButtonClick(Vector2 direction, GameObject button)` checks `Supports(InputMode.DirectionalButtons)` and branches by `button.tag`: `"TargetDirection"` sets `currentDirection`, while `"Turret"` sets `currentWindDirection` and calls `game?.OnDirectionalInput(direction, button)`.
-- `HandleActionButtonClick(GameObject button)` checks `Supports(InputMode.ButtonTap)` and invokes `game?.OnButtonTap(button)`; `StopMovement()` clears `currentDirection` and calls `game?.OnStopMovement()`.
+The game generates a sequence of ski gates using predefined positions stored in an array.
 
-`InputButtonController` implements `IPointerDownHandler` and `IPointerUpHandler` for `ButtonType` (`Up`, `Down`, `Left`, `Right`, `Action`, `Select`), dispatching directional, action, or select calls to `PlayerController` on press and `StopMovement()` on directional release.
+Gates move down the screen using `Vector3.down` and `Time.deltaTime`.
 
-In Shooting (`ShootingGame`, `WindManager`, `ZoomCameraManager`):
-- `ShootingGame` overrides `OnDirectionalInput` (`"Turret"` -> `MoveWindDirectionTargetAdjustment` -> `windManager.StartMovement(direction)`; `"TargetDirection"` -> `MoveTarget`), `OnStopMovement` (`windManager.StopMovement()`), and `OnButtonTap` (`"Shoot"` -> `ShotFiredInitiated`; `"Action"` -> `ActionButtonInitiated`).
-- `WindManager` randomises `windIndicatorActual.localPosition` (`[-0.5f, 0.5f]` on X and Y) in `Start()`, accelerates `windIndicatorAdjusted` along `currentDirection` up to `gameConfigData.movementProfile.maxSpeed` clamped within `displayRenderer.bounds` in `HandleMovement()`, and sets `isScopeCalibrated = true` when `Vector2.Distance` between `windIndicatorAdjusted.localPosition` and `windIndicatorActual.localPosition` is `<= 0.005f`.
-- `ZoomCameraManager` matches `scopeAnchor` position and rotation in `LateUpdate()`, sets `cam.fieldOfView = zoomFOV`, and runs `Shake(duration, multiplier)` via `ShakeAction`.
-
-In Slalom, `MoveGates` and `PrefabManager` advance gate transforms along `Vector3.up` while `session.isTimerStarted` is true (`MoveGates` uses `game.gateMoveSpeed`; `PrefabManager` clamps `game.gateMoveSpeed` between `gateMinMoveSpeed` and `gateMaxMoveSpeed`), and `SlalomGame.Update()` advances `lastGateSpawnLocation` along `Vector3.up` while `IsRunning` is true.
+When a gate reaches the end of the play area, it is destroyed and replaced with a new gate, creating a continuous gameplay loop until the timer expires.
 
 ---
 
 ## Architecture
 
 ```text
-InputButtonController (IPointerDownHandler / IPointerUpHandler)
-    ├──▶ Up/Down/Left/Right ──▶ PlayerController.HandleDirectionalButtonClick ──▶ TargetDirection / Turret -> MicrogameBehaviour.OnDirectionalInput
-    ├──▶ Action / Select ────▶ PlayerController.HandleActionButtonClick / HandleSelectButtonClick ──▶ MicrogameBehaviour.OnButtonTap
-    └──▶ PointerUp ──────────▶ PlayerController.StopMovement ──▶ currentDirection = zero + MicrogameBehaviour.OnStopMovement
-
-Pointer.current (New Input System)
-    └──▶ PlayerController.Update() ──▶ HandlePointerMovement (Mathf.Lerp + Clamp) / HandleClick (OnPointerPressed)
-
-ShootingGame ──▶ WindManager (displayRenderer.bounds clamp + CheckForCalibration <= 0.005f) & ZoomCameraManager (zoomFOV + Shake)
-SlalomGame / MoveGates / PrefabManager ──▶ session.isTimerStarted & IsRunning ──▶ Vector3.up / lastGateSpawnLocation movement
+SlalomGame
+    │
+    ├── Create Gates
+    │
+    ▼
+MoveGates
+    │
+    ▼
+Gate Movement
+    │
+    ▼
+RemoveGate
+    │
+    ▼
+Destroy & Replace Gate
 ```
 
 ---
@@ -59,54 +56,69 @@ SlalomGame / MoveGates / PrefabManager ──▶ session.isTimerStarted & IsRunn
 ## Student-Authored Evidence (LO3)
 
 | Script | Purpose |
-|---|---|
-| `PlayerController.cs` | Handles pointer movement (`Mathf.Lerp` + bounds clamping), click input, directional/action/select button routing, and `StopMovement()` |
-| `InputButtonController.cs` | Implements `IPointerDownHandler` and `IPointerUpHandler` to route UI button presses and releases to `PlayerController` |
-| `InputMode.cs` & `InputProfileData.cs` | Defines `[System.Flags]` input modes (`None` through `PointerMovement = 256`) and profile configuration asset |
-| `MovementProfileData.cs` | Configures movement (`maxSpeed`, `acceleration`, `deceleration`, `useSmoothing`), bounds (`minX`–`maxY`), and rotation fields |
-| `WindManager.cs` | Moves `windIndicatorAdjusted` within `displayRenderer.bounds` using `MovementProfileData` and evaluates scope calibration distance (`<= 0.005f`) |
-| `ZoomCameraManager.cs` | Tracks `scopeAnchor` in `LateUpdate()`, applies `zoomFOV`, and runs `Shake` / `ShakeAction` coroutine |
-| `ShootingGame.cs` | Overrides `OnDirectionalInput`, `OnStopMovement`, and `OnButtonTap` to drive wind calibration, target movement, and raycast shooting |
-| `MoveGates.cs`, `PrefabManager.cs`, `SlalomGame.cs`, `GateScript.cs` | Handle gate vertical movement during active timers, `lastGateSpawnLocation` updates, and trigger/colour hooks |
+|----------|-----------|
+| SlalomGame.cs | Gate generation and game flow |
+| MoveGates.cs | Gate movement |
+| RemoveGate.cs | Gate destruction and replacement |
+| GateScript.cs | Gate behaviour and visual feedback |
 
 ---
 
 ## Programming Concepts
 
-| Concept | Use |
-|---|---|
-| Input System & UI Pointer Events | `Pointer.current`, `IPointerDownHandler`, `IPointerUpHandler`, `InputMode` (`[System.Flags]`, `.HasFlag(...)`) |
-| Interpolation & Clamping | `Mathf.Lerp`, `Mathf.Clamp`, `Vector2.Distance`, `Renderer.bounds` clamping |
-| Directional & Lifecycle Hooks | `HandleDirectionalButtonClick`, `StopMovement`, `MicrogameBehaviour` virtual/override methods (`OnDirectionalInput`, `OnButtonTap`, `OnStopMovement`, `OnDrag`) |
-| Camera & Coroutines | `ZoomCameraManager.LateUpdate()`, `cam.fieldOfView`, `IEnumerator ShakeAction(...)`, `StartCoroutine(...)` |
-| Time-Stepped Movement | `Time.deltaTime`, `Vector3.up`, `currentSpeed`, `lastGateSpawnLocation` |
+| Concept | Use | Link to code | 
+|----------|-----------|-----------|
+| Vectors | Gate position | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/fd68946a8a8749c33415ebd9cfe45d9499ad6c71/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L54) |
+| Arrays | Gate position array | (https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/765530d6276324257a1388c3cf1bd998d5415a3d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L29) |
+| Methods | `CreateNewGate()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L63-L68 |
+| Conditions | Trigger detection | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs#L28-L49 |
+| Vectors | `Vector3.down` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L22-L26 |
+| Delta Time | Consistent movement speed | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L22-L26 |
+| Events | `OnTriggerEnter2D()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs#L29-L60 |
+| Object Lifecycle | `Instantiate()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L63-L68
+| Object Lifecycle | `Destroy()` | https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e40c2bc3cd7d58e99b39975040d6178320dc159d/MobileGameProject/Assets/Scripts/MicroGames/Slalom/RemoveGate.cs#L26-L33|
 
 ---
 
-## Design Decisions & Known Limitations
+## Design Decisions
 
-### Unified Input Routing & Calibration-Linked Aiming
+### Array-Based Positions
 
-Routing UI button events through `InputButtonController` and `PlayerController` into `MicrogameBehaviour` virtual hooks lets `ShootingGame` control wind calibration (`WindManager`) and firing without coupling UI buttons directly to microgame internals.
+An array was used to store gate positions, the original idea was to have multiple 'locations' for the slalom, and the slalom gates would be the same for each location. The array would be a fixed amount. When finishing looping through the array I would then restart using a modulus selection (items[index % items.Length];)
 
-### Known Limitations to Address
+### Runtime Gate Generation
 
-- `PlayerController.HandlePointerMovement()` and `HandleMovement()` access `gameConfigData.movementProfile` and `mainCamera` without null checks, do not apply `deceleration`, `useSmoothing`, or rotation settings (`rotateWithMovement`, `maxRotationAngle`, `rotationSpeed`), and leave `HandleDoubleClick`, `HandleDrag`, `HandleDragAndRelease`, `HandleTwoFingerTap`, `HandleTwoFingerDrag`, and `HandleSelectButtonClick` as empty stubs.
-- `WindManager.HandleMovement()` does not null-check `gameConfigData` or `gameConfigData.movementProfile`, and `MoveWindIndicator1` / `MoveWindIndicator` are unused legacy/helper methods.
-- `ZoomCameraManager.LateUpdate()` applies a `0.1f` position offset when `shakeTimeLeft > 0f` alongside `ShakeAction`, while `ShootingGame.Update()` keeps camera shake calls commented out and `ShootingGame.MoveTarget()` is a debug placeholder.
-- `MoveGates.Update()` logs `Debug.Log` every frame when `session.isTimerStarted` is true, and `MoveGates` / `GateScript` `OnTriggerEnter2D` lack `"Player"` / collider filtering.
+Gates are created and destroyed during gameplay rather than placing all gates in the scene, making the game easier to expand and maintain as well as aiding garbage collection.
+
+### Delta Time Movement
+
+`Time.deltaTime` ensures gameplay speed remains consistent across different devices and frame rates.
+
+---
+
+## Key Commits
+
+| Commit | Change |
+|-----------|-----------|
+| 1289641 | Added Slalom game and countdown |
+| 39e8005 | Generated initial gates |
+| 44c99d3 | Added gate destruction |
+| 2966103 | Added gate replacement |
+| b300ce4 | Added colour feedback |
+| 5ce845e | Added array-based gate positions |
 
 ---
 
 ## Testing Summary
 
-| Test / Check | Status |
-|---|---|
-| `InputButtonController` directional & action press/release routing to `PlayerController` | IMPLEMENTED |
-| `WindManager` bounds movement & `<= 0.005f` calibration check | IMPLEMENTED |
-| `ZoomCameraManager` scope tracking, `zoomFOV` & `Shake` coroutine | IMPLEMENTED / VERIFY SHAKE OVERLAP |
-| `PlayerController` pointer lerp/clamp & `MovementProfileData` guards | IMPLEMENTED / ADD NULL & SMOOTHING GUARDS |
-| EditMode unit tests (`InputProfileTests`, `MedalTests`, `MovementProfileTests`) | ADDED |
+| Test | Result |
+|--------|--------|
+| Initial gates generated | PASS |
+| Gates move correctly | PASS |
+| Gates destroy correctly | PASS |
+| Replacement gates spawn | PASS |
+| Countdown starts correctly | PASS |
+| Game ends when timer expires | PASS |
 
 ---
 
@@ -114,7 +126,8 @@ Routing UI button events through `InputButtonController` and `PlayerController` 
 
 AI was used for:
 
-- Discussing mobile button/pointer input routing, wind calibration logic, and camera control design
-- Reviewing edge cases, null-guard opportunities, and documentation formatting
+- Architecture discussions
+- Debugging suggestions
+- Unity API explanations
 
-The gameplay systems presented as LO3 evidence were implemented and tested by the student.
+The gameplay systems presented as LO3 evidence were implemented and validated by the student.
