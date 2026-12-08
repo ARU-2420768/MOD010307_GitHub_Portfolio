@@ -2,40 +2,39 @@
 
 ## Overview
 
-This document records performance instrumentation, profiling scripts, optimisation opportunities, and current runtime considerations across `MobileGameProject` (Unity 6.3, C#) following the Ice Skating routine/judging and Curling additions.
+This document records performance profiling notes, optimisation areas, and evidence collection plans for `MobileGameProject` (Unity 6.3, C#), supporting **LO5 – Performance Evaluation and Optimisation**.
+
+Raw profiler captures, screenshots, and frame-time logs are stored under `Evidence/Performance/`.
 
 ---
 
-## Profiling & Pooling Scripts Present in the Codebase
+## Key Performance & Allocation Areas in Codebase
 
-- `PerfReadout.cs` (`Assets/Practice/Week10/Scripts/`): Uses `ProfilerRecorder` (`ProfilerCategory.Internal` `"Main Thread"` and `"PlayerLoop"`, `ProfilerCategory.Scripts` `"BehaviourUpdate"`, `ProfilerCategory.Memory` `"GC Allocated In Frame"`, `ProfilerCategory.Render` `"Draw Calls Count"` and `"SetPass Calls Count"`) averaged over 60 frames and refreshes a UI `Text` readout on `Time.unscaledTime` intervals (`refreshSeconds = 0.5f`).
-- `ProfilerStats.cs` (`Assets/Practice/Week10/Scripts/`): Uses `ProfilerRecorder` for `"System Used Memory"`, `"GC Reserved Memory"`, and `"Main Thread"` (capacity `15`), formats memory in MB and frame time in ms via `StringBuilder`, and displays a `GUI.TextArea` in `OnGUI()`.
-- `ShoalSpawner.cs`, `ShoalFish.cs`, and `ShoalBubble.cs` (`Assets/Practice/Week10/Scripts/`): Demonstrate `UnityEngine.Pool.ObjectPool<T>` for fish and bubbles, `ProfilerMarker` scopes (`"ShoalFish.AvoidNeighbours"` and `"ShoalFish.Swim"`), squared distance checks (`sqrMagnitude`), and staggered neighbour check intervals (`checkEvery = 0.25f`).
+### 1. Per-Frame Work (`Update` / `LateUpdate`)
+- **Slalom Gate Scrolling & Debug Logging:** `MoveGates.Update()` and `PrefabManager.Update()` advance active gates along `Vector3.up` when `session.isTimerStarted` is true, and `MoveGates.Update()` emits `Debug.Log` calls per frame while active—excessive console logging in Play Mode/builds adds CPU overhead and should be gated or removed.
+- **Pointer & Movement Updates:** `PlayerController.Update()` polls `Pointer.current` and runs movement/clamping every frame during active sessions; `ZoomCameraManager.LateUpdate()` synchronizes camera transform with `scopeAnchor` and updates `fieldOfView`.
+- **Target Shrinking & Timers:** `TargetTapGame.Update()` updates scale and timers via `Time.deltaTime`, and `MicrogameSession.Update()` updates countdown text when `currentPhase == Phase.Playing`.
 
----
-
-## Performance & Allocation Notes in Active Systems
-
-- **Physics Simulation & Prediction (`CurlingGame.cs` & `StoneManager.cs`):** `PredictEndPosition()` steps `Physics.Simulate(Time.fixedDeltaTime)` in a loop up to `predictionMaxTime = 20f` and `predictionMaxSteps = 2000` until `ghostStone.rb.linearVelocity.magnitude <= 0.3f`, while `StoneManager.FixedUpdate()` checks `IsMoving` (`rb.linearVelocity.magnitude > stopThreshold`) each fixed step for active launched stones.
-- **LINQ & Collection Operations (`RoutineManager.cs` & `CalculateScore.cs`):** `AddSkill()` calls `selectedSkills.Count(s => s == skill) >= 2` (LINQ over `List<SkatingSkill>`), and `CalculateScore.SortStones()` calls `List<T>.Sort(...)` using `sqrMagnitude` rather than `Vector3.Distance`.
-- **Object Instantiation & Destruction (`RoutineManager.cs`, `CurlingGame.cs`, `SlalomGame.cs`, `GatesPrefabManager.cs`):** Routine actions, skill choices, stones, and gate pass particle effects use `Instantiate()` and `Destroy()` (including `ClearExistingTargets()` destroying child objects in `skillMovesPlayArea` on each action transition).
-- **Per-Frame & Coroutine Work (`PlayerController.cs`, `WindManager.cs`, `ZoomCameraManager.cs`, `MoveGates.cs`, `MicrogameSession.cs`):** Active gameplay updates run `Update()` / `FixedUpdate()` / `LateUpdate()` checks and coroutines (`CountdownCoroutine`, `BeginRoutine`, `ActionTimeout`, `EndGame`, `FlashThenDisable`, `VibrateWhileOffPiste`, `ShakeAction`).
+### 2. Object Instantiation, Raycasting & UI Updates
+- **Prefab Spawning & Cleanup:** `GatesPrefabManager` instantiates initial and procedural gates and wires `UnityEvent` listeners; `ShootingGame.ShotFiredInitiated()` instantiates bullet holes, performs `Physics.Raycast(ray, out hit, 1000f)`, and updates renderer materials/scale on `"Target"` hits.
+- **UI & Grid Generation:** `SkillManager.Start()` positions and sizes a `3x3` skill grid (`RectTransform.SetSizeWithCurrentAnchors`), and `MainMenuController.RefreshMedals()` updates medal UI elements.
 
 ---
 
-## Profiler Capture Log (`Evidence/Performance/`)
+## Profiling & Verification Checklist
 
-| Capture / Scenario | Target Metric / Focus | Notes / Status |
-|---|---|---|
-| Main Menu & Microgame Transitions (`MainMenu`, `Slalom`, `Shooting`, `IceSkating`, `Curling`) | Frame time (`ms`), `PlayerLoop`, `GC Allocated In Frame` | Record baseline and post-optimisation captures in `Evidence/Performance/` |
-| Curling Trajectory Prediction & Active Stones | `Physics.Simulate` step count, frame time, `GC Allocated In Frame` | Verify step budget (`predictionMaxSteps = 2000`) and stone resting behaviour |
-| Ice Skating Routine & Judging | `GC Allocated In Frame` during action spawn/clear and results calculation | Verify allocations across action transitions and judge score computation |
-| Mobile / Device or Profiler Snapshot | Frame time, draw calls / SetPass calls, system & GC memory | Attach screenshots or profiler data exports under `Evidence/Performance/` |
+1. **Unity Profiler Capture (Play Mode / Target Profile):**
+   - Record **CPU Usage**, **Rendering**, and **GC.Alloc** across `MainMenu`, `Slalom`, `Shooting`, and `IceSkating` gameplay loops.
+   - Check for per-frame allocations (`GC.Alloc`) inside `Update()`, `LateUpdate()`, and pointer/raycast handlers.
+2. **Physics & Raycast Cost:**
+   - Measure `Physics.Raycast` and `OnTriggerEnter2D` frequency during active gameplay and verify collision layer/tag filtering.
+3. **Logging & Build Hygiene:**
+   - Audit `Debug.Log` statements across `ShootingGame`, `WindManager`, `MoveGates`, `SceneNavigator`, and `MicrogameSession` prior to final build/submission.
+4. **Archive Evidence:**
+   - Save Profiler snapshots (`.raw` / `.data`), screenshots, and summary notes in `Evidence/Performance/`.
 
 ---
 
-## Known Performance & Stability Caveats
+## AI Assistance
 
-- `ShoalSpawner.Update()` calls `FindObjectsByType<ShoalFish>(FindObjectsSortMode.None).Length` every frame even though `ShoalFish` already tracks active instances in `ShoalFish.All`.
-- `MoveGates.Update()` logs `Debug.Log` every frame when `session.isTimerStarted` is true, and `RoutineManager`, `CurlingGame`, `ShootingGame`, `SlalomGame`, `PlayerController`, and `MicrogameSession` contain active `Debug.Log` calls that should be gated or removed for release/profiling runs.
-- `RoutineManager.ShowResults()` divides `(float)successfulActions / (successfulActions + failedActions)`, which produces `NaN` if both counters are `0`.
+Generative AI was used to help structure this performance investigation template, identify profiling checkpoints, and format documentation. Profiling measurements and runtime verification are conducted by the student in the Unity Editor.

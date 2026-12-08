@@ -1,68 +1,68 @@
-# Framework Documentation
+# Shared Framework Architecture
 
 ## Overview
 
-This document describes the shared gameplay, session, navigation, input, configuration, UI feedback, and progression systems in `MobileGameProject` (Unity 6.3, C#), including recent updates from the Ice Skating routine and Curling feature work.
+`MobileGameProject` (Unity 6.3, C#) organises microgames around a shared runtime framework so individual mini-games share session timing, scene routing, touch/pointer/button input handling, configuration assets, and medal progression without duplicating core plumbing.
+
+For detailed progression rules, configuration fields, and testing procedures, see:
+
+- `Microgames/Progression/Progression-and-Framework.md`
+- `Microgames/Documentation/Game-Configuration.md`
+- `Microgames/Documentation/Testing.md`
 
 ---
 
-## Core Framework (`MicrogameCourse.Framework`)
+## Core Runtime Components
 
-### `MicrogameBehaviour`
-Abstract base class for microgame controllers (`SlalomGame`, `ShootingGame`, `IceSkatingGame`, `CurlingGame`, `TargetTapGame`, `GateScript`, `GateSuccess`, `MoveGates`, `PrefabManager`, `SlalomPlayer`):
-- Tracks `IsRunning` (`protected bool IsRunning { get; set; }`) and `Session` (`protected MicrogameSession Session { get; private set; }`)
-- Exposes virtual `OnPointerPressed()`, `OnTwoFingerTap()`, `OnTwoFingerDrag(Vector2 position)`, `OnTwoFingerDragRelease(Vector2 position)`, `OnDrag(Vector2 position)`, `OnDragRelease(Vector2 position)`, `OnDirectionalInput(Vector2 direction, GameObject button)`, `OnButtonTap(GameObject button)`, `OnStopMovement()`, `Begin(MicrogameSession session)`, and `End()`
-- Provides `Win()` (`Session.Finish(true)`) and `Lose()` (`Session.Finish(false)`) guarded by `if (IsRunning)`
+### `MicrogameBehaviour` (`MicrogameCourse.Framework`)
 
-### `MicrogameSession`
-Manages the microgame lifecycle across three phases (`Ready`, `Playing`, `Result`) and exposes `public bool isTimerStarted = false`:
-- `Awake()` sets `currentPhase = Phase.Ready`, activates `readyPanel`, deactivates `playArea`, `playArea3D` (when non-null), and `resultPanel`, and clears `timerText`
-- `StartGame()` checks `currentPhase == Phase.Ready && game != null`, resets `remainingSeconds = durationSeconds` (`10f` default), deactivates `readyPanel`, activates `playArea` (when non-null) and `playArea3D` (when non-null), deactivates `resultPanel`, calls `StartTimer()` (`CountdownCoroutine()` stepping `"3"`, `"2"`, `"1"`, `"GO!!!"` by `durationCountdownStep` of `0.1f` before setting `currentPhase = Phase.Playing` and `isTimerStarted = true`, or immediately setting `currentPhase = Phase.Playing` if `countdownText == null`), and calls `game.Begin(this)`
-- `Update()` decrements `remainingSeconds` via `Time.deltaTime` during `Phase.Playing`, calls `ShowTime()` (`$"Time : {remainingSeconds: 0.0}"`), and calls `Finish(false)` when `remainingSeconds <= 0f`
-- `Finish(bool won)` checks `currentPhase == Phase.Playing`, transitions to `Phase.Result`, calls `game.End()`, deactivates `playArea` and `playArea3D`, activates `resultPanel`, and sets `resultText` (`"You" + (won ? " Win!" : "r time is up!")`)
+Base class inherited by microgame controllers and gameplay helper scripts (`SlalomGame`, `ShootingGame`, `IceSkatingGame`, `TargetTapGame`, `GateScript`, `GateSuccess`, `MoveGates`, `PrefabManager`, `SlalomPlayer`).
+
+- **State & Session Access:** Exposes `IsRunning` (`protected bool IsRunning { get; set; }`) and `Session` (`protected MicrogameSession Session { get; private set; }`).
+- **Virtual Lifecycle & Input Hooks:** Provides overridable methods including `Begin(MicrogameSession session)`, `End()`, `OnPointerPressed()`, `OnDrag(Vector2 delta)`, `OnDirectionalInput(Vector2 direction, GameObject button)`, `OnButtonTap(GameObject button)`, and `OnStopMovement()`.
+- **Completion Helpers:** `Win()` and `Lose()` delegate to `Session.Finish(true)` and `Session.Finish(false)` when `IsRunning` is active.
+
+### `MicrogameSession` (`MicrogameCourse.Framework`)
+
+Coordinates microgame state transitions, countdown sequencing, timer updates, and panel visibility:
+
+- **Phases (`Phase` enum):** `Ready`, `Playing`, and `Result`.
+- **Timer State:** Exposes `isTimerStarted` (`public bool isTimerStarted = false`), `durationSeconds` (default `10f`), `durationCountdownStep` (default `0.1f`), and `remainingSeconds`.
+- **Lifecycle Flow:**
+  1. `Awake()` initializes `Phase.Ready`, activates `readyPanel`, and deactivates `playArea`, `playArea3D` (when non-null), and `resultPanel`.
+  2. `StartGame()` resets `remainingSeconds`, switches to active gameplay panels/areas, starts `CountdownCoroutine()` (`"3"`, `"2"`, `"1"`, `"GO!!!"`, setting `Phase.Playing` and `isTimerStarted = true`), and invokes `game.Begin(this)`.
+  3. `Update()` decrements `remainingSeconds` via `Time.deltaTime` during `Phase.Playing`, refreshes `timerText`, and calls `Finish(false)` if time expires.
+  4. `Finish(bool won)` enters `Phase.Result`, invokes `game.End()`, hides active play areas, and shows `resultPanel` with outcome text (`"You Win!"` or `"Your time is up!"`).
 
 ### `SceneNavigator`
-Handles scene loading between `MainMenu` and the microgames:
-- Scene constants: `"MainMenu"`, `"PracticeTap"`, `"Slalom"`, `"Shooting"`, `"SkiJump"`, `"Curling"`, and `"IceSkating"` (`IceSkatingScene`)
-- Public navigation methods: `OpenIceSkatingGame()`, `OpenSlalomGame()`, `OpenShootingGame()`, `OpenSkiJumpGame()`, `OpenCurlingGame()`, `OpenPracticeGame()`, `OpenMenu()`, and `Replay()`
-- Includes `Load(string sceneName)` guarding re-entry with `isLoading` and checking `Application.CanStreamedLevelBeLoaded(sceneName)`
+
+Manages transitions between the main menu and microgame scenes:
+
+- **Tracked Scenes:** `MainMenu`, `PracticeTap`, `Slalom`, `Shooting`, `SkiJump`, `Curling`, and `IceSkating`.
+- **Navigation Entry Points:** Provides `OpenMenu()`, `Replay()`, `OpenSlalomGame()`, `OpenShootingGame()`, `OpenSkiJumpGame()`, `OpenCurlingGame()`, `OpenPracticeGame()`, and `OpenIceSkatingGame()`.
 
 ---
 
-## Input, Movement & UI Configuration
+## Input, Configuration, Feedback & Progression
 
-### `InputMode` & `InputProfileData`
-- `InputMode` (`[System.Flags]`): `None = 0`, `Click = 1`, `DoubleClick = 2`, `Drag = 4`, `DragRelease = 8`, `TwoFingerDrag = 16`, `TwoFingerTap = 32`, `DirectionalButtons = 64`, `ButtonTap = 128`, `PointerMovement = 256`
-- `InputProfileData` (`ScriptableObject`, `[CreateAssetMenu(menuName = "Framework/Input Profile")]`): stores `supportedInputs` (`InputMode`)
+### Input Routing (`PlayerController` & `InputButtonController`)
 
-### `MovementProfileData` & `GameConfigurationData`
-- `MovementProfileData` (`ScriptableObject`, `[CreateAssetMenu(menuName = "Framework/Movement Profile")]`): stores `maxSpeed` (`5f`), `acceleration` (`7f`), `deceleration` (`7f`), `useSmoothing` (`true`), bounds (`minX`, `maxX`, `minY`, `maxY`), and rotation fields (`rotateWithMovement`, `maxRotationAngle`, `rotationSpeed`)
-- `GameConfigurationData` (`ScriptableObject`, `[CreateAssetMenu(menuName = "Framework/Game Configuration")]`): holds `gameName`, `description`, `inputProfile` (`InputProfileData`), `movementProfile` (`MovementProfileData`), `medalThresholds` (`MedalThresholdsData`), and `gameFeedbackData` (`GameFeedbackData`)
+- **`InputMode` (`[System.Flags]`):** Supports combining input capabilities (`None = 0`, `Click = 1`, `DoubleClick = 2`, `Drag = 4`, `DragRelease = 8`, `TwoFingerDrag = 16`, `TwoFingerTap = 32`, `DirectionalButtons = 64`, `ButtonTap = 128`, `PointerMovement = 256`), checked with `Supports(InputMode)`.
+- **`InputButtonController`:** Implements `IPointerDownHandler` and `IPointerUpHandler` for `ButtonType` (`Up`, `Down`, `Left`, `Right`, `Action`, `Select`), routing presses and directional releases to `PlayerController`.
+- **`PlayerController`:** Runs movement and pointer/button routing while `session != null && session.isTimerStarted`, handling `HandleMovement()`, `HandlePointerMovement()` (`Mathf.Lerp` + clamped bounds around `originalPosition`), `HandleDirectionalButtonClick`, `HandleActionButtonClick`, `HandleSelectButtonClick`, `StopMovement()`, and `OnPointerPressed()`.
 
-### `GameFeedbackData` & `GameInformationDisplay`
-- `GameFeedbackData` (`ScriptableObject`, `[CreateAssetMenu(menuName = "Framework/Game Feedback")]`): stores `success`, `successColour`, `failure`, and `failureColour`
-- `GameInformationDisplay` (`MicrogameCourse.Framework.UI`): sets `gameHeadingText` (`gameConfig.gameName`) and `gameReadyText` (`gameConfig.description`) in `Start()`, and exposes `SuccessFeedback()` and `FailureFeedback()` to update `feedbackText.text` from `gameConfig.gameFeedbackData`
+### ScriptableObject Configuration & UI (`GameConfigurationData`, `MovementProfileData`, `InputProfileData`, `GameFeedbackData`, `MedalThresholdsData`, `GameInformationDisplay`)
 
-### `InputButtonController` & `PlayerController`
-- `InputButtonController` implements `IPointerDownHandler` and `IPointerUpHandler` for `ButtonType` (`Up`, `Down`, `Left`, `Right`, `Action`, `Select`), calling `HandleDirectionalButtonClick`, `HandleActionButtonClick`, `HandleSelectButtonClick`, and `StopMovement()` on `PlayerController`
-- `PlayerController` checks `Supports(InputMode)` (`gameConfigData != null && gameConfigData.inputProfile != null && gameConfigData.inputProfile.supportedInputs.HasFlag(inputMode)`), runs only when `session != null && session.isTimerStarted`, supports editor test keys (`1`–`4` in `HandleEditorInput()`), advances `HandleMovement()` using `movement.acceleration` and `movement.maxSpeed` clamped to `originalPosition` + `minX..maxY`, handles `HandlePointerMovement()` (`ScreenToWorldPoint`, `Mathf.Lerp`, clamped bounds), tracks tap vs. `swipeThreshold` (`100f`) drag candidates in `HandleClick()`, `HandleDrag()`, and `HandleDragAndRelease()`, handles `HandleTwoFingerTap()` and `HandleTwoFingerDrag()` via `Touchscreen.current`, and routes `"TargetDirection"` vs. `"Turret"` tags in `HandleDirectionalButtonClick`
+- Centralizes game metadata (`gameName`, `description`), input/movement profiles, feedback text/colours, and medal score thresholds (`bronze`, `silver`, `gold`) in reusable assets.
+- `GameInformationDisplay` binds configured title/description text on `Start()` and updates feedback text via `SuccessFeedback()` and `FailureFeedback()`.
 
----
+### Medal Persistence (`MedalManager`, `MedalType`, `MedalDisplay`, `MainMenuController`)
 
-## Progression System (`MicrogameCourse.ProgressionFramework`)
-
-- `MedalType`: `Unranked = 0`, `Bronze = 1`, `Silver = 2`, `Gold = 3`
-- `MedalThresholdsData`: `ScriptableObject` storing `bronze`, `silver`, and `gold` integer thresholds
-- `EventResult`: `[System.Serializable]` class with `EventName` and `Medal`
-- `MedalDisplay` (`MicrogameCourse.Framework.Progression`): `[System.Serializable]` UI binding with `eventName`, `medalImage`, and `medalText`
-- `MedalManager`: persistent singleton (`DontDestroyOnLoad`) using `Dictionary<string, MedalType> medals`; `GetMedal(eventName)` returns `MedalType.Unranked` if absent, and `AwardMedal(eventName, medal)` ignores lower-rank medals (`if (GetMedal(eventName) > medal) return;`)
-- `MainMenuController`: refreshes `MedalDisplay[]` badges on `Start()` (`Gold` -> `"1"`, `Silver` -> `"2"`, `Bronze` -> `"3"`, `Unranked` -> `"U"`)
+- `MedalManager` persists across scene loads (`DontDestroyOnLoad`) and stores highest earned `MedalType` (`Unranked = 0`, `Bronze = 1`, `Silver = 2`, `Gold = 3`) per event in `Dictionary<string, MedalType>`, preventing rank regression on lower scores.
+- `MainMenuController` reads `MedalManager.Instance` during `RefreshMedals()` to update `MedalDisplay` badges and rank labels.
 
 ---
 
-## Known Framework Limitations
+## AI Assistance
 
-- `SceneNavigator.Load(string sceneName)` calls `SceneManager.LoadSceneAsync(...)` twice (inside `if (Application.CanStreamedLevelBeLoaded(sceneName))` and again unconditionally after the `if/else` block).
-- `MicrogameSession.Finish(bool won)` calls `playArea3D.SetActive(false)` without checking `playArea3D != null`.
-- `PlayerController` does not null-check `gameConfigData.movementProfile` or `mainCamera`, leaves `deceleration`, `useSmoothing`, and rotation fields on `MovementProfileData` unused, indexes `Touchscreen.current.touches[0]` and `[1]` without checking `touches.Count >= 2`, and leaves `HandleDoubleClick()` and `HandleSelectButtonClick()` unimplemented.
-- `GameInformationDisplay` does not null-check `gameConfig`, `gameConfig.gameFeedbackData`, or text fields, and does not apply `successColour` or `failureColour`.
+Generative AI was used during framework development and documentation for architecture discussion, Unity 6.3 API clarification, edge-case review, and Markdown formatting. Core microgame gameplay systems presented as LO3 evidence were implemented and verified by the student.
