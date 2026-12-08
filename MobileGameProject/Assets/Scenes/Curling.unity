@@ -761,7 +761,7 @@ MonoBehaviour:
   predictionMaxTime: 20
   predictionMaxSteps: 2000
   stoneStartPosition: {x: 0, y: -3, z: 0.5}
-  totalShots: 2
+  totalShots: 16
   stones: []
   hasGameStarted: 0
 --- !u!4 &263916031
