@@ -28,17 +28,17 @@ This microgame primarily demonstrates:
 
 | Script / File | Main Purpose |
 |---|---|
-| `IceSkatingGame.cs` | Drives the ice skating microgame loop, routine flow, score progression, and framework session/medal integration |
-| `RoutineManager.cs` | Sequences skating routines, active skills/moves, and performance progression |
-| `JudgeManager.cs` & `NewJudgeScript.cs` | Coordinates judging evaluation, judge prefab instances, feedback, and score reporting across routine performances |
-| `SkatingState.cs`, `SkillAction.cs`, `SkillCategory.cs` & `SkillDisplayMode.cs` | Defines enum states for the gameplay loop, skill gesture actions, skill categories, and UI display modes |
-| `SkillManager.cs`, `SkatingSkill.cs`, `Difficulty.cs`, `DifficultyColours.cs`, `JudgeData.cs` & `SkillCategoryValue.cs` | Models skating skill properties, difficulty tiers, UI difficulty colour mappings, judge scoring weights, and active skill availability |
+| [IceSkatingGame.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/IceSkatingGame.cs) | Drives the ice skating microgame loop, routine flow, score progression, and framework session/medal integration |
+| [RoutineManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/RoutineManager.cs)`RoutineManager.cs` | Sequences skating routines, active skills/moves, and performance progression |
+| [JudgeManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/JudgeManager.cs) & [NewJudgeScript.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/PrefabScript/NewJudgeScript.cs) | Coordinates judging evaluation, judge prefab instances, feedback, and score reporting across routine performances |
+| [SkatingState.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkatingState.cs), [SkillAction.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkillAction.cs), [SkillCategory.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkillCategory.cs) & [SkillDisplayMode.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Enum/SkillDisplayMode.cs) | Defines enum states for the gameplay loop, skill gesture actions, skill categories, and UI display modes |
+| [SkillManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/SkillManager.cs), [SkatingSkill.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/SkatingSkill.cs), [Difficulty.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/Difficulty.cs), [DifficultyColours.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/DifficultyColours.cs), [JudgeData.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/JudgeData.cs)`JudgeData.cs` & [SkillCategoryValue.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/IceSkating/Framework/Skills/SkillCategoryValue.cs) | Models skating skill properties, difficulty tiers, UI difficulty colour mappings, judge scoring weights, and active skill availability |
 | `SkillCard.cs`, `SkillChoice.cs` & `SkillDisplay.cs` | Handles player skill selection during a routine and updates dynamic skill UI presentation |
 | `JudgeScoreCategory.cs` | Defines judging score categories and breakdown rules |
 | `SwipeAction.cs`, `TwoFingerTapAction.cs` & `TwoFingerDragAction.cs` | Prefab-attached action scripts handling swipe, two-finger tap, and two-finger drag gesture inputs for skating moves |
-| `PlayerController.cs` | Routes multi-touch and gesture inputs (`OnPointerPressed`, `OnDragRelease`, `OnTwoFingerTap`, `OnTwoFingerDrag`) based on `[System.Flags]` `InputMode` support |
-| `MedalManager.cs`, `MedalThresholdsData.cs`, `MedalType.cs`, `EventResult.cs` & `MedalDisplay.cs` | Evaluates run scores against per-microgame thresholds, stores event results, and persists best medals across scenes |
-| `MainMenuController.cs` | Refreshes `MedalDisplay` badges when returning to the main menu |
+| [PlayerController.cs](../../../MobileGameProject/Assets/Scripts/Framework/Player%20Controller/PlayerController.cs) | Routes multi-touch and gesture inputs (`OnPointerPressed`, `OnDragRelease`, `OnTwoFingerTap`, `OnTwoFingerDrag`) based on `[System.Flags]` `InputMode` support |
+|[MedalManager.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs) [MedalThresholdsData.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalThresholdsData.cs)[MedalType.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalType.cs) [EventResult.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs) & [MedalDisplay.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs) | Evaluates run scores against per-microgame thresholds, stores event results, and persists best medals across scenes |
+| [MainMenuController.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/MainMenu/MainMenuController.cs)  |Refreshes `MedalDisplay` badges when returning to the main menu |
 
 This code was authored by me and was not generated by generative AI.
 
@@ -88,7 +88,11 @@ https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/347ec0c90eb51646a
 - **Data-Driven Medal Thresholds (`MedalThresholdsData`):** Using per-microgame threshold `ScriptableObject` assets with `MedalManager` allows difficulty tuning without modifying gameplay scripts while preserving best earned medals.
 
 ## Testing
-Tested Ice Skating across PC emulator sessions (using keys `1–4` for pointer, drag/swipe, two-finger tap, and two-finger drag inputs), physical Android device builds, and NUnit EditMode unit tests (`IceSkatingGameTests`, `InputProfileTests`, `MedalTests`, and `MicroGameSessionTest`). Detailed test tables, fault logs, and supporting evidence are recorded in [Testing documentation](Evidence/Testing/README.md).
+Tested Ice Skating across PC emulator sessions (using keys `1–4` for pointer, drag/swipe, two-finger tap, and two-finger drag inputs), physical Android device builds, and NUnit EditMode unit tests (`IceSkatingGameTests`, `InputProfileTests`, `MedalTests`, and `MicroGameSessionTest`). Detailed test tables, fault logs, and supporting evidence are recorded in:
+
+- [Testing Documentation](../../../Evidence/Testing/README.md)
+- [Performance Documentation](../../../Evidence/Performance/README.md)
+
 
 ## Development History
 **Relevant feature branch:** `feature/IceSkatingGame` 
@@ -111,4 +115,6 @@ Tested Ice Skating across PC emulator sessions (using keys `1–4` for pointer, 
 - Automated test coverage focuses on EditMode configuration/data validation (`IceSkatingGameTests`); PlayMode tests for end-to-end routine timing and multi-touch gesture sequences can be expanded further.
 
 ## Demonstration
-`Evidence/Media/IceSkating-Gameplay.mp4` *(verify exact media filename in repository)*
+
+[Watch Ice Skating Gameplay Video](../../../Evidence/Media/IceSkating-Gameplay.mp4)
+
