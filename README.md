@@ -29,6 +29,25 @@ This repository also contains evidence of:
 
 The repository history, branches and pull requests form part of the assessment evidence.
 
+## Programming Concepts Demonstrated
+
+| Concept | Evidence |
+|---|---|
+| Variables & Data Types | Gate/slope speeds, score tracking, `isOffPiste` / `isTimerStarted` flags, and gate/player positions |
+| Methods & Parameters | `CreateNewGateFromPrefab()`, `UpdateProgress()`, `ShowFeedback()`, `StartTimer()` |
+| Conditions | Gate pass/miss checks, piste vs. off-piste state checks, boundary guards, and movement clamping |
+| Classes & Encapsulation | `SlalomGame`, `PlayerController`, `MoveGates`, `PrefabManager`, `GatesPrefabManager` |
+| Enums & `[System.Flags]` | `GateConnection` bitwise column flags, `InputMode` flags, and `MedalType` tiers |
+| ScriptableObjects | `GateDefinition`, `GameConfigurationData`, `InputProfileData`, `MovementProfileData`, `MedalThresholdsData` |
+| Arrays & Collections | Gate prefab arrays (`11` active slices seeded from `2` start + `9` procedural) and `List<GateDefinition>` filtering |
+| Loops | Seeding initial gate slices and iterating through candidate gates during procedural generation |
+| Vectors & Math | `Vector3.up` / `Vector3.down` slice movement, positional offsets, and clamping |
+| Delta Time | Frame-rate independent movement and interpolation using `Time.deltaTime` |
+| Physics Triggers & Events | 2D trigger callbacks (`OnTriggerEnter2D`), `UnityEvent` triggers (`GateSuccess`, `SlowdownTriggerManager`), and `OnGateExitedTop` exit events |
+| Coroutines & Async Timing | Countdown sequencing (`CountdownCoroutine()`) and non-blocking off-piste `Handheld.Vibrate()` haptic feedback |
+| Inheritance & Overrides | Extending shared framework classes/hooks (`MicrogameBehaviour`, `Begin()` override, virtual input overrides) |
+| Object Lifecycle | Runtime `Instantiate()`, `Destroy()` on top exit, and cross-scene persistence (`MedalManager`) |
+| Input System & Haptics | Pointer/drag/button/keyboard input routing (`PlayerController`, `InputButtonController`) and `Handheld.Vibrate()` |
 
 ---
 
