@@ -71,12 +71,7 @@ Structured manual verification checks ensure the final build runs reliably acros
 | `MM-04` | Independent tracking across all 4 games | Earn different medal tiers across Slalom, Ice Skating, Curling, and Shooting within one build session. | Each microgame stores and displays its own best medal independently without overwriting another microgame's record. |
 
 
-| Microgame / System | Test Focus | Technique Used | Result |
-|---|---|---|---|
-| Slalom (`MoveGates`, `StartTimer` / `CountdownCoroutine`) | Countdown sequence (`"3"`, `"2"`, `"1"`, `"GO!!!"`), `countdownText` null guard, and `isTimerStarted` gating before gate scrolling | Structured playtesting & Unity Console / state inspection | Passed — gates stay stationary until countdown completes and `isTimerStarted` becomes `true`; missing text falls back cleanly to `Phase.Playing` |
-| Slalom (`GatesPrefabManager`, `PrefabManager`, `GateConnection`) | Procedural gate compatibility (`[System.Flags]`), outer-column bias, boundary clamping, and `11`-slice streaming (`OnGateExitedTop` + `Destroy`) vs. `62` upfront clones | Unity Profiler, Hierarchy/clone inspection & playtesting | Passed after iteration — reduced active slices from `62` to `11` (`7.91 ms` to `5.44 ms` sampled CPU) and prevented off-screen/centre-clustered spawns |
-| Slalom (`SlalomGame`, `GateSuccess`, `SlowdownTriggerManager`) | `"Player"` trigger tag filtering, score/completion progression, and off-piste speed reduction + non-blocking `Handheld.Vibrate()` coroutine without duplicate coroutines | Structured playtesting & coroutine/state checks | Passed — entering off-piste slows slope speed and starts vibration once; returning to piste stops the coroutine and resets `isOffPiste` |
-| Shared Framework & Progression (`PlayerController`, `MedalManager`, `MainMenuController`) | `[System.Flags]` input routing, editor keyboard fallback, score-to-medal thresholds, and non-regressing best-medal persistence across scenes | Structured playtesting & scene-transition checks | Passed after tuning — extended session duration and medal thresholds after playtesting found runs too short; lower replays no longer overwrite higher medals |
+
 
 ## Automated Unit Testing (NUnit)
 
