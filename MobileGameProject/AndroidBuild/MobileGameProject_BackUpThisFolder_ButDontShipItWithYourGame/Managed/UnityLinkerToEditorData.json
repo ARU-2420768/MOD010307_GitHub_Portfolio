@@ -302,7 +302,8 @@
           {
             "name": "Mesh",
             "scenes": [
-              "Assets/Scenes/IceSkating.unity"
+              "Assets/Scenes/IceSkating.unity",
+              "Assets/Scenes/Slalom.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -310,7 +311,8 @@
           {
             "name": "MeshFilter",
             "scenes": [
-              "Assets/Scenes/IceSkating.unity"
+              "Assets/Scenes/IceSkating.unity",
+              "Assets/Scenes/Slalom.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -318,7 +320,8 @@
           {
             "name": "MeshRenderer",
             "scenes": [
-              "Assets/Scenes/IceSkating.unity"
+              "Assets/Scenes/IceSkating.unity",
+              "Assets/Scenes/Slalom.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -670,6 +673,12 @@
             "scenes": [],
             "dependencyType": 2,
             "icon": "package/com.unity.modules.jsonserialize"
+          },
+          {
+            "name": "Required by ParticleSystem Module",
+            "scenes": [],
+            "dependencyType": 2,
+            "icon": "package/com.unity.modules.particlesystem"
           },
           {
             "name": "Required by Physics Module",
@@ -1056,12 +1065,34 @@
         ]
       },
       {
+        "name": "ParticleSystem",
+        "dependencies": [
+          {
+            "name": "ParticleSystem",
+            "scenes": [
+              "Assets/Scenes/Slalom.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "ParticleSystemRenderer",
+            "scenes": [
+              "Assets/Scenes/Slalom.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          }
+        ]
+      },
+      {
         "name": "Physics",
         "dependencies": [
           {
             "name": "BoxCollider",
             "scenes": [
-              "Assets/Scenes/IceSkating.unity"
+              "Assets/Scenes/IceSkating.unity",
+              "Assets/Scenes/Slalom.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1153,7 +1184,9 @@
           },
           {
             "name": "PolygonCollider2D",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Slalom.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -1324,6 +1357,12 @@
             "icon": "package/com.unity.modules.jsonserialize"
           },
           {
+            "name": "Required by ParticleSystem Module",
+            "scenes": [],
+            "dependencyType": 2,
+            "icon": "package/com.unity.modules.particlesystem"
+          },
+          {
             "name": "Required by Physics Module",
             "scenes": [],
             "dependencyType": 2,
@@ -1477,7 +1516,16 @@
       },
       {
         "name": "SpriteMask",
-        "dependencies": []
+        "dependencies": [
+          {
+            "name": "SpriteMask",
+            "scenes": [
+              "Assets/Scenes/Slalom.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          }
+        ]
       },
       {
         "name": "SpriteShape",

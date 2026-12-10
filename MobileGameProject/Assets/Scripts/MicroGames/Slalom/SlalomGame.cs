@@ -4,52 +4,146 @@ using TMPro;
 using MicrogameCourse.Framework;
 using MicrogameCourse.ProgressionFramework;
 using System;
+using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace MicrogameCourse.Microgames
 {
+    // Created using SPT - 
 
     public sealed class SlalomGame : MicrogameBehaviour
     {
 
         [Header("Medal Success Levels - Thresholds")]
         [SerializeField] private string gameName = "Slalom";
-        [SerializeField] private MedalThresholdsData thresholds;
-        
+        [SerializeField] private GameConfigurationData gameConfig;
 
         [Header("Scene References")]
         [SerializeField] private RectTransform playArea;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
         [SerializeField] private GameObject playArea3D;
-        
 
         [Header("Gates Prefabs")]
-        [SerializeField] private GameObject startGatesPrefab;
-        [SerializeField] private GameObject gatesPrefab;
-        [SerializeField] private GameObject fastGatesPrefab;
+        [SerializeField] public Vector3 lastGateSpawnLocation = new Vector3(0f,0.45f,0f);
         [SerializeField] public float gateMoveSpeed = 1f;
-        [SerializeField] public float gateMaxMoveSpeed = 3f;
-        [SerializeField] public float gateMinMoveSpeed = 1f;
+        [SerializeField] public float gateDefaultMoveSpeed = 1f;
+        [SerializeField] public float gateMaxMoveSpeed = 1.5f;
+        [SerializeField] public float gateMinMoveSpeed = 0.5f;
+        [SerializeField] private ParticleSystem gatePassEffect;
         
-      
-
         private Camera mainCamera;
         public int score,gatesCleared;
-        
-        
-
-        private GameObject[] Kitzbuhel_Gates;
-
-
-        private readonly float[] Kitzbuhel = { 0f, -1f, 0f, -1f, 1f, 1f, 0f, 1f, -1, 0, 0f, -1f, 0f, -1f, 1f, 1f, 0f, 1f, -1, 0 };
-        private int gateNumber = 0;
+        private MedalThresholdsData thresholds;
+        public bool IsGameRunning;
+        private bool isOffPiste;
+        private Coroutine vibrationCoroutine;
 
         private void Awake()
         {
             mainCamera = Camera.main;
-            Kitzbuhel_Gates = new GameObject[]{gatesPrefab,gatesPrefab,gatesPrefab,fastGatesPrefab,gatesPrefab,fastGatesPrefab,gatesPrefab,fastGatesPrefab,gatesPrefab};
-            //Kitzbuhel_Gates = new GameObject[]{gatesPrefab,gatesPrefab,gatesPrefab};
+            thresholds = gameConfig.medalThresholds;
+        }
+
+        //public override void Begin(MicrogameSession session)
+        //{
+        //    base.Begin(session);
+        //    IsRunning = true;
+        //}
+
+        public override void End()
+        {
+            base.End();
+            MedalType medal = CalculateMedal();
+            MedalManager.Instance.AwardMedal(gameName, medal);
+            if (medal != MedalType.Unranked)
+                Win();
+            else
+                Lose();
+            base.IsRunning = false;
+        }
+
+        private void Start()
+        {
+        }
+
+        private void Update()
+        {
+            if (!IsRunning) return;
+            lastGateSpawnLocation += Mathf.Clamp(gateMoveSpeed,gateMinMoveSpeed,gateMaxMoveSpeed) * Time.deltaTime * Vector3.up;
+        }
+
+        public void GateTriggered(GameObject gate, string gateState)
+        {
+            if(gateState=="GateSuccess") GatePassed(gate);
+            if(gateState=="GateFailure") GateMissed();
+
+        }
+
+        public void SlowdownTriggered(string areaState)
+        {
+            if(areaState=="Piste") Piste();
+            if(areaState=="OffPiste") OffPiste();
+        }
+        public void Piste()
+        {
+            isOffPiste = false;
+            gateMoveSpeed = gateDefaultMoveSpeed;
+            if (vibrationCoroutine != null)
+            {
+                StopCoroutine(vibrationCoroutine);
+                vibrationCoroutine = null;
+            }
+        }
+
+        public void OffPiste()
+        {
+
+            if (isOffPiste) return;
+            isOffPiste = true;
+            gateMoveSpeed = gateMinMoveSpeed;
+            vibrationCoroutine = StartCoroutine(VibrateWhileOffPiste());
+
+        }
+
+        private IEnumerator VibrateWhileOffPiste()
+        {
+            while (isOffPiste)
+            {
+                Handheld.Vibrate();
+                yield return new WaitForSeconds(0.1f);
+            }
+        }
+
+        public void GateMissed()
+        {            
+            UpdateProgress();
+            CheckForCompletion();
+        }
+        public void GatePassed(GameObject gate)
+        {
             
+            gatesCleared++;
+
+            if (gatePassEffect != null)
+            {
+                ParticleSystem effect = Instantiate(gatePassEffect, gate.transform.position, Quaternion.identity);
+                Destroy(effect.gameObject, effect.main.duration + effect.main.startLifetime.constantMax);
+            }
+
+            score++;
+            UpdateProgress();
+            CheckForCompletion();
+        }
+
+        private void CheckForCompletion()
+        {
+            if (score > gameConfig.medalThresholds.gold) 
+            {
+                MedalType medal = CalculateMedal();
+                MedalManager.Instance.AwardMedal(gameName, medal);
+                Win();
+            }
         }
 
         private MedalType CalculateMedal()
@@ -63,70 +157,41 @@ namespace MicrogameCourse.Microgames
             return MedalType.Unranked;
         }
 
-        public override void Begin(MicrogameSession session)
+        private int CalculateTargetMedal()
         {
-            base.Begin(session);
+            if(score >= thresholds.silver)
+                return thresholds.gold;
+            if(score >= thresholds.bronze)
+                return thresholds.silver;
+            return thresholds.bronze;
         }
 
-        private void Start()
+        private MedalType CalculateTargetMedalType()
         {
-            InitialiseFirstNewGates();
-        }
-
-        private void Update()
-        {
-            if (!IsRunning) return;
-        }
-
-        public void GatePassed()
-        {
-            //Debug.Log("Gate Passed");
-            ShowFeedback("Gate Passed !", Color.green);
-            gatesCleared++;
-            score++;
-            UpdateProgress();
-            CheckForCompletion();
-        }
-
-        private void CheckForCompletion()
-        {
-            //Debug.Log($"Score: {score},Gates Cleared: {gatesCleared}, Kitzbuhel Length: {Kitzbuhel_Gates.Length}");
-            if(gatesCleared >= Kitzbuhel_Gates.Length)
-            {
-                MedalType medal = CalculateMedal();
-                MedalManager.Instance.AwardMedal(gameName, medal);
-                Win();
-            }
-        }
-
-        private void InitialiseFirstNewGates()
-        {
-            Instantiate(startGatesPrefab, new Vector3(Kitzbuhel[gateNumber], -2.5f + gateNumber, 0), Quaternion.identity, playArea);
-            gateNumber++;
-            for (int i = 1; i < 6; i++)
-            {
-                Instantiate(Kitzbuhel_Gates[gateNumber], new Vector3(Kitzbuhel[gateNumber], -2.5f + (2 * gateNumber), 0), Quaternion.identity, playArea);
-                gateNumber++;
-            }
+            if(score >= thresholds.silver)
+                return MedalType.Gold;
+            if(score >= thresholds.bronze)
+                return MedalType.Silver;
+            return MedalType.Bronze;
         }
 
         public void CreateNewGate()
         {
             if (!IsRunning) return;
-            Instantiate(Kitzbuhel_Gates[gateNumber % Kitzbuhel_Gates.Length], new Vector3(Kitzbuhel[gateNumber % Kitzbuhel.Length] , 3.5f, 0), Quaternion.identity, playArea);
-            gateNumber++;
         }
 
         public void ShowFeedback(string message, Color? colour = null)
         {
-            feedbackText.color = colour ?? Color.white;
-            feedbackText.text = message;
+            //feedbackText.color = colour ?? Color.white;
+            //feedbackText.text = message;
         }
 
         public void UpdateProgress()
         {
             progressText.gameObject.SetActive(true);
-            progressText.text = $"Gates Success: {score} / {Kitzbuhel_Gates.Length}";
+            int medal = CalculateTargetMedal();
+            MedalType medalTarget = CalculateTargetMedalType();
+            progressText.text = $"Progress\nNext Medal Target: {medalTarget}\n{score} / {medal}";
         }
 
     }

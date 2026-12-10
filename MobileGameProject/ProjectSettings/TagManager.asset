@@ -4,7 +4,10 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Gate
+  - GateSuccess
+  - GateFailure
+  - OffPiste
+  - Piste
   layers:
   - Default
   - TransparentFX
