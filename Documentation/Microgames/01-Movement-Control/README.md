@@ -114,19 +114,19 @@ Tested Slalom across play sessions and feature branches covering countdown start
 - [Performance Documentation](../../../Evidence/Performance/README.md)
 
 ## Development History
-- **Profiling:** `Feature/profiling optimisation` (building on `Feature/slalom game`, `Feature/slalom game added sprites`, and `Feature/game feedback bug fixing`) (#43)
-- **Feedback Bug Fixes:** `Feature/game feedback bug fixing` (building on `Feature/slalom game` and `Feature/slalom game added sprites`) (#42)
-- **New Sprites:** `Feature/slalom game added sprites` (building on `Feature/slalom game`) (#39)
+- **Profiling:** `Feature/profiling optimisation` (building on `Feature/slalom game`, `Feature/slalom game added sprites`, and `Feature/game feedback bug fixing`) ([#43](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/43))
+- **Feedback Bug Fixes:** `Feature/game feedback bug fixing` (building on `Feature/slalom game` and `Feature/slalom game added sprites`) ([#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42))
+- **New Sprites:** `Feature/slalom game added sprites` (building on `Feature/slalom game`) ([#39](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/39))
 
 **Relevant pull requests:**
-- #3 (`Feature/slalom game`) – Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
-- #4 (`Feature/movement controls`) – Player movement controller, progress/feedback text and Android build testing
-- #5 (`Feature/progression`) – Progression / medal framework integration (`ScriptableObject` thresholds, `MedalManager`, main-menu display)
-- #7 (`feature/GameConfiguration`) – Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`)
-- #8 (`Feature/UnitTesting`) – Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
-- #39 (`Feature/slalom game added sprites`) – Gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation, and scroll direction update
-- #42 (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
-- #43 (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
+- [#3](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/3) (`Feature/slalom game`) – Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
+- [#4](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/4) (`Feature/movement controls`) – Player movement controller, progress/feedback text and Android build testing
+- [#5](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/5) (`Feature/progression`) – Progression / medal framework integration (`ScriptableObject` thresholds, `MedalManager`, main-menu display)
+- [#7](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/7) (`feature/GameConfiguration`) – Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`)
+- [#8](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/8) (`Feature/UnitTesting`) – Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
+- [#39](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/39) (`Feature/slalom game added sprites`) – Gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation, and scroll direction update
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
+- [#43](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/43) (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
 
 **Important commits:**
 - `c8526e7dd15193f0e1d25fe10753db6c1596e0a2` — Slalom gate streaming optimisation (`11` active slices + `OnGateExitedTop` replacement)
