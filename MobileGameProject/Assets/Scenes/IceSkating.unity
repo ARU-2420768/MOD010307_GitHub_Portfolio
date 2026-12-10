@@ -677,17 +677,17 @@ MonoBehaviour:
   skillsSelectionArea: {fileID: 1447519476}
   skillMovesArea: {fileID: 1302222815}
   skillNameText: {fileID: 1270068692}
+  maxSkillDifficulty: 4
+  skillMovesPlayArea: {fileID: 1790910880}
+  tapPrefab: {fileID: 2142331525839611606, guid: edfc8dc7605aa2d48b0016b23c8c5b93, type: 3}
+  swipePrefab: {fileID: 2142331525839611606, guid: 52258547fafbe014ca61e147b6af67e7, type: 3}
+  twoFingerTapPrefab: {fileID: 2142331525839611606, guid: 32b2c21b15e03b8458d6a29312ac915f, type: 3}
   actionText: {fileID: 1264287871}
   progressText: {fileID: 1961679114}
   feedbackText: {fileID: 46696581}
   JudgesScore: {fileID: 1118828830}
   actionTimerFillObject: {fileID: 595381977}
   actionTimerFill: {fileID: 2119315479}
-  skillMovesPlayArea: {fileID: 1790910880}
-  tapPrefab: {fileID: 2142331525839611606, guid: edfc8dc7605aa2d48b0016b23c8c5b93, type: 3}
-  swipePrefab: {fileID: 2142331525839611606, guid: 52258547fafbe014ca61e147b6af67e7, type: 3}
-  twoFingerTapPrefab: {fileID: 2142331525839611606, guid: 32b2c21b15e03b8458d6a29312ac915f, type: 3}
-  twoFingerDragPrefab: {fileID: 2142331525839611606, guid: 73e0b25504539954398a5c244b7cffe6, type: 3}
 --- !u!1 &135552779
 GameObject:
   m_ObjectHideFlags: 0
@@ -1575,11 +1575,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb109385d28434f44abd0967a6dfc396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MicrogameCourse::MicrogameCourse.Microgames.IceSkatingGame
-  gameName: Ice Skating
+  gameName: Skating
   gameConfig: {fileID: 11400000, guid: 4e261e746b6e19c4593698fab36619b4, type: 2}
   playArea: {fileID: 1914787618}
   progressText: {fileID: 1961679114}
   feedbackText: {fileID: 46696581}
+  resultText: {fileID: 58827554}
   playArea3D: {fileID: 1617815240}
   score: 0
 --- !u!1 &489265409

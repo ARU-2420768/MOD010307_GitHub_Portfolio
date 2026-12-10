@@ -110,7 +110,7 @@ namespace MicrogameCourse.Framework
             playArea.SetActive(false);
             playArea3D.SetActive(false);
             resultPanel.SetActive(true);
-            resultText.text = "You" + (won ? " Win!" : "r time is up!");
+            //resultText.text = "You" + (won ? " Win!" : "r time is up!");
         }
 
         private void ShowTime()

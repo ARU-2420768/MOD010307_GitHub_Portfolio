@@ -9,9 +9,8 @@ public class JudgeManager : MonoBehaviour
 
     private readonly Dictionary<JudgeScoreCategory, float>  scoreWeightings = new()
     {
-        { JudgeScoreCategory.Execution, 0.5f },
-        { JudgeScoreCategory.Difficulty, 0.3f },
-        { JudgeScoreCategory.RoutineLength, 0.2f }
+        { JudgeScoreCategory.Execution, 0.55f },
+        { JudgeScoreCategory.Difficulty, 0.45f }
     };
 
     [SerializeField] private GameObject judgePrefab;

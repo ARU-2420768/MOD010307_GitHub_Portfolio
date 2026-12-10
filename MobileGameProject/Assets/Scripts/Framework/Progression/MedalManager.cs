@@ -24,6 +24,7 @@ namespace MicrogameCourse.ProgressionFramework
 
         public void AwardMedal(string eventName, MedalType medal)
         {
+
             // only award medal if the medal is a better medal that the player already holds for the event
             if(GetMedal(eventName) > medal) return;
             medals[eventName] = medal;
