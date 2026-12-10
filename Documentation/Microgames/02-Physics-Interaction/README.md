@@ -86,8 +86,8 @@ Tested Shooting across play sessions and NUnit EditMode unit tests (`ShootingGam
 
 **Relevant pull requests:**
 
-- #40 (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
-- #42 (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
+- [#40](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/40) (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
 
 **Important commits:**
 - `[9bd2697b1fee3f8868f91d08c58a0bfb8f1dc5ea]` — Shooting implementation
