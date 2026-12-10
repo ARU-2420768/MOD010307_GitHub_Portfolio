@@ -37,6 +37,7 @@ Structured manual verification checks ensure the final build runs reliably acros
 | `IS-03` | Judge scoring & feedback display | Complete a full routine with a mix of successful and missed actions. | Judge score feedback updates dynamically after actions and sums accurately into the final routine score. |
 | `IS-04` | Android / build UI & lifecycle check | Run the routine on a target Android build (or Device Simulator portrait/landscape aspect) and finish a session. | Dynamic UI elements stay within safe screen bounds without overlap, and the session transitions cleanly to results. |
 
+
 ---
 
 ### 3. Curling Microgame
