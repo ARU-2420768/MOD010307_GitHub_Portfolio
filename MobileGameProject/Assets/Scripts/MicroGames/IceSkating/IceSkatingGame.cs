@@ -4,6 +4,8 @@ using TMPro;
 using MicrogameCourse.Framework;
 using MicrogameCourse.ProgressionFramework;
 using System;
+using UnityEngine.InputSystem;
+
 
 namespace MicrogameCourse.Microgames
 {
@@ -11,26 +13,28 @@ namespace MicrogameCourse.Microgames
     public sealed class IceSkatingGame : MicrogameBehaviour
     {
 
+        private static IceSkatingGame iceSkatingGame;
+        public static IceSkatingGame Instance => iceSkatingGame;
+
         [Header("Medal Success Levels - Thresholds")]
         [SerializeField] private string gameName = "Ice Skating";
-        [SerializeField] private MedalThresholdsData thresholds;
+        [SerializeField] private GameConfigurationData gameConfig;
 
         [Header("Scene References")]
         [SerializeField] private RectTransform playArea;
-        [SerializeField] private RectTransform target;
-        [SerializeField] private Image targetImage;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
         [SerializeField] private GameObject playArea3D;
 
-
+        private MedalThresholdsData thresholds;
         private Camera mainCamera;
         public int score = 0;
 
         private void Awake()
         {
             mainCamera = Camera.main;
-            score = 5;
+            thresholds = gameConfig.medalThresholds;
+            iceSkatingGame = this;
         }
 
         void Start()
@@ -48,17 +52,41 @@ namespace MicrogameCourse.Microgames
             if (!IsRunning) return;
         }
 
-        public override void OnPointerPressed()
+        private void LogSkatingInput(string source, SkillAction action, Vector2? pos = null)
         {
-            ShotFired();
+            var rm = RoutineManager.Instance;
+            string posText = pos.HasValue ? pos.Value.ToString() : "N/A";
+            Debug.Log($"[InputDebug][IceSkatingGame] {source} -> {action} | pos={posText} | IsRunning={IsRunning} | rmExists={rm != null}");
         }
 
-        public void ShotFired()
+        public override void OnPointerPressed()
+        {    
+            LogSkatingInput("OnPointerPressed", SkillAction.Tap, Pointer.current?.position.ReadValue());
+            RoutineManager.Instance.RegisterAction(SkillAction.Tap);
+        }
+
+        public override void OnDrag(Vector2 screenPosition)
         {
-            //Debug.Log("Gate Passed");
-            ShowFeedback("Shots Completed", Color.green);
-            UpdateProgress();
-            CheckForCompletion();
+            LogSkatingInput("OnDrag", SkillAction.Swipe, screenPosition);
+            //RoutineManager.Instance.RegisterAction(SkillAction.Swipe);
+        }
+
+        public override void OnDragRelease(Vector2 screenPosition)
+        {
+            LogSkatingInput("OnDragRelease", SkillAction.Swipe, screenPosition);
+            RoutineManager.Instance?.RegisterAction(SkillAction.Swipe);
+        }
+
+        public override void OnTwoFingerTap()
+        {
+            LogSkatingInput("OnTwoFingerTap", SkillAction.TwoFingerTap);
+            RoutineManager.Instance.RegisterAction(SkillAction.TwoFingerTap);
+        }
+
+        public override void OnTwoFingerDrag(Vector2 screenPosition)
+        {
+            LogSkatingInput("OnTwoFingerDrag", SkillAction.TwoFingerDrag, screenPosition);
+            RoutineManager.Instance.RegisterAction(SkillAction.TwoFingerDrag);
         }
 
         private MedalType CalculateMedal()
@@ -72,7 +100,7 @@ namespace MicrogameCourse.Microgames
             return MedalType.Unranked;
         }
 
-        private void CheckForCompletion()
+        public void CheckForCompletion()
         {
             if(MedalManager.Instance == null)
                 Debug.Log($"Medal Manager is created from the main menu - start from there first");
@@ -83,17 +111,7 @@ namespace MicrogameCourse.Microgames
             Win();
         }
 
-        public void ShowFeedback(string message, Color? colour = null)
-        {
-            feedbackText.color = colour ?? Color.white;
-            feedbackText.text = message;
-        }
 
-        public void UpdateProgress()
-        {
-            progressText.gameObject.SetActive(true);
-            progressText.text = $"Shots Success: {score} / Bronze 2 / Silver 4 / Gold 5";
-        }
 
 
     }

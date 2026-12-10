@@ -280,6 +280,14 @@
             "icon": null
           },
           {
+            "name": "LineRenderer",
+            "scenes": [
+              "Assets/Scenes/Curling.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
             "name": "LowerResBlitTexture",
             "scenes": [],
             "dependencyType": 0,
@@ -302,8 +310,9 @@
           {
             "name": "Mesh",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
-              "Assets/Scenes/Slalom.unity"
+              "Assets/Scenes/Shooting.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -311,8 +320,9 @@
           {
             "name": "MeshFilter",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
-              "Assets/Scenes/Slalom.unity"
+              "Assets/Scenes/Shooting.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -320,8 +330,9 @@
           {
             "name": "MeshRenderer",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
-              "Assets/Scenes/Slalom.unity"
+              "Assets/Scenes/Shooting.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -440,7 +451,9 @@
           },
           {
             "name": "RenderTexture",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/Shooting.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -517,6 +530,7 @@
           {
             "name": "SpriteRenderer",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
               "Assets/Scenes/Shooting.unity",
               "Assets/Scenes/Slalom.unity"
@@ -1091,8 +1105,9 @@
           {
             "name": "BoxCollider",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
-              "Assets/Scenes/Slalom.unity"
+              "Assets/Scenes/Shooting.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1100,7 +1115,8 @@
           {
             "name": "CapsuleCollider",
             "scenes": [
-              "Assets/Scenes/IceSkating.unity"
+              "Assets/Scenes/IceSkating.unity",
+              "Assets/Scenes/Shooting.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1112,15 +1128,42 @@
             "icon": null
           },
           {
+            "name": "MeshCollider",
+            "scenes": [
+              "Assets/Scenes/Curling.unity",
+              "Assets/Scenes/Shooting.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
             "name": "PhysicsManager",
             "scenes": [],
             "dependencyType": 1,
             "icon": null
           },
           {
+            "name": "PhysicsMaterial",
+            "scenes": [
+              "Assets/Scenes/Curling.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "Rigidbody",
+            "scenes": [
+              "Assets/Scenes/Curling.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
             "name": "SphereCollider",
             "scenes": [
-              "Assets/Scenes/IceSkating.unity"
+              "Assets/Scenes/Curling.unity",
+              "Assets/Scenes/IceSkating.unity",
+              "Assets/Scenes/Shooting.unity"
             ],
             "dependencyType": 0,
             "icon": null
@@ -1157,6 +1200,7 @@
           {
             "name": "BoxCollider2D",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
               "Assets/Scenes/Shooting.unity",
               "Assets/Scenes/Slalom.unity"
@@ -1193,6 +1237,7 @@
           {
             "name": "Rigidbody2D",
             "scenes": [
+              "Assets/Scenes/Curling.unity",
               "Assets/Scenes/IceSkating.unity",
               "Assets/Scenes/Shooting.unity",
               "Assets/Scenes/Slalom.unity"

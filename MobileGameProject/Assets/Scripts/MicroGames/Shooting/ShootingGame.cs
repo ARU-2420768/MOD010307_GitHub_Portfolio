@@ -70,12 +70,6 @@ namespace MicrogameCourse.Microgames
             //ShotFired();
         }
 
-
-        public override void OnDrag(Vector2 delta)
-        {
-            Debug.Log("ShootingGame.OnDrag called");
-        }
-
         public override void OnDirectionalInput(Vector2 direction, GameObject button)
         {
             switch(button.tag)
@@ -147,7 +141,11 @@ namespace MicrogameCourse.Microgames
                     Debug.Log("Hit Target - now cover target with green HitIndicatorPlate");
                     hit.collider.transform.localScale = hit.collider.transform.localScale * 1.1f;
                     hit.collider.GetComponent<Renderer>().material = greenMaterial;
-                    score++;
+
+                    if(hit.collider.gameObject.GetComponent<Target>()._TargetState == TargetState.Open)
+                        score++;
+                    hit.collider.gameObject.GetComponent<Target>().ChangeTargetState(TargetState.Closed);
+                    Debug.Log($"Score: {score}");
                 }
             }
 
@@ -182,7 +180,10 @@ namespace MicrogameCourse.Microgames
                     Debug.Log("Hit Target - now cover target with green HitIndicatorPlate");
                     hit.collider.transform.localScale = hit.collider.transform.localScale * 1.1f;
                     hit.collider.GetComponent<Renderer>().material = greenMaterial;
-                    score++;
+                    if(hit.collider.gameObject.GetComponent<Target>()._TargetState == TargetState.Open)
+                        score++;
+                    hit.collider.gameObject.GetComponent<Target>().ChangeTargetState(TargetState.Closed);
+                    Debug.Log($"Score: {score}");
                 }
             }
         }
@@ -221,7 +222,7 @@ namespace MicrogameCourse.Microgames
         public void UpdateProgress()
         {
             progressText.gameObject.SetActive(true);
-            progressText.text = $"Shots Success: {score} / Bronze 2 / Silver 4 / Gold 5";
+            progressText.text = $"Shots Success: {score} / 5";
         }
 
 

@@ -48,9 +48,11 @@ namespace MicrogameCourse.Framework
             }
             remainingSeconds = durationSeconds;
             readyPanel.SetActive(false);
-            playArea.SetActive(true);
+            if(playArea!=null)
+                playArea.SetActive(true);
             if(playArea3D!=null)
                 playArea3D.SetActive(true);
+
             resultPanel.SetActive(false);
             
             StartTimer();
@@ -64,8 +66,9 @@ namespace MicrogameCourse.Framework
             if(countdownText == null)
             {
                 Debug.Log("No countdown text set in scene");
+                currentPhase = Phase.Playing;
                 return;    
-            } 
+            }
             StartCoroutine(CountdownCoroutine());
         }
 
