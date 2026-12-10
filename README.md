@@ -81,14 +81,14 @@ Player movement, navigation using input, vectors, delta time and game state. Ext
 
 ### Key pull requests
 
-- #3 (`Feature/slalom game`) – Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
-- #4 (`Feature/movement controls`) – Player movement controller, progress/feedback text and Android build testing
-- #5 (`Feature/progression`) – Progression / medal framework integration (`ScriptableObject` thresholds, `MedalManager`, main-menu display)
-- #7 (`feature/GameConfiguration`) – Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`)
-- #8 (`Feature/UnitTesting`) – Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
-- #39 (`Feature/slalom game added sprites`) – Gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation, and scroll direction update
-- #42 (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
-- #43 (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
+- [#3](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/3) (`Feature/slalom game`) – Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
+- [#4](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/4) (`Feature/movement controls`) – Player movement controller, progress/feedback text and Android build testing
+- [#5](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/5) (`Feature/progression`) – Progression / medal framework integration (`ScriptableObject` thresholds, `MedalManager`, main-menu display)
+- [#7](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/7) (`feature/GameConfiguration`) – Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`)
+- [#8](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/8) (`Feature/UnitTesting`) – Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
+- [#39](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/39) (`Feature/slalom game added sprites`) – Gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation, and scroll direction update
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
+- [#43](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/43) (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
 
 ---
 
@@ -112,9 +112,8 @@ Physics-based gameplay using raycasting, forces / offsets, camera systems, colli
 
 ### Key pull requests
 
-- #40 (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
-- #42 (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
-
+- [#40](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/40) (`Feature/shooting game`) – Shooting microgame implementation (mobile directional + action buttons, wind calibration, scope zoom, raycast shooting, score tracking, medal integration, visual hit feedback)
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay refinements and bug fixes
 ---
 
 ## 3. Timing, State and Logic
@@ -153,9 +152,9 @@ Timing, sequencing, changing game states, rules, success/failure conditions, dyn
 
 ### Key pull requests
 
-- #9 (`Feature/Ice Skating Game`) – First implementation of Ice Skating microgame (scene, sprites/materials, judge prefabs, skill data system, difficulty colour coding, dynamic UI generation, feedback system, Android testing)
-- #41 (`Feature/ice skating skill selection`) – Ice skating skill selection updates
-- #42 (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
+- [#9](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/9) (`Feature/Ice Skating Game`) – First implementation of Ice Skating microgame (scene, sprites/materials, judge prefabs, skill data system, difficulty colour coding, dynamic UI generation, feedback system, Android testing)
+- [#41](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/41) (`Feature/ice skating skill selection`) – Ice skating skill selection updates
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
 ---
 
@@ -182,10 +181,10 @@ Tracking active curling stones using collections, evaluating stone positions rel
 
 ### Key pull requests
 
-- #5 (`Feature/progression`) – Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
-- #7 (`feature/GameConfiguration`) – Game configuration system (`ScriptableObject` profiles)
-- #8 (`Feature/UnitTesting`) – Unit tests for data assets and assembly definition
-- #42 (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
+- [#5](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/5) (`Feature/progression`) – Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
+- [#7](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/7) (`feature/GameConfiguration`) – Game configuration system (`ScriptableObject` profiles)
+- [#8](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/8) (`Feature/UnitTesting`) – Unit tests for data assets and assembly definition
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
 ---
 
@@ -250,9 +249,10 @@ Core gameplay logic, framework integration, scoring, medal evaluation, procedura
 ## Emulator
 
 1. Open the Unity project.
-2. On the game tab - set resolution to 1080x1920
-3. Play game.
-4. For pc emulator input controls use number keys 1-4 to represent OnPointerPressed, OnDragRelease, OnTwoFingerTap, OnTwoFingerDrag
+2. Open scene MainMenu 
+3. On the game tab - set resolution to 1080x1920
+4. Play game.
+5. For pc emulator input controls use number keys 1-4 to represent OnPointerPressed, OnDragRelease, OnTwoFingerTap, OnTwoFingerDrag
 
 ## Physical Device
 
