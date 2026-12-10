@@ -117,14 +117,14 @@ Tested Ice Skating across PC emulator sessions (using keys `1–4` for pointer, 
 
 **Relevant pull requests:**
 
-- `#9` (`Feature/Ice Skating Game`) – First implementation of Ice Skating microgame (scene, sprites/materials, judge prefabs, skill data system, difficulty colour coding, dynamic UI generation, feedback system, Android testing)
-- `#41` (`Feature/ice skating skill selection`) – Ice skating skill selection updates
-- `#42` (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
+- [#9](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/9) (`Feature/Ice Skating Game`) – First implementation of Ice Skating microgame (scene, sprites/materials, judge prefabs, skill data system, difficulty colour coding, dynamic UI generation, feedback system, Android testing)
+- [#41](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/41) (`Feature/ice skating skill selection`) – Ice skating skill selection updates
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
 
 **Important commits:**
-- `[527be73c3e7a884d9a12c014c793c6d6727b6bf0]` — Initial Ice Skating microgame implementation (scene, judge prefabs, skill data & dynamic UI, gesture actions, Android testing)
-- `[465d1701fa8f51d048572daa84a5a16ad80b5106]` — Ice Skating integration and gameplay refinements
+- [`527be73c3e7a884d9a12c014c793c6d6727b6bf0`](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/commit/527be73c3e7a884d9a12c014c793c6d6727b6bf0) — Initial Ice Skating microgame implementation (scene, judge prefabs, skill data & dynamic UI, gesture actions, Android testing)
+- [`465d1701fa8f51d048572daa84a5a16ad80b5106`](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/commit/465d1701fa8f51d048572daa84a5a16ad80b5106) — Ice Skating integration and gameplay refinements
 
 ## Current Limitations
 - Multi-touch gesture timing sensitivity (`TwoFingerTapAction`, `TwoFingerDragAction`) differs between PC keyboard emulation (`1–4`) and physical touchscreens, requiring careful threshold tuning.
