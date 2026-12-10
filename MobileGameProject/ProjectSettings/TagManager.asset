@@ -8,14 +8,19 @@ TagManager:
   - GateFailure
   - OffPiste
   - Piste
+  - Gate
+  - Turret
+  - TargetDirection
+  - Shoot
+  - Target
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - ZoomDisplay
   - Water
   - UI
-  - 
+  - ZoomOnly
   - 
   - 
   - 
