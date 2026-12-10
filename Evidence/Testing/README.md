@@ -192,6 +192,4 @@ Combining automated NUnit unit tests with structured playtesting and Unity Profi
 ## AI-Assisted Testing or Debugging
 Use this section to note any specific prompts, test ideas, or diagnostic checks explored with AI assistance, and verify all code behaviour and Profiler/playtest outcomes directly in Unity.
 
-**Relevant evidence:**
 
-- `Evidence/Performance/`
