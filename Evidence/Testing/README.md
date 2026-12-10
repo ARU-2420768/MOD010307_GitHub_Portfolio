@@ -13,6 +13,63 @@ Testing should focus on meaningful risks, behaviours and edge cases rather than 
 
 ## Testing Overview
 
+## Manual Gameplay & Build Verification Tests
+
+Structured manual verification checks ensure the final build runs reliably across all microgames and progression systems. Each test below defines concrete player actions and observable pass conditions.
+
+### 1. Slalom Microgame
+
+| Test ID | Test Focus | Manual Player Actions | Pass Condition |
+|---|---|---|---|
+| `SL-01` | Pre-run countdown & gate lock | Launch Slalom from the main menu and observe the slope before touching movement controls. | Gates stay stationary during `"3"`, `"2"`, `"1"`, `"GO!!!"`; downward scrolling starts only after `"GO!!!"` completes. |
+| `SL-02` | Gate pass scoring & streaming | Steer the skier cleanly through consecutive gates for a full run. | Passing each gate increments the score/gate counter; passed slices despawn cleanly above the camera without stalling or off-screen gate clipping. |
+| `SL-03` | Off-piste slowdown & vibration | Steer off the main piste into the outer slowdown zone, hold briefly, then steer back onto the piste. | Movement speed drops immediately off-piste and triggers haptic feedback once without stacking; returning to the piste restores normal speed and stops vibration. |
+| `SL-04` | Run completion & transition | Complete the timed/distance run until the finish state triggers. | Gameplay stops cleanly, final score and earned medal display on the end screen, and returning to the main menu works without Console errors. |
+
+---
+
+### 2. Ice Skating Microgame
+
+| Test ID | Test Focus | Manual Player Actions | Pass Condition |
+|---|---|---|---|
+| `IS-01` | Skill selection & difficulty indicator | Open Ice Skating and select routines/skills across different difficulty levels before starting. | Selected skill updates the dynamic UI correctly, and difficulty colour coding matches the chosen skill tier. |
+| `IS-02` | Gesture / action input execution | Perform the required touch gestures or editor inputs during the routine prompts. | Valid inputs register on time and trigger the skater's routine response; mistimed or invalid inputs register cleanly without freezing input handling. |
+| `IS-03` | Judge scoring & feedback display | Complete a full routine with a mix of successful and missed actions. | Judge score feedback updates dynamically after actions and sums accurately into the final routine score. |
+| `IS-04` | Android / build UI & lifecycle check | Run the routine on a target Android build (or Device Simulator portrait/landscape aspect) and finish a session. | Dynamic UI elements stay within safe screen bounds without overlap, and the session transitions cleanly to results. |
+
+---
+
+### 3. Curling Microgame
+
+| Test ID | Test Focus | Manual Player Actions | Pass Condition |
+|---|---|---|---|
+| `CU-01` | Aiming & stone launch | Aim toward the house and launch a stone using touch/drag or directional controls. | Stone releases smoothly along the aimed trajectory and decelerates naturally across the ice without clipping through boundaries. |
+| `CU-02` | Multi-stone collision & house scoring | Launch multiple stones so they collide and come to rest inside and outside the scoring rings. | Collisions transfer momentum realistically; only stones resting within valid scoring rings contribute to the round score. |
+| `CU-03` | End / round progression | Play through all stones in an end/round until the final stone stops moving. | Round state advances only after all active stones come to rest, displaying accurate round totals before the next round or end-of-game summary. |
+
+---
+
+### 4. Shooting Microgame
+
+| Test ID | Test Focus | Manual Player Actions | Pass Condition |
+|---|---|---|---|
+| `SH-01` | Aiming controls & scope zoom | Move the aim reticle using the mobile directional buttons and toggle the scope zoom control. | Reticle moves smoothly within bounds; toggling zoom magnifies the view and adjusts aim precision without UI clipping. |
+| `SH-02` | Wind indicator & shot compensation | Observe the wind indicator and fire shots both with and without compensating for wind offset. | Shot trajectory reflects the active wind direction/strength rather than ignoring wind values. |
+| `SH-03` | Raycast hit detection & visual feedback | Fire at active targets and deliberately miss into the background. | Direct target hits trigger visual hit feedback and increment the score; misses register without awarding points or throwing null-reference errors. |
+| `SH-04` | Session completion & medal award | Finish a complete shooting round and inspect the end-of-game summary. | Firing locks when the round ends, final score matches total hits, and the corresponding medal tier is awarded. |
+
+---
+
+### 5. Medal Manager & Cross-Scene Progression
+
+| Test ID | Test Focus | Manual Player Actions | Pass Condition |
+|---|---|---|---|
+| `MM-01` | Threshold accuracy across tiers | Complete microgame runs with scores below Bronze, between Bronze–Silver, between Silver–Gold, and above Gold thresholds. | Each run awards the exact medal tier defined by its `ScriptableObject` score thresholds. |
+| `MM-02` | Cross-scene persistence to Main Menu | Earn a medal in any microgame, return to the main menu, and inspect the game selection cards/badges. | The earned medal icon/status persists across the scene transition and displays accurately on the main menu. |
+| `MM-03` | Non-regressing best-medal rule | Earn a Gold (or Silver) medal in a microgame, then replay the same microgame and finish with a lower score (Bronze or no medal). | The end screen reflects the current run's score, while `MedalManager` preserves the higher Gold/Silver medal on the main menu without downgrading it. |
+| `MM-04` | Independent tracking across all 4 games | Earn different medal tiers across Slalom, Ice Skating, Curling, and Shooting within one build session. | Each microgame stores and displays its own best medal independently without overwriting another microgame's record. |
+
+
 | Microgame / System | Test Focus | Technique Used | Result |
 |---|---|---|---|
 | Slalom (`MoveGates`, `StartTimer` / `CountdownCoroutine`) | Countdown sequence (`"3"`, `"2"`, `"1"`, `"GO!!!"`), `countdownText` null guard, and `isTimerStarted` gating before gate scrolling | Structured playtesting & Unity Console / state inspection | Passed — gates stay stationary until countdown completes and `isTimerStarted` becomes `true`; missing text falls back cleanly to `Phase.Playing` |
