@@ -54,7 +54,7 @@ Structured manual verification checks ensure the final build runs reliably acros
 
 | Test ID | Test Focus | Manual Player Actions | Pass Condition |
 |---|---|---|---|
-| `SH-01` | Aiming controls & scope zoom | Move the aim reticle using the mobile directional buttons and toggle the scope zoom control. | Reticle moves smoothly within bounds; toggling zoom magnifies the view and adjusts aim precision without UI clipping. |
+| `SH-01` | Aiming controls & scope zoom | Move the aim reticle using the mobile directional buttons and toggle the scope zoom control. | Reticle moves smoothly within bounds; zoom magnifies the view and adjusts aim precision without UI clipping. Zoom display area not shown in zoom window |
 | `SH-02` | Wind indicator & shot compensation | Observe the wind indicator and fire shots both with and without compensating for wind offset. | Shot trajectory reflects the active wind direction/strength rather than ignoring wind values. |
 | `SH-03` | Raycast hit detection & visual feedback | Fire at active targets and deliberately miss into the background. | Direct target hits trigger visual hit feedback and increment the score; misses register without awarding points or throwing null-reference errors. |
 | `SH-04` | Session completion & medal award | Finish a complete shooting round and inspect the end-of-game summary. | Firing locks when the round ends, final score matches total hits, and the corresponding medal tier is awarded. |
