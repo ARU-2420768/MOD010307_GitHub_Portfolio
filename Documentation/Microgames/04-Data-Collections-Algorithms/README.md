@@ -98,10 +98,10 @@ Tested Curling across play sessions and NUnit EditMode unit tests (`CurlingGameT
 **Relevant feature branch:** `feature/CurlingGame` 
 
 **Relevant pull requests:**
-- `#5` (`Feature/progression`) – Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
-- `#7` (`feature/GameConfiguration`) – Game configuration system (`ScriptableObject` profiles)
-- `#8` (`Feature/UnitTesting`) – Unit tests for data assets and assembly definition
-- `#42` (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
+- [#5](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/5) (`Feature/progression`) – Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
+- [#7](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/7) (`feature/GameConfiguration`) – Game configuration system (`ScriptableObject` profiles)
+- [#8](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/8) (`Feature/UnitTesting`) – Unit tests for data assets and assembly definition
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
 **Important commits:**
 - `[a331da8f64585837c327b37daf5433cb844b0ec8]` — Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
