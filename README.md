@@ -195,12 +195,12 @@ See [Framework documentation](Documentation/Framework.md).
 The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
 
 ### Key framework components
-
+MobileGameProject/Assets/Scripts/MicroGames/MainMenu
 | Component | Purpose | Key files |
 |-----------|---------|-----------|
 | Countdown timer | Reusable pre-game countdown | [`MicrogameSession.cs`](MobileGameProject/Assets/Scripts/Framework/Core/MicrogameSession.cs) |
 | Scene navigation | Multi-microgame menu loading | [`SceneNavigator.cs`](MobileGameProject/Assets/Scripts/Framework/Core/SceneNavigator.cs) |
-| Progression / medals | Bronze/Silver/Gold awards via ScriptableObject thresholds | [`MedalManager.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs), [`MedalThreshold.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MedalThreshold.cs), [`MedalDisplay.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs), [`MainMenuController.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MainMenuController.cs), [`EventResult.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs) |
+| Progression / medals | Bronze/Silver/Gold awards via ScriptableObject thresholds | [`MedalManager.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs), [`MedalDisplay.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs), [`MainMenuController.cs`](MobileGameProject/Assets/Scripts/MicroGames/MainMenu/MainMenuController.cs), [`EventResult.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs) |
 | Input abstraction | Overridable pointer / directional / button handlers | [`MicrogameBehaviour.cs`](MobileGameProject/Assets/Scripts/MicroGames/Framework/Core/MicrogameBehaviour.cs) (`OnPointerPressed`, `OnDirectionalInput`, `OnButtonTap`, `OnStopMovement`) |
 | Game configuration | Data-driven controls, movement and game info | [`GameConfigurationData.cs`](MobileGameProject/Assets/Scripts/MicroGames/Framework/Game%20Configuration/GameConfigurationData.cs), [`InputProfileData.cs`](MobileGameProject/Assets/Scripts/MicroGames/Framework/Input/InputProfileData.cs), [`MovementProfileData.cs`](MobileGameProject/Assets/Scripts/MicroGames/Framework/Movement/MovementProfileData.cs), [`MedalThresholdsData.cs`](MobileGameProject/Assets/Scripts/Framework/Progression/MedalThresholdsData.cs), [`GameFeedbackData.cs`](MobileGameProject/Assets/Scripts/Framework/UI/GameFeedbackData.cs)|
 | Feedback system | Configurable success/failure messages | [`GameFeedbackData.cs`](MobileGameProject/Assets/Scripts/Framework/UI/GameFeedbackData.cs) |
