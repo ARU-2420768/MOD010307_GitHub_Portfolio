@@ -1,0 +1,46 @@
+# Testing and Debugging
+
+## Overview
+
+This document outlines the automated unit tests, manual play/editor verification, debugging practices, and known issues across `MobileGameProject` (Unity 6.3, C#), supporting **LO4 – Testing, Debugging and Iterative Development**[cite: 1, 2].
+
+---
+
+## Automated Unit Tests (`Assets/Tests/Editmode/Unit/`)
+
+NUnit EditMode test suites verify core framework types, flag combinations, and movement/clamping maths without requiring a full play-mode scene run[cite: 1, 2].
+
+| Test Suite | File | What It Verifies |
+|---|---|---|
+| `InputProfileTests` | `Assets/Tests/Editmode/Unit/InputProfileTests.cs` | Bitwise `[Flags]` behaviour on `InputMode` (`None`, `Click`, `DoubleClick`, `Drag`, `DragRelease`, `TwoFingerDrag`, `TwoFingerTap`), single vs. combined flags (`HasFlag`), flag isolation, and game profile combinations (such as Slalom `Drag`, Shooting `Click \| Drag`, Curling `Drag \| DragRelease`, and two-finger mobile inputs) |
+| `MedalTests` | `Assets/Tests/Editmode/Unit/MedalTests.cs` | `MedalType` enum values and ordering (`Gold = 3 > Silver = 2 > Bronze = 1 > Unranked = 0`), enum count (`4`), equality/inequality checks, and presence of all four medal values |
+| `MovementProfileTests` | `Assets/Tests/Editmode/Unit/MovementProfileTests.cs` | `Mathf.Clamp` behaviour at min, max, and in-range values for X and Y, relative min/max bound calculation (`originalPosition.x + minX/maxX`, `originalPosition.y + minY/maxY`), horizontal/vertical axis locking (`min`/`max` equal to `0f`), and positive acceleration / ordered bound checks[cite: 1, 2] |
+
+---
+
+## Manual & Play-Mode Verification
+
+### Framework & Navigation
+- **`MicrogameSession`:** Verify `Ready` -> `Playing` -> `Result` phase transitions, countdown text sequence (`"3"`, `"2"`, `"1"`, `"GO!!!"`), timer expiry (`Finish(false)`), win completion (`Finish(true)`), and `playArea` / `playArea3D` activation and null guards
+- **`SceneNavigator` & `GameInformationDisplay`:** Verify scene loading from `MainMenu` (`Slalom`, `Shooting`, `SkiJump`, `Curling`, `IceSkating`, `PracticeTap`), `gameHeadingText` / `gameReadyText` binding from `GameConfigurationData`, and `SuccessFeedback()` / `FailureFeedback()` updating `feedbackText` from `GameConfigurationData.gameFeedbackData`
+- **`MedalManager` & `MainMenuController`:** Verify `DontDestroyOnLoad` singleton persistence, `AwardMedal` preventing medal downgrades (`GetMedal(eventName) > medal`), and `MainMenuController` updating medal images and labels (`1`, `2`, `3`, `U`)[cite: 1, 2]
+
+### Microgames
+- **Slalom (`Microgames/01-Movement-Control/README.md`):** Verify initial gate spawning (`InitialiseFirstNewGates()` looping `i < 6` against the 9-entry `Kitzbuhel_Gates` array), downward movement via `Vector3.down` and `Time.deltaTime`, gate destruction/replacement (`CreateNewGate()` re-enabled in `featureIceSkatingGame`), `PlayerController` profile-driven movement (`Mathf.Lerp` + clamped X/Y bounds + `InputMode` checks + `OnPointerPressed()`), gate speed scaling/reset, score/progress/feedback UI, and medal/win completion
+- **Shooting (`Microgames/03-Timing-State-Logic/README.md`):** Verify `OnPointerPressed()` -> `ShotFired()`, progress/feedback UI updates, `CalculateMedal()`, `MedalManager.Instance.AwardMedal(...)`, and `Win()`
+- **Ice Skating & Skill Grid (`Microgames/03-Timing-State-Logic/README.md`):** Verify `SceneNavigator.OpenIceSkatingGame()` (`"IceSkating"`), `IceSkatingGame` (`OnPointerPressed()` -> `ShotFired()`, `CalculateMedal()`, `CheckForCompletion()`, `Win()`), and `SkillManager` generating a `3x3` skill grid from `SkatingSkill` assets, applying `DifficultyColours.Colours` (`Dictionary<Difficulty, Color32>`), sizing `Jump`/`Spin`/`Twist`/`Artistic` bars via `SetSizeWithCurrentAnchors`, and setting `SkillName` text[cite: 1, 2]
+
+---
+
+## Known Issues & Follow-Up Actions
+
+- **`SlalomGame.CreateNewGate()` & Initial Gates:** `Kitzbuhel_Gates` has 9 entries in `Awake()` while `InitialiseFirstNewGates()` loops `i < 6` (`gateNumber` reaches `6` before `CreateNewGate()` wraps with `% Kitzbuhel_Gates.Length`); `MoveGates` and `GateScript` `OnTriggerEnter2D` do not yet filter by player collider; `MoveGates` switches on `gameObject.name` (including `(Clone)`) and increments `game.score` directly on `SGate_Fast(Clone)` without calling `GatePassed()` or `CheckForCompletion()`; and `RemoveGate.Start()` still contains an unused `BoxCollider2D` local variable
+- **`PlayerController` & `MovementProfileData`:** `HandleMovement()` accesses `gameConfigData.movementProfile` and `mainCamera` without null checks, `deceleration` and `useSmoothing` on `MovementProfileData` are not yet applied, and non-click `InputMode` handlers (`HandleDoubleClick`, `HandleDrag`, `HandleDragAndRelease`, `HandleTwoFingerTap`, `HandleTwoFingerDrag`) are currently stubbed
+- **`GameInformationDisplay`, `SkillManager`, `GradingFrameController` & `CalculateMedal()`:** `GameInformationDisplay.Start()` does not null-check `gameConfig` or TMP fields, `SuccessFeedback()` and `FailureFeedback()` do not null-check `feedbackText`, `gameConfig`, or `gameConfig.gameFeedbackData` and do not apply `successColour` / `failureColour`, `SkillManager.Start()` loops `columns * rows` (`9`) and indexes `skills[i]` without null/length guards, `GradingFrameController` is an empty skeleton, and `CalculateMedal()` in `SlalomGame`, `ShootingGame`, and `IceSkatingGame` does not null-check `thresholds`
+- **Progression Persistence & Replay Reset:** `MedalManager` stores medals in memory for the current session only, and microgame score/progress/state resets across replays and full ice-skating/shooting gameplay loops need further implementation and verification[cite: 1, 2]
+
+---
+
+## Supporting Evidence
+
+Store test screenshots, EditMode/PlayMode test runner logs, and screen recordings in `Evidence/Testing/` and link relevant PRs and commits in the microgame READMEs[cite: 1, 2].
