@@ -103,12 +103,6 @@ Tested Curling across play sessions and NUnit EditMode unit tests (`CurlingGameT
 - [#8](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/8) (`Feature/UnitTesting`) – Unit tests for data assets and assembly definition
 - [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Gameplay and feedback refinements
 
-**Important commits:**
-- `[a331da8f64585837c327b37daf5433cb844b0ec8]` — Progression / medal framework (dictionaries, `ScriptableObject` thresholds)
-- `[5232e36f6f138f6b899e96814c5f543ecdf01590]` — Game configuration system (`ScriptableObject` profiles)
-- `[55bdf9b8b7c19416d56d8706a09686cfc97ea25b]` — NUnit tests
-- `[95960bd15fc9452e1acc04a8beea7a43afe63d89]` — Gameplay and feedback refinements
-
 
 ## Current Limitations
 - Automated test coverage focuses on EditMode configuration/data validation (`CurlingGameTests`, `MedalTests`); PlayMode tests covering full stone physics trajectories, boundary fouls, and multi-stone house scoring can be expanded further.
