@@ -71,29 +71,28 @@ namespace MicrogameCourse.Framework
         // Tap
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
-            Debug.Log($"1 Key Pressed This Frame");
-            Debug.Log($"Game Reference: {game}");
+            Debug.Log("1 Key Pressed This Frame");
             game?.OnPointerPressed();
         }
 
         // Swipe
         if (Keyboard.current.digit2Key.wasPressedThisFrame)
         {
-            Debug.Log($"2 Key Pressed This Frame");
+            Debug.Log("2 Key Pressed This Frame");
             game?.OnDragRelease(Vector2.zero);
         }
 
         // Two Finger Tap
         if (Keyboard.current.digit3Key.wasPressedThisFrame)
         {
-            Debug.Log($"3 Key Pressed This Frame");
+            Debug.Log("3 Key Pressed This Frame");
             game?.OnTwoFingerTap();
         }
 
         // Two Finger Swipe
         if (Keyboard.current.digit4Key.wasPressedThisFrame)
         {
-            Debug.Log($"4 Key Pressed This Frame");
+            Debug.Log("4 Key Pressed This Frame");
             game?.OnTwoFingerDrag(Vector2.zero);
         }
     }

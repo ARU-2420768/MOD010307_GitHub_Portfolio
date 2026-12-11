@@ -24,6 +24,7 @@ namespace MicrogameCourse.Microgames
         [SerializeField] private Image targetImage;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
+        [SerializeField] private TextMeshProUGUI resultText;
         [SerializeField] private GameObject playArea3D;
         [SerializeField] private GameObject bulletHole;
         [SerializeField] private GameObject HitIndicatorPlate;
@@ -206,6 +207,7 @@ namespace MicrogameCourse.Microgames
             if (shotsFired >= maxShotsAllowed) 
             {
                 MedalType medal = CalculateMedal();
+                resultText.text = $"Medal awarded: {medal.ToString()} ";
                 Debug.Log($"Medal: {medal}");
                 MedalManager.Instance.AwardMedal(gameName, medal);
                 Win();

@@ -745,6 +745,7 @@ MonoBehaviour:
   playArea3D: {fileID: 923422357}
   progressText: {fileID: 1961679114}
   feedbackText: {fileID: 46696581}
+  resultText: {fileID: 58827554}
   stone: {fileID: 0}
   ghostStone: {fileID: 0}
   whiteCircle: {fileID: 323084525}

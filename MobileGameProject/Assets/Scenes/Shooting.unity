@@ -1780,6 +1780,7 @@ MonoBehaviour:
   targetImage: {fileID: 0}
   progressText: {fileID: 1961679114}
   feedbackText: {fileID: 46696581}
+  resultText: {fileID: 58827554}
   playArea3D: {fileID: 1617815240}
   bulletHole: {fileID: 1874675342722337093, guid: 97b7203ef9022224a9ab56b603301afa, type: 3}
   HitIndicatorPlate: {fileID: 6933870590070023008, guid: 76ef8505aedacd14386cf6959088169b, type: 3}

@@ -22,6 +22,7 @@ namespace MicrogameCourse.Microgames
         [SerializeField] private GameObject playArea3D;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
+        [SerializeField] private TextMeshProUGUI resultText;
         [SerializeField] private StoneManager stone;
         [SerializeField] private StoneManager ghostStone;
         [SerializeField] private GameObject whiteCircle;
@@ -85,16 +86,9 @@ namespace MicrogameCourse.Microgames
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         private void Start()
         {
-            //stones.Add(stone);
-
-            //stone.OnStoneStopped += HandleStoneStopped;
-            //ghostStone.OnStoneStopped += HandleStoneStopped;
-
             playerTurn = UnityEngine.Random.Range(1, 3);
             UpdatePlayerTurn();
             StartNewStone();
-            //arrowHead.transform.localPosition = aimLine.transform.localPosition + aimLine.GetPosition(1) + new Vector3(0,0,-1);
-
         }
 
         public void StartNewStone()
@@ -112,9 +106,6 @@ namespace MicrogameCourse.Microgames
 
         private void HandleStoneStopped()
         {
-
-            Debug.Log($"Stone Stopped");
-            //Debug.Log($"Main Stone Final Location: {stone.transform.localPosition}");
             stone.IsAbleToPlay = false;
             UpdateScoresAndTurn();
             if(stones.Count < totalShots)
@@ -127,16 +118,19 @@ namespace MicrogameCourse.Microgames
             }
         }
 
+//             resultText.text = $"Medal awarded: {medal.ToString()} ";
+
+
         private void EndGame()
         {
             List<StoneManager> sortedStones = calculateScore.SortStones(stones);
             int teamID = calculateScore.WinningTeam(sortedStones[0]);
             progressText.text = $"Game Over - Player {teamID} Won!";
             MedalType medal = CalculateMedal();
+            resultText.text = $"Medal awarded: {medal.ToString()} ";
             MedalManager.Instance.AwardMedal(gameName, medal);
             Debug.Log("End Game");
             Win();
-            //base.IsRunning = false;
         }
 
         private MedalType CalculateMedal()
@@ -182,77 +176,8 @@ namespace MicrogameCourse.Microgames
 
         }
 
-        public void StartSimulation()
-        {
-            //ghostStone.transform.localPosition = stoneStartPosition;
-            Vector3 vectorForce = new Vector3(0f, 4f, 0f);
-            
-            Vector3 predictedEnd = PredictEndPosition(vectorForce);
-            Debug.Log($"Predicted End Local Pos: {predictedEnd}");
-
-            //stone.Launch(vectorForce);
-            //ghostStone.Launch(vectorForce);
-
-        }
 
 
-        private Vector3 PredictEndPosition(Vector3 impulse)
-        {
-            // Control unity physics
-            previousMode = Physics.simulationMode;
-            Physics.simulationMode = SimulationMode.Script;
-
-            // save isKinematic of main stone to true - store old value
-            // this is to stop the stone moving while we are simulating physics
-            bool wasKinematic = stone.rb.isKinematic;
-            stone.rb.isKinematic = true;
-
-            // move ghost stone to start position
-            ghostStone.rb.isKinematic = false;
-            ghostStone.rb.linearVelocity = Vector3.zero;
-            ghostStone.rb.angularVelocity = Vector3.zero;
-            ghostStone.transform.localPosition = stoneStartPosition;
-            Physics.SyncTransforms();
-
-            // Apply impulse and step once so linearVelocity is > 0 before entering the while loop
-            ghostStone.rb.AddForce(impulse, ForceMode.Impulse);
-            Physics.Simulate(Time.fixedDeltaTime);
-
-            float t = 0f;
-            int steps = 0;
-            float stopThreshold = 0.3f;
-
-
-            //  loop through physics simulation until max time, max steps and the stopthreshold has been reached
-            while(t < predictionMaxTime && steps < predictionMaxSteps && ghostStone.rb.linearVelocity.magnitude > stopThreshold)
-            {
-                Physics.Simulate(Time.fixedDeltaTime);
-                t += Time.fixedDeltaTime;
-                steps ++;
-            }
-
-            Vector3 end = ghostStone.transform.localPosition;
-            Debug.Log($"Ghost Position final rest: {end} (after {steps} steps)");
-
-            ghostStone.rb.linearVelocity = Vector3.zero;
-            ghostStone.rb.angularVelocity = Vector3.zero;
-            ghostStone.rb.isKinematic = true;
-
-            stone.rb.isKinematic = wasKinematic;
-
-            // return physics control to unity
-            Physics.simulationMode = previousMode;
-            return end;
-        }
-
-
-
-        // Update is called once per frame
-        void Update()
-        {
-
-            
-        }
 
 
 
@@ -267,7 +192,6 @@ namespace MicrogameCourse.Microgames
             dragCurrentPosition = dragStartPosition;
 
             isDragging = true;
-            Debug.Log("Dragging started for stone: " + stone.name);
         }
 
 
@@ -323,89 +247,6 @@ namespace MicrogameCourse.Microgames
 
         }
 
-        private void OnDrag12(Vector2 position)
-        {
-
-            Debug.Log("=== DRAG UPDATE ===");
-
-        Debug.Log($"dragStartPosition: {dragStartPosition}");
-
-Debug.Log($"dragCurrentPosition: {dragCurrentPosition}");
-
-            if(!hasGameStarted)
-                return;
-            if (!isDragging)
-                return;
-
-
-
-
-            dragCurrentPosition = position;
-
-
-            Vector2 dragVector = dragStartPosition - dragCurrentPosition;
-
-
-Debug.Log($"Raw Drag Vector: {dragVector}");
-
-Debug.Log($"Raw Magnitude: {dragVector.magnitude}");
-
-            Color c = (dragVector.magnitude <= 160f)? Color.green: Color.red;
-
-            aimLine.startColor = c;
-            aimLine.endColor = c;
-
-            // Stop the stone being aimed down the screen - 
-            dragVector.y = Mathf.Max(0f, dragVector.y);
-Debug.Log($"Clamped Drag Vector: {dragVector}");
-            // Match your real launch:
-            Vector2 launchForce2D = dragVector * 0.05f;
-
-Debug.Log($"Launch Force 2D: {launchForce2D}");
-
-Debug.Log($"Launch Force Magnitude: {launchForce2D.magnitude}");
-            // Convert to X-Y plane impulse (Z = 0)
-            Vector3 impulse = new Vector3(launchForce2D.x, launchForce2D.y, 0f);
-
-Debug.Log($"Impulse: {impulse}");
-            Vector3 start = stone.transform.position;
-Debug.Log(
-    $"Stone Position: {stone.transform.position}");
-    
-Debug.Log(
-    $"AimLine Position: {aimLine.transform.position}");
-
-Vector3 startPosition = stone.transform.position;
-
-Vector3 end = startPosition + impulse;
-
-aimLine.positionCount = 2;
-
-aimLine.SetPosition(0, startPosition);
-aimLine.SetPosition(1, end);
-
-            //aimLine.SetPosition(1, impulse);
-            arrowHead.transform.localPosition = aimLine.transform.localPosition + aimLine.GetPosition(1) + new Vector3(0,0,-1);
-
-Debug.Log(
-    $"AimLine P0: {aimLine.GetPosition(0)}");
-
-Debug.Log(
-    $"AimLine P1 Before: {aimLine.GetPosition(1)}");
-
-            // make the arrowHead point in the same direction as the aimline
-            Vector3 direction = (aimLine.GetPosition(1) - aimLine.GetPosition(0)).normalized;
-            arrowHead.transform.up = direction;
-
-            //Vector3 predictedEnd = PredictEndPosition(impulse);
-
-            //predictionMarker.SetActive(true);
-            //predictionMarker.transform.localPosition = predictedEnd;
-
-            //aimLine.positionCount = 2;
-            //aimLine.SetPosition(0, start);
-            //aimLine.SetPosition(1, predictedEnd);
-        }
         public override void OnDragRelease(Vector2 position)
         {
             Debug.Log("Curling Game OnDrag Release");
@@ -429,8 +270,6 @@ Debug.Log(
                     // Apply the smoothed magnitude back to the original drag direction
                     //dragVector = dragVector.normalized * effectiveMagnitude;
                 }
-
-
 
             // Must match OnDrag
             Vector2 launchForce2D = dragVector * 0.05f;

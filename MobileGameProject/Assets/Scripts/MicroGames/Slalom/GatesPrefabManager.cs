@@ -28,6 +28,7 @@ namespace MicrogameCourse.Microgames
 
         private SlalomGame game;
         private int biasDirection = 1;
+        private float offsetSpawnY = -0.1f;
 
         private void Awake()
         {
@@ -37,23 +38,25 @@ namespace MicrogameCourse.Microgames
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         private void Start()
         {
+
             // Create Start Game
             CreateSpecificGateFromPrefab(gatesPrefabsSSS);
             CreateSpecificGateFromPrefab(gatesPrefabsSSS);
 
             // Generate 60 new gates
-            for(int i = 0; i < 60; i++){
+            for(int i = 0; i < 9; i++){
                 CreateNewGateFromPrefab();
             }
-
-
-
+            game.lastGateSpawnLocation += new Vector3(0f, -offsetSpawnY, 0f);
         }
 
         private void CreateSpecificGateFromPrefab(GateDefinition gatePrefabDefinition)
         {
             // The initial gates should be generated so the game doesn't start on a turn
             GameObject gate = Instantiate(gatePrefabDefinition.prefab, playArea);
+            
+            PrefabManager gatePrefabManager = gate.GetComponent<PrefabManager>();
+            AttachGateExitListener(gatePrefabManager);
 
             int direction = Random.value < 0.5f ? -1 : 1;
             float yRotation = direction == 1 ? 0f : 180f;
@@ -64,7 +67,18 @@ namespace MicrogameCourse.Microgames
             gate.transform.localRotation = Quaternion.Euler(0f, yRotation, 0f);
 
             float horizontalShift = (gatePrefabDefinition.nextOffset * laneWidth * direction);
-            game.lastGateSpawnLocation += new Vector3(horizontalShift,-0.1f,0f);
+            game.lastGateSpawnLocation += new Vector3(horizontalShift,offsetSpawnY,0f);
+        }
+
+        private void AttachGateExitListener(PrefabManager gatePrefabManager)
+        {
+            gatePrefabManager.OnGateExitedTop += HandleGateExitedTop;
+        }
+
+        private void HandleGateExitedTop(PrefabManager exitedGate)
+        {
+            offsetSpawnY = 0f;
+            CreateNewGateFromPrefab();
         }
 
         private void CreateNewGateFromPrefab()
@@ -121,6 +135,10 @@ namespace MicrogameCourse.Microgames
                 float yRotation = direction == 1 ? 0f : 180f;
 
                 GameObject gate = Instantiate(selectedGate.prefab, playArea);
+
+                PrefabManager gatePrefabManager = gate.GetComponent<PrefabManager>();
+                AttachGateExitListener(gatePrefabManager);
+
                 gate.transform.localPosition = game.lastGateSpawnLocation;
                 gate.transform.localRotation = Quaternion.Euler(0f, yRotation, 0f);
                 foreach(var g in gate.GetComponentsInChildren<GateSuccess>())
@@ -131,7 +149,7 @@ namespace MicrogameCourse.Microgames
 
                 //Debug.Log($"Spawned: {selectedGate.prefab.name}");
                 location += selectedGate.nextOffset * direction;
-                game.lastGateSpawnLocation += new Vector3(0.06f * (selectedGate.nextOffset) * direction, -0.1f, 0f);
+                game.lastGateSpawnLocation += new Vector3(0.06f * (selectedGate.nextOffset) * direction, offsetSpawnY, 0f);
 
             }
         }

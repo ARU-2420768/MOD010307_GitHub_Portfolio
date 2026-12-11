@@ -2932,6 +2932,7 @@ MonoBehaviour:
   playArea: {fileID: 1914787618}
   progressText: {fileID: 1961679114}
   feedbackText: {fileID: 46696581}
+  resultText: {fileID: 58827554}
   playArea3D: {fileID: 1898913606}
   lastGateSpawnLocation: {x: 0, y: 0.45, z: 0}
   gateMoveSpeed: 1
@@ -3711,7 +3712,7 @@ GameObject:
   - component: {fileID: 1898913608}
   - component: {fileID: 1898913609}
   m_Layer: 0
-  m_Name: PlayArea
+  m_Name: PlayAreaSlope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

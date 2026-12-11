@@ -92,10 +92,15 @@ namespace MicrogameCourse.Framework
             {
                 return;
             }
-            remainingSeconds = Mathf.Max(0f, remainingSeconds - Time.deltaTime);
+            remainingSeconds = TickDown(remainingSeconds, Time.deltaTime);
             ShowTime();
             if(remainingSeconds <= 0f) Finish(false);
 
+        }
+
+        public static float TickDown(float remainingSeconds, float deltaTime)
+        {
+            return Mathf.Max(0f, remainingSeconds - deltaTime);
         }
 
         public void Finish(bool won)

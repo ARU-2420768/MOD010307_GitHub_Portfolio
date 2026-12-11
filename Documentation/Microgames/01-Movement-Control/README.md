@@ -1,63 +1,139 @@
-# Microgame: [Title]
+# Microgame: Slalom
 
 ## Concept
-Briefly describe the game in one or two sentences.
-
-The complete game idea should normally be understandable within approximately 10–30 seconds of play.
+Slalom is a fast-paced mobile microgame in which the player steers through a procedurally streamed course of gates while managing slope speed and off-piste hazards.
 
 ## Player Action
-What does the player do?
+The player steers left and right (via touch/pointer, drag/swipe, or directional controls) to line up with gates moving along the slope while staying on piste.
 
 ## Success / Failure
-**Success condition:**  
-**Failure condition:**  
+**Success condition:** Passing through gates builds score/progress within the session window and meets or exceeds medal score thresholds on completion.  
+**Failure condition:** Missing gates or running out of time/progress without meeting the target/medal threshold results in lower or failed completion feedback, with off-piste runs slowing gate movement and triggering vibration feedback.
+
+## Location in Project
+- **Scene:** `MobileGameProject/Assets/Scenes/Slalom`
+- **Scripts:** `MobileGameProject/Assets/Scripts/MicroGames/Slalom`
+- **Shared Framework:** `MobileGameProject/Assets/Scripts/Framework`
 
 ## Main Programming Focus
 This microgame primarily demonstrates:
-- 
-
-Examples might include movement, vectors, delta time, physics, collisions, timing, Boolean logic, collections, searching or sorting.
+- Player movement, pointer/touch/button input routing, vectors, clamping, and `Time.deltaTime`
+- Procedural gate selection (`[System.Flags]` connection masks, lists, spawn biasing) and active slice streaming (`11` active slices)
+- 2D physics triggers (`OnTriggerEnter2D`), `UnityEvent` callbacks, and off-piste speed/vibration coroutines
+- Session state integration (`MicrogameSession`, `MicrogameBehaviour`, `MedalManager`)
 
 ## Student-Authored Programming
 
 | Script / File | Main Purpose |
 |---|---|
-| | |
-| | |
-| | |
+| [SlalomGame.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs) | Manages Slalom gameplay state, gate pass/slowdown handling, piste/off-piste speed and `Handheld.Vibrate()` coroutine, score/progress, and medal/completion flow |
+| [GatesPrefabManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs) & [PrefabManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/PrefabManager.cs) | Generates initial (`11` slices: `2` start + `9` procedural) and replacement gates via `OnGateExitedTop`, scrolls slices along `Vector3.up` during active timers, and destroys slices past the top boundary |
+| [GateDefinition.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateDefinition.cs) &  [GateConnection.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateConnection.cs) | Defines gate prefabs, spawn rules, and `[System.Flags]` bitwise connection compatibility |
+| [GateSuccess.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateSuccess.cs) [SlowdownTriggerManager.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlowdownTriggerManager.cs) [MoveGates.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/MoveGates.cs) [GateScript.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateScript.cs) | Filters `"Player"` 2D triggers via `UnityEvent`s, advances gate objects while `session.isTimerStarted` is active, and handles gate interactions |
+| [PlayerController.cs](../../../MobileGameProject/Assets/Scripts/Framework/Player%20Controller/PlayerController.cs) & [InputButtonController.cs](../../../MobileGameProject/Assets/Scripts/Framework/Input/InputButtonController.cs) | Routes pointer, drag-release, two-finger, and touch button inputs with `MovementProfileData` bounds clamping and interpolation |
+|[MedalManager.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs) [MedalThresholdsData.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalThresholdsData.cs)[MedalType.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalType.cs) [EventResult.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs) & [MedalDisplay.cs](../../../MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs) | Persists best medals per microgame across gameplay, stores configurable medal thresholds (`ScriptableObject`), defines medal tiers, records event results, and updates medal UI displays |
+| [MainMenuController.cs](../../../MobileGameProject/Assets/Scripts/MicroGames/MainMenu/MainMenuController.cs) | Queries `MedalManager` when the main menu loads and refreshes `MedalDisplay` badges across microgames |
+| [MicrogameSession.cs](../../../MobileGameProject/Assets/Scripts/Framework/Core/MicrogameSession.cs) | Adds countdown/timer state (`isTimerStarted`) to the microgame session flow |
 
 This code was authored by me and was not generated by generative AI.
 
 ## How the Programming Works
-Briefly explain the most important programming structures used in this microgame.
 
-Focus on how the programming creates observable game behaviour rather than describing every line of code.
+### 1. Countdown Coroutine & `isTimerStarted` Gating
+Before gates scroll, `StartTimer()` checks for a `countdownText` reference and runs `CountdownCoroutine()` to step through `"3"`, `"2"`, `"1"`, and `"GO!!!"` over `durationCountdownStep` intervals before setting `currentPhase = Phase.Playing` and `isTimerStarted = true`, allowing the player to get ready before gameplay starts:  
+https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/e52e2df01f896523c7788721e866073ba146884f/MobileGameProject/Assets/Scripts/Framework/Core/MicrogameSession.cs#L64-L87
 
-Relevant concepts may include variables and data types, methods and parameters, conditions and Boolean logic, classes and components, encapsulation, collections, loops, engine lifecycle methods, vectors, physics and events.
+### 2. Prefab Game Slices & Streaming
+Gate slices are stored as prefabs under `MobileGameProject/Assets/Scripts/MicroGames/Slalom/Prefabs` and configured via `GateDefinition` `ScriptableObject` assets:
+- **Gate prefab array:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L14
+- **Gate definition `ScriptableObject`:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateDefinition.cs#L1-L11
+- **Initial slice seeding (`11` active slices: `2` start slices + `9` procedural slices):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L39-L51
+
+To generate the next valid slice without off-screen spawns or repetitive centre placement:
+1. **Current column (`location`) tracking:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L23
+2. **Bitwise connection rules (`[System.Flags]`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/Framework/GateConnection.cs#L1-L20
+3. **Filtering compatible candidates into a `List` and confirming at least one match:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L86-L98
+4. **Outer-column bias (added after playtesting showed gates clustering near the centre):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L106-L107
+5. **Play-area boundary protection (preventing off-screen spawns when bias still left a 5% chance outside bounds):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L109-L132
+6. **Slice rotation & instantiation:**
+   - **Rotation by direction:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L135
+   - **Prefab instantiation:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L137
+7. **Updating direction and column offset from `GateDefinition`:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L151-L152
+
+Profiling showed spawning all 62 slices up front was wasteful, so slices now raise an exit event and get destroyed once they leave the top of the screen while a replacement slice is spawned:
+- **Top-exit detection & destruction (`PrefabManager`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/PrefabManager.cs#L31-L43
+- **Event subscription & replacement spawning (`GatesPrefabManager`):**
+  - https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L73-L82
+  - https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L139-L140
+
+### 3. Gameplay Triggers, Scoring & Off-Piste Haptics
+As slices scroll upward, `UnityEvent` triggers detect gate passes and off-piste zones while filtering collisions by the `"Player"` tag:
+- **Gate success trigger (`GateSuccess`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GateSuccess.cs#L15
+- **Off-piste slowdown trigger (`SlowdownTriggerManager`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlowdownTriggerManager.cs#L7-L15
+- **Binding trigger events onto spawned slice children (`GatesPrefabManager`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/GatesPrefabManager.cs#L144-L148
+- **Evaluating gate pass/miss tags on trigger (`SlalomGame`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L70-L75
+- **Updating score and checking completion (`SlalomGame`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/13273ca24aa18678ea45c905193d331ea7944d01/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L112-L131
+
+When the player enters or exits an off-piste zone, `SlalomGame` updates slope speed and runs a non-blocking coroutine for haptic feedback across frames:
+1. **Checking trigger tag to determine piste vs. off-piste state:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L77-L81
+2. **Entering off-piste (guarding against duplicate coroutines, setting `isOffPiste = true`, and starting vibration):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L93-L101
+3. **Multi-frame haptic vibration coroutine (`Handheld.Vibrate()`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L103-L110
+4. **Returning to piste (stopping the coroutine and resetting `isOffPiste = false`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L82-L91
+
+### 4. Player Controller & Input Routing
+Each microgame declares its supported control modes via `[System.Flags]` (`InputMode`) in its `ScriptableObject` configuration, allowing the shared `PlayerController` to route inputs consistently:
+- **Declaring supported input flags in Slalom configuration:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L17-L19
+- **Per-frame input dispatch in `PlayerController.Update()`:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/Framework/Player%20Controller/PlayerController.cs#L43-L64
+- **Checking whether the active microgame supports an `InputMode` flag:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/Framework/Player%20Controller/PlayerController.cs#L140
+- **Editor keyboard fallback & virtual game overrides for testing:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/Framework/Player%20Controller/PlayerController.cs#L48-L50
+
+### 5. Medal Manager & End-Game Evaluation
+Each microgame references a `ScriptableObject` configuration containing its `MedalThresholdsData` asset, which is loaded in `Awake()` and evaluated at the end of the run:
+- **Loading microgame configuration & medal thresholds in `SlalomGame.Awake()`:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/c8526e7dd15193f0e1d25fe10753db6c1596e0a2/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L42-L46
+- **Medal tiers (`MedalType`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalType.cs#L7
+- **Per-microgame threshold `ScriptableObject` (`MedalThresholdsData`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalThresholdsData.cs#L3-L10
+- **Persistent `MedalManager` across scenes:** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalManager.cs#L21
+- **Stored event medal result (`EventResult`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/EventResult.cs#L3-L13
+- **UI medal badge controller (`MedalDisplay`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/Framework/Progression/MedalDisplay.cs#L5-L16
+- **Main menu medal refresh on load (`MainMenuController`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/MicroGames/MainMenu/MainMenuController.cs#L15-L42
+- **Slalom completion medal evaluation (`SlalomGame`):** https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/6e24f8e96a4c1b729d8a49e82caf17cbe7e7f936/MobileGameProject/Assets/Scripts/MicroGames/Slalom/SlalomGame.cs#L133-L152
+
+Separating thresholds into `MedalThresholdsData` allows difficulty tuning without modifying C# scripts, while storing each microgame's best medal in `MedalManager` prevents a lower replay score from overwriting a higher medal already earned.
 
 ## Development Decisions
-Briefly explain one or two important programming decisions, including alternatives, limitations or trade-offs where appropriate.
+- **Streaming 11 Active Slices vs. Spawning All 62 Upfront:** Only ~11 gate slices fit the visible slope at once, so spawning `11` initially and calling `OnGateExitedTop` + `Destroy(gameObject)` on top exit reduced active clones and per-frame `PrefabManager.Update()` calls from `62` to `11`. This avoids off-screen clones at startup, while trading off runtime `Instantiate()`/`Destroy()` and `List<GateDefinition>` allocations per exited gate (a candidate for pooling in future work).
+- **Event-Driven Trigger Routing (`UnityEvent`) & `ScriptableObject` Profiles:** Raising `UnityEvent` callbacks from `GateSuccess` and `SlowdownTriggerManager` keeps gate triggers decoupled from `SlalomGame`, while `ScriptableObject` configuration assets allow input modes, movement bounds, and medal thresholds to be tuned per microgame without duplicating logic.
+- **Countdown Coroutine for Start Gating:** Adding countdown logic allowed a coroutine to control when active gameplay begins so the player has time to prepare.
+- **`[System.Flags]` vs. Enums / Arrays / Dictionaries:** Using `[System.Flags]` allowed each microgame to support multiple input/controller modes cleanly without managing separate boolean flags or duplicating controller code.
+- **Reusable Gate Slice Prefabs:** Using prefabs for game slices allowed reusable track segments controlled by `[System.Flags]` connection rules and orientation/direction settings.
+- **Data-Driven Medal Thresholds & Playtesting Balance:** Keeping per-game thresholds in `MedalThresholdsData` enabled rapid tuning; playtesting showed runs felt too short, so completion time and medal thresholds were increased to raise challenge.
 
 ## Testing
-Summarise the main testing carried out for this game.
-
-Detailed evidence should be recorded in [Testing documentation](../../Documentation/Testing.md).
+Tested Slalom across play sessions and feature branches covering countdown start, `11`-slice streaming and `OnGateExitedTop` replacement, `"Player"` trigger scoring and piste/off-piste speed/vibration behaviour, shared input routing, medal progression, and before/after profiling of the `62 -> 11` gate clone optimisation (`7.91 ms` to `5.44 ms` sampled CPU). Detailed test tables, fault logs, and supporting evidence are recorded in the testing and performance documentation.
+- [Testing Documentation](../../../Evidence/Testing/README.md)
+- [Performance Documentation](../../../Evidence/Performance/README.md)
 
 ## Development History
-**Relevant feature branch:** `feature/...`
+- **Profiling:** `Feature/profiling optimisation` (building on `Feature/slalom game`, `Feature/slalom game added sprites`, and `Feature/game feedback bug fixing`) ([#43](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/43))
+- **Feedback Bug Fixes:** `Feature/game feedback bug fixing` (building on `Feature/slalom game` and `Feature/slalom game added sprites`) ([#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42))
+- **New Sprites:** `Feature/slalom game added sprites` (building on `Feature/slalom game`) ([#39](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/39))
 
-**Relevant pull request(s):**
-- #
+**Relevant pull requests:**
+- [#3](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/3) (`Feature/slalom game`) – Initial Slalom microgame (scene, player, gates, countdown timer, physics migration from UI Canvas to 3D play area, TextMeshPro UI)
+- [#4](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/4) (`Feature/movement controls`) – Player movement controller, progress/feedback text and Android build testing
+- [#5](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/5) (`Feature/progression`) – Progression / medal framework integration (`ScriptableObject` thresholds, `MedalManager`, main-menu display)
+- [#7](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/7) (`feature/GameConfiguration`) – Data-driven game configuration system (`GameConfiguration`, `InputProfile`, `MovementProfile`)
+- [#8](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/8) (`Feature/UnitTesting`) – Unit tests for framework data assets and assembly definition (`MicrogameCourse.asmdef`)
+- [#39](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/39) (`Feature/slalom game added sprites`) – Gate triggers, `UnityEvent` wiring, piste/off-piste speed & vibration, procedural gate generation, and scroll direction update
+- [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
+- [#43](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/43) (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
 
-**Important commits:**
-- 
-- 
-
-Do not reproduce information here if it is already clearly documented in the linked pull request.
 
 ## Current Limitations
-- 
-- 
+- `PrefabManager` calls `Destroy(gameObject)` and `GatesPrefabManager.CreateNewGateFromPrefab()` allocates a `new List<GateDefinition>()` and calls `Instantiate(...)` per exited gate rather than reusing pooled objects or lists.
+- `PrefabManager.Awake()` and `GatesPrefabManager.Awake()` lack null checks on `playArea`, `session`, and `game`, and `location` is not clamped to `1..13` before `(GateConnection)(1 << (location - 1))`.
+- `MoveGates.Update()` logs `Debug.Log` every frame when `session.isTimerStarted` is active, `GateScript.SetGateColour()` retains a commented-out body, and `SlalomGame.CheckForCompletion()` checks `score > gameConfig.medalThresholds.gold`.
 
 ## Demonstration
-`Evidence/Media/...`
+[Watch Slalom Gameplay Video](../../../Evidence/Media/Slalom-Gameplay.mp4)
+

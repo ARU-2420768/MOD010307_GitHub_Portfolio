@@ -9,7 +9,7 @@ using System.Collections;
 
 namespace MicrogameCourse.Microgames
 {
-    // Created using SPT - 
+
 
     public sealed class SlalomGame : MicrogameBehaviour
     {
@@ -22,18 +22,19 @@ namespace MicrogameCourse.Microgames
         [SerializeField] private RectTransform playArea;
         [SerializeField] private TextMeshProUGUI progressText;
         [SerializeField] private TextMeshProUGUI feedbackText;
+        [SerializeField] private TextMeshProUGUI resultText;
         [SerializeField] private GameObject playArea3D;
 
         [Header("Gates Prefabs")]
-        [SerializeField] public Vector3 lastGateSpawnLocation = new Vector3(0f,0.45f,0f);
+        [SerializeField] public Vector3 lastGateSpawnLocation = new Vector3(0f, -0.3f, 0f);
         [SerializeField] public float gateMoveSpeed = 1f;
         [SerializeField] public float gateDefaultMoveSpeed = 1f;
         [SerializeField] public float gateMaxMoveSpeed = 1.5f;
         [SerializeField] public float gateMinMoveSpeed = 0.5f;
         [SerializeField] private ParticleSystem gatePassEffect;
-        
+
         private Camera mainCamera;
-        public int score,gatesCleared;
+        public int score, gatesCleared;
         private MedalThresholdsData thresholds;
         public bool IsGameRunning;
         private bool isOffPiste;
@@ -64,20 +65,20 @@ namespace MicrogameCourse.Microgames
         private void Update()
         {
             if (!IsRunning) return;
-            lastGateSpawnLocation += Mathf.Clamp(gateMoveSpeed,gateMinMoveSpeed,gateMaxMoveSpeed) * Time.deltaTime * Vector3.up;
+            //lastGateSpawnLocation += Mathf.Clamp(gateMoveSpeed,gateMinMoveSpeed,gateMaxMoveSpeed) * Time.deltaTime * Vector3.up;
         }
 
         public void GateTriggered(GameObject gate, string gateState)
         {
-            if(gateState=="GateSuccess") GatePassed(gate);
-            if(gateState=="GateFailure") GateMissed();
+            if (gateState == "GateSuccess") GatePassed(gate);
+            if (gateState == "GateFailure") GateMissed();
 
         }
 
         public void SlowdownTriggered(string areaState)
         {
-            if(areaState=="Piste") Piste();
-            if(areaState=="OffPiste") OffPiste();
+            if (areaState == "Piste") Piste();
+            if (areaState == "OffPiste") OffPiste();
         }
         public void Piste()
         {
@@ -110,13 +111,13 @@ namespace MicrogameCourse.Microgames
         }
 
         public void GateMissed()
-        {            
+        {
             UpdateProgress();
             CheckForCompletion();
         }
         public void GatePassed(GameObject gate)
         {
-            
+
             gatesCleared++;
 
             if (gatePassEffect != null)
@@ -132,9 +133,10 @@ namespace MicrogameCourse.Microgames
 
         private void CheckForCompletion()
         {
-            if (score > gameConfig.medalThresholds.gold) 
+            if (score > gameConfig.medalThresholds.gold)
             {
                 MedalType medal = CalculateMedal();
+                resultText.text = $"Medal awarded: {medal.ToString()} ";
                 MedalManager.Instance.AwardMedal(gameName, medal);
                 Win();
             }
@@ -142,29 +144,29 @@ namespace MicrogameCourse.Microgames
 
         private MedalType CalculateMedal()
         {
-            if(score >= thresholds.gold)
+            if (score >= thresholds.gold)
                 return MedalType.Gold;
-            if(score >= thresholds.silver)
+            if (score >= thresholds.silver)
                 return MedalType.Silver;
-            if(score >= thresholds.bronze)
+            if (score >= thresholds.bronze)
                 return MedalType.Bronze;
             return MedalType.Unranked;
         }
 
         private int CalculateTargetMedal()
         {
-            if(score >= thresholds.silver)
+            if (score >= thresholds.silver)
                 return thresholds.gold;
-            if(score >= thresholds.bronze)
+            if (score >= thresholds.bronze)
                 return thresholds.silver;
             return thresholds.bronze;
         }
 
         private MedalType CalculateTargetMedalType()
         {
-            if(score >= thresholds.silver)
+            if (score >= thresholds.silver)
                 return MedalType.Gold;
-            if(score >= thresholds.bronze)
+            if (score >= thresholds.bronze)
                 return MedalType.Silver;
             return MedalType.Bronze;
         }
