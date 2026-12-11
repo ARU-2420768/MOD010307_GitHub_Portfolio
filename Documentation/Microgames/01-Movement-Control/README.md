@@ -128,10 +128,6 @@ Tested Slalom across play sessions and feature branches covering countdown start
 - [#42](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/42) (`Feature/game feedback bug fixing`) – Input, session, and gameplay refinements
 - [#43](https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/pull/43) (`Feature/profiling optimisation`) – Slalom `62 -> 11` active gate slice streaming and profiler comparison
 
-**Important commits:**
-- `c8526e7dd15193f0e1d25fe10753db6c1596e0a2` — Slalom gate streaming optimisation (`11` active slices + `OnGateExitedTop` replacement)
-- `236f79894700306c74214b2ba132a77afea200b9` — Slalom triggers, off-piste vibration, and input/session fixes
-
 
 ## Current Limitations
 - `PrefabManager` calls `Destroy(gameObject)` and `GatesPrefabManager.CreateNewGateFromPrefab()` allocates a `new List<GateDefinition>()` and calls `Instantiate(...)` per exited gate rather than reusing pooled objects or lists.
