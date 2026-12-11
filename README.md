@@ -6,8 +6,8 @@
 **Module:** MOD010307 Mobile Game Programming  
 **Engine / Version: Unity 6.3**  
 **Programming Language: C#**  
-**Final Release / Tag:**  
-**Final Commit:**  
+**Final Release / Tag:**   v1.0
+**Final Commit:**  e4f595b2c0f4183733643b89c5d0da747ceb8342
 
 ---
 
@@ -276,8 +276,8 @@ For example:
 
 # Submission State
 
-**Git tag / release:**  
-**Commit hash:**  
+**Git tag / release:**  v1.0
+**Commit hash:**  e4f595b2c0f4183733643b89c5d0da747ceb8342
 
 The version identified above is the version submitted for assessment.
 
