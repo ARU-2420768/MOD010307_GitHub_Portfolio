@@ -15,7 +15,7 @@ Store profiler screenshots, benchmark captures and before/after performance evid
 
 ![Before.jpg](Images/Before.jpg)
 
-* **After profiling capture:** — Unity Profiler capture following the `62 -> 11` active gate slice streaming optimisation (`7.91 ms` to `5.44 ms` sampled CPU).
+* **After profiling capture:** — Unity Profiler capture following the `62 -> 11` active gate slice streaming optimisation (`7.91 ms` to `5.44 ms` sampled CPU), proving the change was worthwhile.
   
 ![After.jpg](Images/After.jpg)
 
@@ -39,5 +39,9 @@ https://github.com/ARU-2420768/MOD010307_GitHub_Portfolio/blob/ae53614e3125b11bc
 
 ## Methodology & Notes
 
-* **Environment:** Unity 6.3 (MOD010307 Mobile Game Programming), captured across feature branch work (`Feature/profiling optimisation`, PR `#43`, commit `c8526e7dd15193f0e1d25fe10753db6c1596e0a2`).
+- **Environment & Reference:** Unity 6.3 (`MOD010307` Mobile Game Programming), captured on branch `Feature/profiling optimisation` (PR `#43`, commit `c8526e7dd15193f0e1d25fe10753db6c1596e0a2`).
+- **Identified Constraint from Measurement:** Spawning `62` gate slices upfront in `Slalom` kept `62` active gate objects in the scene simultaneously and added ongoing per-frame `Update()` / transform work across all active slices, resulting in a `7.91 ms` sampled CPU frame time.
+- **Change Implemented & Tested:** Replaced upfront `62`-slice generation with an `11`-slice active window (`2` start slices + `9` procedural slices) paired with `OnGateExitedTop` cleanup (`Destroy`) and replacement spawning as slices exit the top boundary, then re-measured with Unity Profiler and inspected active object counts in the Hierarchy.
+- **Outcome & Value for Mobile Target:** Sampled CPU frame time dropped from `7.91 ms` to `5.44 ms` (`-2.47 ms`), reducing active scene objects and per-frame update overhead—a worthwhile improvement on mobile hardware where CPU headroom, thermal limits, and memory budgets are tighter.
+- **Limitations & Further Optimisation:** Profiler captures were taken in the Unity Editor rather than on a physical mobile device (where Editor overhead and mobile GPU/thermal profiles differ), and `Destroy` on gate exit still allocates/deallocates objects rather than reusing them via an object pool (`ObjectPool<T>`), which could further reduce garbage collection spikes during long sessions[cite: 1].
 
